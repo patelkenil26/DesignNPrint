@@ -1,11 +1,12 @@
 import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
 import ContactQuickActions from '@/components/sections/contact/ContactQuickActions';
-import DeskCard from '@/components/sections/contact/DeskCard';
+import ContactInfoCard from '@/components/sections/contact/ContactInfoCard';
+// import DeskCard from '@/components/sections/contact/DeskCard'; // live "desk" clock card (hidden for now)
 import Reveal from '@/components/shared/Reveal';
 import WordRise from '@/components/shared/WordRise';
 
-/** Contact hero — a headline that rises word by word, beside the live "desk" card. */
+/** Contact hero — a headline that rises word by word, beside the plain contact details. */
 export default function ContactHero() {
   return (
     <section className="bg-studio relative overflow-hidden" aria-labelledby="contact-heading">
@@ -58,7 +59,8 @@ export default function ContactHero() {
         </div>
 
         <Reveal delay={0.25}>
-          <DeskCard />
+          <ContactInfoCard />
+          {/* <DeskCard /> — live "desk" clock card (hidden for now) */}
         </Reveal>
       </div>
     </section>

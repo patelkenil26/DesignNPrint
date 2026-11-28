@@ -6,8 +6,9 @@ import ContactChannels from '@/components/sections/contact/ContactChannels';
 import ContactHero from '@/components/sections/contact/ContactHero';
 import FindUs from '@/components/sections/contact/FindUs';
 import ScrollProgressBar from '@/components/shared/ScrollProgressBar';
-import JobTicketForm from '@/components/sections/contact/JobTicketForm';
-import QuoteChecklist from '@/components/sections/contact/QuoteChecklist';
+import ContactForm from '@/components/sections/contact/ContactForm';
+// import JobTicketForm from '@/components/sections/contact/JobTicketForm';
+// import QuoteChecklist from '@/components/sections/contact/QuoteChecklist';
 import Reveal from '@/components/shared/Reveal';
 
 export const metadata: Metadata = buildPageMetadata({
@@ -40,12 +41,12 @@ export default function ContactPage() {
           ]),
         ]}
       />
-      <ScrollProgressBar />
       <ContactHero />
       <ContactChannels />
 
       <section id="job-ticket" className="scroll-mt-24 bg-paper-deep/60 py-16 sm:py-24" aria-labelledby="ticket-heading">
         <div className="mx-auto max-w-7xl px-5 sm:px-10">
+          {/* Job-ticket version — hidden for now (uncomment to restore, and swap the import above)
           <Reveal className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted">Start a job ticket</p>
             <h2 id="ticket-heading" className="mt-3 text-balance font-display text-3xl font-bold leading-tight text-ink sm:text-5xl">
@@ -61,11 +62,28 @@ export default function ContactPage() {
               <JobTicketForm />
             </Suspense>
           </div>
+          */}
+
+          <Reveal className="mx-auto max-w-2xl text-center">
+            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted">Send an enquiry</p>
+            <h2 id="ticket-heading" className="mt-3 text-balance font-display text-3xl font-bold leading-tight text-ink sm:text-5xl">
+              Tell us what you need.
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-ink/70">Pick a service, leave your details — we reply the same day.</p>
+          </Reveal>
+
+          <div className="mt-10">
+            <Suspense fallback={<p className="text-center text-sm text-muted">Loading the form…</p>}>
+              <ContactForm />
+            </Suspense>
+          </div>
         </div>
       </section>
 
-      <QuoteChecklist />
+      {/* <QuoteChecklist /> — "Before you send" (hidden for now) */}
       <FindUs />
+      {/* fixed-position pieces stay last: Next.js scrolls to the first element of a page on navigation */}
+      <ScrollProgressBar />
     </>
   );
 }

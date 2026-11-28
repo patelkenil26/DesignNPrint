@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { motion, useReducedMotion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import LinkButton from '@/components/shared/LinkButton';
 import SafeImage from '@/components/shared/SafeImage';
 import { productCategories } from '@/data/categories';
 import type { ProductCardData } from '@/lib/productCards';
@@ -136,13 +137,10 @@ export default function ServicesMegaMenu({ products, pathname, onNavigate }: Ser
                     </li>
                   )}
                 </ul>
-                <Link
-                  href={`/services/${preview.slug}`}
-                  className="group/cta mt-auto inline-flex items-center justify-center gap-2 rounded-full bg-brand-yellow px-4 py-2.5 text-sm font-semibold text-ink transition-all hover:-translate-y-0.5 active:scale-95"
-                >
+                <LinkButton href={`/services/${preview.slug}`} variant="accent" size="sm" className="group/cta mt-auto">
                   Explore {preview.name}
                   <ArrowUpRight className="h-4 w-4 transition-transform group-hover/cta:-translate-y-0.5 group-hover/cta:translate-x-0.5" aria-hidden="true" />
-                </Link>
+                </LinkButton>
               </motion.div>
             </AnimatePresence>
           </aside>

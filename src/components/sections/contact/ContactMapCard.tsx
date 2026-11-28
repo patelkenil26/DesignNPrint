@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Bike, Bus, Car, Check, Copy, Hand, MapPin, MessageCircle, Navigation, Phone, type LucideIcon } from 'lucide-react';
+import LinkButton from '@/components/shared/LinkButton';
 import Reveal from '@/components/shared/Reveal';
 import { useBusinessStatus } from '@/lib/useBusinessStatus';
 import { buildWhatsAppLink, siteConfig } from '@/data/siteConfig';
@@ -130,14 +131,9 @@ export default function ContactMapCard() {
             ))}
           </address>
 
-          <a
-            href={siteConfig.mapsDirectionsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-4 flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:shadow-lg active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
-          >
+          <LinkButton href={siteConfig.mapsDirectionsUrl} isExternal variant="primary" className="mt-4 w-full">
             <Navigation className="h-4 w-4" /> Get directions
-          </a>
+          </LinkButton>
 
           <ul className="mt-2 grid grid-cols-3 gap-2" aria-label="Directions by travel mode">
             {travelModes.map((mode) => (

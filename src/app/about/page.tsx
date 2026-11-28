@@ -3,14 +3,14 @@ import JsonLd from '@/components/shared/JsonLd';
 import { buildBreadcrumbSchema, buildPageMetadata, buildWebPageSchema } from '@/lib/seo';
 import AboutHero from '@/components/sections/About/AboutHero';
 import AboutManifesto from '@/components/sections/About/AboutManifesto';
-import AboutRange from '@/components/sections/About/AboutRange';
+// import AboutRange from '@/components/sections/About/AboutRange';
 import AboutStats from '@/components/sections/About/AboutStats';
 import AboutStory from '@/components/sections/About/AboutStory';
 import AboutTimeline from '@/components/sections/About/AboutTimeline';
-import AboutValues from '@/components/sections/About/AboutValues';
-import AboutVisit from '@/components/sections/About/AboutVisit';
+// import AboutValues from '@/components/sections/About/AboutValues';
+// import AboutVisit from '@/components/sections/About/AboutVisit';
 import ProductMarquee from '@/components/sections/Services/ProductMarquee';
-import QuoteBand from '@/components/shared/QuoteBand';
+// import QuoteBand from '@/components/shared/QuoteBand';
 import ScrollProgressBar from '@/components/shared/ScrollProgressBar';
 
 export const metadata: Metadata = buildPageMetadata({
@@ -43,17 +43,18 @@ export default function AboutPage() {
           ]),
         ]}
       />
-      <ScrollProgressBar />
       <AboutHero />
       <AboutManifesto />
       <AboutStory />
       <AboutStats />
-      <AboutValues />
+      {/* <AboutValues /> */}
       <AboutTimeline />
       <ProductMarquee />
-      <AboutRange />
-      <AboutVisit />
-      <QuoteBand />
+      {/* <AboutRange /> — "What we do" (hidden for now) */}
+      {/* <AboutVisit /> — "Come and see" (hidden for now) */}
+      {/* <QuoteBand /> — "Ready to print something remarkable?" (hidden for now) */}
+      {/* fixed-position pieces stay last: Next.js scrolls to the first element of a page on navigation */}
+      <ScrollProgressBar />
     </>
   );
 }

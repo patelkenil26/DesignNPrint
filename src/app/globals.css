@@ -115,15 +115,13 @@ html.lenis body {
     var(--color-ink);
 }
 
-/* The four-colour registration strip from the logo */
+/*
+  Accent strip / progress bar used across the site (badges, loaders, section rules).
+  One colour on purpose — change it here to re-theme every strip at once.
+  (Class name is historical; the old four-colour CMYK version is on branch archive/full-site-before-simplify.)
+*/
 .cmyk-strip {
-  background: linear-gradient(
-    90deg,
-    var(--color-brand-red) 0 25%,
-    var(--color-brand-yellow) 25% 50%,
-    var(--color-brand-green) 50% 75%,
-    var(--color-brand-blue) 75% 100%
-  );
+  background: var(--color-brand-yellow);
 }
 
 @keyframes fade-up {

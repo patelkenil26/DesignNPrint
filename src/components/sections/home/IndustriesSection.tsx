@@ -1,7 +1,6 @@
 'use client';
 
 import { useRef } from 'react';
-import Link from 'next/link';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import {
   ArrowUpRight,
@@ -14,6 +13,7 @@ import {
   SquareStack,
   type LucideIcon,
 } from 'lucide-react';
+import LinkButton from '@/components/shared/LinkButton';
 import { industries, type IndustryIconName, type IndustryItem } from '@/data/homeData';
 import { buildWhatsAppLink } from '@/data/siteConfig';
 
@@ -82,21 +82,18 @@ function IndustryCard({ industry, cardIndex, isLast }: IndustryCardProps) {
             ))}
           </ul>
           <div className="mt-6 flex flex-wrap items-center gap-3">
-            <Link
-              href={industry.href}
-              className="group inline-flex items-center gap-1.5 rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:shadow-lg active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
-            >
+            <LinkButton href={industry.href} variant="primary" size="sm" className="group">
               See products
               <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </Link>
-            <a
+            </LinkButton>
+            <LinkButton
               href={buildWhatsAppLink(`Hi Design N Print, I need a quote for ${industry.name} printing.`)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full border border-ink/25 px-5 py-2.5 text-sm font-semibold transition-all hover:-translate-y-0.5 hover:bg-white active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
+              isExternal
+              variant="outline"
+              size="sm"
             >
               <MessageCircle className="h-4 w-4" /> Get a quote
-            </a>
+            </LinkButton>
           </div>
         </div>
 
@@ -110,14 +107,14 @@ function IndustryCard({ industry, cardIndex, isLast }: IndustryCardProps) {
 /** Industries: a stack of cards that pile up as you scroll. */
 export default function IndustriesSection() {
   return (
-    <section className="bg-studio-dark relative text-white" aria-labelledby="industries-heading">
+    <section className="relative bg-paper text-ink" aria-labelledby="industries-heading">
       <div className="mx-auto max-w-7xl px-5 py-20 sm:px-10 sm:py-28">
         <div className="max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-brand-yellow">Built for your industry</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted">Built for your industry</p>
           <h2 id="industries-heading" className="mt-3 font-display text-3xl font-bold leading-tight sm:text-5xl">
             We know what your customers expect.
           </h2>
-          <p className="mt-4 max-w-lg text-base leading-relaxed text-white/70">
+          <p className="mt-4 max-w-lg text-base leading-relaxed text-ink/70">
             Every trade has its own rules — compliance text, shelf appeal, sample handling. We print with them in mind.
           </p>
         </div>

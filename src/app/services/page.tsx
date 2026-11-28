@@ -5,7 +5,7 @@ import ProductMarquee from '@/components/sections/Services/ProductMarquee';
 import ProductMosaic from '@/components/sections/Services/ProductMosaic';
 import ServicesHero from '@/components/sections/Services/ServicesHero';
 import StartPaths from '@/components/sections/home/StartPaths';
-import QuoteBand from '@/components/shared/QuoteBand';
+// import QuoteBand from '@/components/shared/QuoteBand';
 import ScrollProgressBar from '@/components/shared/ScrollProgressBar';
 import Reveal from '@/components/shared/Reveal';
 import { productCatalog, totalTypeCount } from '@/data/productCatalog';
@@ -54,7 +54,6 @@ export default function ServicesPage() {
           ),
         ]}
       />
-      <ScrollProgressBar />
       <ServicesHero fanProducts={fanProducts} />
       <ProductMarquee />
 
@@ -79,7 +78,9 @@ export default function ServicesPage() {
 
       <StartPaths />
       <div className="bg-paper pb-16 sm:pb-24" />
-      <QuoteBand />
+      {/* <QuoteBand /> — "Ready to print something remarkable?" (hidden for now) */}
+      {/* fixed-position pieces stay last: Next.js scrolls to the first element of a page on navigation */}
+      <ScrollProgressBar />
     </>
   );
 }

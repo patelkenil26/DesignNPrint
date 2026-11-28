@@ -7,6 +7,7 @@ import Logo from "./Navbar/Logo";
 import DesktopMenu from "./Navbar/DesktopMenu";
 import MobileMenu from "./Navbar/MobileMenu";
 import SearchBox from "./Navbar/SearchBox";
+import LinkButton from "@/components/shared/LinkButton";
 import type { ProductCardData } from "@/lib/productCards";
 import { buildWhatsAppLink } from "@/data/siteConfig";
 
@@ -37,14 +38,15 @@ const Navbar = ({ menuProducts }: NavbarProps) => {
         <DesktopMenu pathname={pathname} products={menuProducts} />
         <div className="flex items-center gap-3">
           <SearchBox />
-          <a
+          <LinkButton
             href={buildWhatsAppLink("Hi Design N Print, I would like a quote.")}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden items-center gap-2 rounded-full bg-brand-yellow px-5 py-2.5 text-sm font-semibold text-ink transition-all hover:-translate-y-0.5 hover:shadow-lg active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white lg:inline-flex"
+            isExternal
+            variant="accent"
+            size="sm"
+            className="max-lg:hidden"
           >
-            <MessageCircle className="h-4 w-4" /> Get Quote
-          </a>
+            <MessageCircle className="h-4 w-4" /> Get a quote
+          </LinkButton>
           <button
             type="button"
             className="rounded-lg p-1.5 transition-colors hover:bg-white/10 focus:outline-none focus-visible:outline-2 focus-visible:outline-brand-yellow lg:hidden"

@@ -15,12 +15,12 @@ import TypeJumpBar from '@/components/sections/Services/TypeJumpBar';
 import ImageViewerProvider from '@/components/shared/ImageViewer/ImageViewerProvider';
 import type { ViewerItem } from '@/components/shared/ImageViewer/ImageViewerContext';
 import JsonLd from '@/components/shared/JsonLd';
-import FaqAccordion from '@/components/shared/FaqAccordion';
+// import FaqAccordion from '@/components/shared/FaqAccordion';
 import LinkButton from '@/components/shared/LinkButton';
-import QuoteBand from '@/components/shared/QuoteBand';
+// import QuoteBand from '@/components/shared/QuoteBand';
 import Reveal from '@/components/shared/Reveal';
 import {
-  buildProductFaqs,
+  // buildProductFaqs,
   findProduct,
   getAdjacentProducts,
   getProductNumber,
@@ -79,7 +79,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const number = getProductNumber(product.slug);
   const coverImage = getProductCover(product);
   const { previous, next } = getAdjacentProducts(product.slug);
-  const faqs = buildProductFaqs(product);
+  // const faqs = buildProductFaqs(product);
   const relatedGuides = getGuidesForProduct(product.slug);
 
   const typeCards = product.types.map((type, index) => ({
@@ -170,8 +170,6 @@ export default async function ProductPage({ params }: ProductPageProps) {
           ]),
         ]}
       />
-      <ScrollProgressBar />
-      <ProductStickyCta productName={product.name} />
       <ImageViewerProvider items={viewerItems}>
       <ProductHero product={product} number={number} coverImage={coverImage} />
       <ProductQuickAnswer product={product} />
@@ -227,6 +225,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
       <ProductSpecs product={product} />
       <ProductProcess />
 
+      {/* FAQ section — hidden for now (uncomment this block + the 3 commented lines above to restore)
       <section className="bg-paper py-16 sm:py-24" aria-labelledby="product-faq-heading">
         <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-10 lg:grid-cols-5 lg:gap-16">
           <Reveal className="lg:col-span-2">
@@ -240,6 +239,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
           </Reveal>
         </div>
       </section>
+      */}
 
       {relatedGuides.length > 0 && (
         <section className="bg-paper pb-12 sm:pb-16" aria-labelledby="related-guides-heading">
@@ -284,7 +284,10 @@ export default async function ProductPage({ params }: ProductPageProps) {
         </div>
       </section>
 
-      <QuoteBand topic={product.name} />
+      {/* <QuoteBand topic={product.name} /> — "Ready to print something remarkable?" (hidden for now) */}
+      {/* fixed-position pieces stay last: Next.js scrolls to the first element of a page on navigation */}
+      <ScrollProgressBar />
+      <ProductStickyCta productName={product.name} />
     </>
   );
 }

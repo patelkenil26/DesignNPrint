@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect } from 'react';
-import Link from 'next/link';
+import Button from '@/components/shared/Button';
+import LinkButton from '@/components/shared/LinkButton';
 import { Home, MessageCircle, Phone, RotateCw } from 'lucide-react';
 import { buildWhatsAppLink, siteConfig } from '@/data/siteConfig';
 
@@ -44,19 +45,12 @@ export default function ErrorPage({ error, reset }: ErrorPageProps) {
         </p>
 
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-          <button
-            type="button"
-            onClick={reset}
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-ink px-6 py-3.5 text-sm font-semibold tracking-wide text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-ink-soft hover:shadow-lg active:translate-y-0 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
-          >
+          <Button onClick={reset} variant="primary">
             <RotateCw className="h-4 w-4" /> Try again
-          </button>
-          <Link
-            href="/"
-            className="inline-flex items-center justify-center gap-2 rounded-full border border-ink/25 px-6 py-3.5 text-sm font-semibold tracking-wide text-ink transition-all duration-300 hover:-translate-y-0.5 hover:border-ink hover:bg-ink hover:text-white active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
-          >
+          </Button>
+          <LinkButton href="/" variant="outline">
             <Home className="h-4 w-4" /> Back to home
-          </Link>
+          </LinkButton>
         </div>
 
         <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm font-semibold text-ink">

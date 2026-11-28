@@ -125,12 +125,8 @@ export default function AhmedabadSkyline() {
   const isInView = useInView(sceneRef, { once: true, amount: 0.2 });
 
   return (
-    <div className="relative mx-auto mt-2 w-full max-w-7xl overflow-hidden sm:mt-8">
-      <p className="relative z-10 px-5 text-center font-mono text-[11px] font-bold uppercase tracking-[0.3em] text-white/50 sm:px-10">
-        Printed with pride in Amdavad
-      </p>
-
-      <div ref={sceneRef} className={`relative h-36 w-full sm:h-auto sm:aspect-[1200/260] ${isInView ? "skyline-on" : ""}`}>
+    <div className="relative mx-auto w-full max-w-5xl overflow-hidden">
+      <div ref={sceneRef} className={`relative h-28 w-full sm:h-auto sm:aspect-[1200/235] ${isInView ? "skyline-on" : ""}`}>
         {kites.map((kite) => (
           <KiteFlyer key={kite.id} kite={kite} isMotionAllowed={isMotionAllowed} />
         ))}

@@ -8,7 +8,7 @@
 export const invitationsStoreUrl = 'https://invitation.designnprints.in/';
 
 export const invitationsCopy = {
-  navLabel: 'Invitations',
+  navLabel: 'Video Invitations',
   path: '/invitations',
   eyebrow: 'Video invitations',
   homeHeading: 'Invites that move. Swipe through them.',
