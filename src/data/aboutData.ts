@@ -66,8 +66,8 @@ export const timelineMilestones: TimelineMilestone[] = [
   {
     id: 'growth',
     year: 'Growth',
-    title: 'Offset printing services',
-    description: 'Complex jobs for commerce and industry across Gujarat — executed with timely delivery.',
+    title: 'Bigger, complex jobs',
+    description: 'We grew to handle offset printing for commerce and industry across Gujarat.',
   },
   {
     id: 'today',

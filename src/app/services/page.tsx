@@ -8,7 +8,7 @@ import StartPaths from '@/components/sections/home/StartPaths';
 // import QuoteBand from '@/components/shared/QuoteBand';
 import ScrollProgressBar from '@/components/shared/ScrollProgressBar';
 import Reveal from '@/components/shared/Reveal';
-import { productCatalog, totalTypeCount } from '@/data/productCatalog';
+import { productCatalog } from '@/data/productCatalog';
 import { getAllProductCards } from '@/lib/productCards';
 
 export const metadata: Metadata = buildPageMetadata({
@@ -65,8 +65,7 @@ export default function ServicesPage() {
               Every product. Every type. One click away.
             </h2>
             <p className="mt-4 max-w-lg text-base leading-relaxed text-ink/70">
-              {totalTypeCount}+ types across {productCatalog.length} products. Open any card to see every type we offer,
-              the finishes available and how to order.
+              Open any card to see every type we offer, the finishes available and how to order.
             </p>
           </Reveal>
 

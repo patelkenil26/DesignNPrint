@@ -4,16 +4,7 @@ import PrintSheetArt from '@/components/sections/About/PrintSheetArt';
 import LinkButton from '@/components/shared/LinkButton';
 import RegisteredText from '@/components/shared/RegisteredText';
 import Reveal from '@/components/shared/Reveal';
-import { productCatalog } from '@/data/productCatalog';
-import { proofStatCounts } from '@/data/homeData';
-import { getYearsInBusiness, siteConfig } from '@/data/siteConfig';
-
-/** Quick facts under the buttons — the numbers come from the same data as the stats section. */
-const heroFacts = [
-  { id: 'years', value: `${getYearsInBusiness()}+`, label: 'years' },
-  { id: 'products', value: String(productCatalog.length), label: 'products' },
-  { id: 'clients', value: `${proofStatCounts.clients}+`, label: 'clients' },
-] as const;
+import { siteConfig } from '@/data/siteConfig';
 
 /** About hero — says who we are in the very first line, next to a drawn print sheet. */
 export default function AboutHero() {
@@ -55,7 +46,7 @@ export default function AboutHero() {
           <Reveal delay={0.2}>
             <p className="mt-6 max-w-lg text-base leading-relaxed text-ink/70 sm:text-lg">
               Since {siteConfig.foundedYear}, we have been providing design and printing services to businesses across Gujarat — visiting
-              cards, brochures, labels, packaging boxes and more, with careful quality and timely delivery.
+              cards, brochures, labels, packaging boxes and more.
             </p>
             <div className="mt-8 flex flex-col gap-3 min-[420px]:flex-row min-[420px]:flex-wrap">
               <LinkButton href="/contact" variant="solid">
@@ -65,6 +56,7 @@ export default function AboutHero() {
                 See what we print
               </LinkButton>
             </div>
+            {/* same numbers as the stats section below (hidden)
             <ul className="mt-7 flex flex-wrap gap-2" aria-label="Design N Print at a glance">
               {heroFacts.map((fact) => (
                 <li key={fact.id} className="inline-flex items-baseline gap-1.5 rounded-full border border-ink/10 bg-white/70 px-4 py-2 backdrop-blur">
@@ -73,6 +65,7 @@ export default function AboutHero() {
                 </li>
               ))}
             </ul>
+            */}
           </Reveal>
         </div>
 

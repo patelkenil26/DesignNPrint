@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import JsonLd from '@/components/shared/JsonLd';
 import { buildBreadcrumbSchema, buildPageMetadata, buildWebPageSchema } from '@/lib/seo';
 import { Suspense } from 'react';
-import ContactChannels from '@/components/sections/contact/ContactChannels';
+// import ContactChannels from '@/components/sections/contact/ContactChannels';
 import ContactHero from '@/components/sections/contact/ContactHero';
 import FindUs from '@/components/sections/contact/FindUs';
 import ScrollProgressBar from '@/components/shared/ScrollProgressBar';
@@ -43,7 +43,7 @@ export default function ContactPage() {
         ]}
       />
       <ContactHero />
-      <ContactChannels />
+      {/* <ContactChannels /> — "Pick your channel" (hidden: repeated the numbers, email and address) */}
 
       <section id="job-ticket" className="scroll-mt-24 bg-paper-deep/60 py-16 sm:py-24" aria-labelledby="ticket-heading">
         <div className="mx-auto max-w-7xl px-5 sm:px-10">

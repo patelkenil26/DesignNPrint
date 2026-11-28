@@ -13,7 +13,6 @@ interface ProductQuickAnswerProps {
  */
 export default function ProductQuickAnswer({ product }: ProductQuickAnswerProps) {
   const name = product.name.toLowerCase();
-  const typeNames = product.types.map((type) => type.name);
   const specs = getProductSpecs(product.slug);
   const facts = [
     { label: 'Get a price', value: 'Message us on WhatsApp with type, size, quantity and finish' },
@@ -29,9 +28,10 @@ export default function ProductQuickAnswer({ product }: ProductQuickAnswerProps)
           </h2>
           <p data-speakable className="mt-3 max-w-3xl text-base leading-relaxed text-ink/75">
             {siteConfig.name}, a design and printing service in {siteConfig.location} since {siteConfig.foundedYear}, designs and
-            prints {name} in {typeNames.length} types. {product.intro}
+            prints {name} in {product.types.length} types.
           </p>
           <div className="mt-6 grid gap-x-8 gap-y-4 text-sm sm:grid-cols-[9rem_1fr]">
+            {/* types are listed in the cards below (hidden)
             <p className="font-semibold text-ink">Types ({typeNames.length})</p>
             <ul className="flex flex-wrap gap-1.5">
               {typeNames.map((typeName) => (
@@ -40,6 +40,7 @@ export default function ProductQuickAnswer({ product }: ProductQuickAnswerProps)
                 </li>
               ))}
             </ul>
+            */}
             {specs ? (
               <>
                 <p className="font-semibold text-ink">Sizes</p>
@@ -60,6 +61,7 @@ export default function ProductQuickAnswer({ product }: ProductQuickAnswerProps)
                 </ul>
               </>
             ) : null}
+            {/* finishes have their own section below (hidden)
             <p className="font-semibold text-ink">Finishes</p>
             <ul className="flex flex-wrap gap-1.5">
               {product.finishes.map((finish) => (
@@ -68,6 +70,7 @@ export default function ProductQuickAnswer({ product }: ProductQuickAnswerProps)
                 </li>
               ))}
             </ul>
+            */}
           </div>
           <dl className="mt-4 grid gap-x-8 gap-y-3 text-sm sm:grid-cols-[9rem_1fr]">
             {facts.map((fact) => (

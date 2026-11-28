@@ -137,7 +137,7 @@ export default function ProofSection() {
     <section className="bg-paper-deep/60 py-16 sm:py-24" aria-labelledby="proof-heading">
       <div className="mx-auto max-w-7xl px-5 sm:px-10">
         <Reveal className="max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted">Trusted since {siteConfig.foundedYear}</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted">Why clients trust us</p>
           <h2 id="proof-heading" className="mt-3 font-display text-3xl font-bold leading-tight text-ink sm:text-5xl">
             Numbers and words from people who print with us.
           </h2>

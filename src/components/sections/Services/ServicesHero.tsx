@@ -15,7 +15,6 @@ interface ServicesHeroProps {
 /** /services hero — big count, the intro line, and a hand of covers that fans out. */
 export default function ServicesHero({ fanProducts }: ServicesHeroProps) {
   const heroStats = [
-    { id: 'products', value: String(productCatalog.length), label: 'products' },
     { id: 'types', value: `${totalTypeCount}+`, label: 'types to choose from' },
     { id: 'express', value: siteConfig.expressDispatch, label: 'express dispatch' },
   ];
@@ -73,7 +72,7 @@ export default function ServicesHero({ fanProducts }: ServicesHeroProps) {
               </LinkButton>
             </div>
 
-            <dl className="mt-8 grid max-w-md grid-cols-3 gap-3 border-t border-ink/10 pt-5 sm:gap-4">
+            <dl className="mt-8 grid max-w-md grid-cols-2 gap-3 border-t border-ink/10 pt-5 sm:gap-4">
               {heroStats.map((stat) => (
                 <div key={stat.id}>
                   <dd className="whitespace-nowrap font-display text-xl font-bold text-ink sm:text-3xl">{stat.value}</dd>

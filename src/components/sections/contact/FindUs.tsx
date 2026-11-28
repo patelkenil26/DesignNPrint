@@ -3,11 +3,11 @@
 import { useRef } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import { useHydratedReducedMotion } from '@/lib/useHydratedReducedMotion';
-import { FaFacebookF, FaInstagram } from 'react-icons/fa';
+// import { FaFacebookF, FaInstagram } from 'react-icons/fa';
 import ContactMapCard from '@/components/sections/contact/ContactMapCard';
 import Reveal from '@/components/shared/Reveal';
 import { findUsSteps } from '@/data/contactData';
-import { siteConfig } from '@/data/siteConfig';
+// import { siteConfig } from '@/data/siteConfig';
 
 /** How to find us: three landmarks joined by a route that draws itself as you scroll, plus the map. */
 export default function FindUs() {
@@ -25,6 +25,7 @@ export default function FindUs() {
             <h2 id="find-us-heading" className="mt-3 text-balance font-display text-3xl font-bold leading-tight text-ink sm:text-5xl">
               Three landmarks to our door.
             </h2>
+            {/* address is shown on the map card (hidden here)
             <address className="mt-5 max-w-sm text-sm not-italic leading-relaxed text-ink/70">
               {siteConfig.addressLines.map((line) => (
                 <span key={line} className="block">
@@ -32,6 +33,7 @@ export default function FindUs() {
                 </span>
               ))}
             </address>
+            */}
           </Reveal>
 
           <ol ref={stepsRef} className="relative mt-10 space-y-9 pl-14">
@@ -63,6 +65,7 @@ export default function FindUs() {
             ))}
           </ol>
 
+          {/* social links are in the footer (hidden here)
           <Reveal className="mt-10 flex items-center gap-3">
             <span className="text-xs font-semibold uppercase tracking-[0.2em] text-muted">Follow us</span>
             <a
@@ -84,6 +87,7 @@ export default function FindUs() {
               <FaFacebookF className="h-4 w-4" aria-hidden="true" />
             </a>
           </Reveal>
+          */}
         </div>
 
         <ContactMapCard />

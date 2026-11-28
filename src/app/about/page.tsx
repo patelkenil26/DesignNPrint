@@ -5,7 +5,7 @@ import AboutHero from '@/components/sections/About/AboutHero';
 // import AboutManifesto from '@/components/sections/About/AboutManifesto';
 // import AboutRange from '@/components/sections/About/AboutRange';
 import AboutStats from '@/components/sections/About/AboutStats';
-import AboutStory from '@/components/sections/About/AboutStory';
+// import AboutStory from '@/components/sections/About/AboutStory';
 import AboutTimeline from '@/components/sections/About/AboutTimeline';
 // import AboutValues from '@/components/sections/About/AboutValues';
 // import AboutVisit from '@/components/sections/About/AboutVisit';
@@ -44,7 +44,7 @@ export default function AboutPage() {
       />
       <AboutHero />
       {/* <AboutManifesto /> — "What we stand for" (hidden: repeated what the hero already says) */}
-      <AboutStory />
+      {/* <AboutStory /> — "How we work" (hidden: repeated the hero and the timeline) */}
       <AboutStats />
       {/* <AboutValues /> */}
       <AboutTimeline />

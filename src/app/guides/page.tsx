@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { ArrowUpRight, Clock } from 'lucide-react';
 import JsonLd from '@/components/shared/JsonLd';
 import PageHero from '@/components/shared/PageHero';
-import QuoteBand from '@/components/shared/QuoteBand';
+// import QuoteBand from '@/components/shared/QuoteBand';
 import Reveal from '@/components/shared/Reveal';
 import { getGuideHref, guides } from '@/data/guides';
 import { buildBreadcrumbSchema, buildItemListSchema, buildPageMetadata, buildWebPageSchema } from '@/lib/seo';
@@ -94,7 +94,7 @@ export default function GuidesPage() {
         </div>
       </section>
 
-      <QuoteBand topic="printing" />
+      {/* <QuoteBand topic="printing" /> — hidden: the footer already has this call-to-action */}
     </>
   );
 }

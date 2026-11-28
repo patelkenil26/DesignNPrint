@@ -7,7 +7,7 @@ import FaqAccordion from '@/components/shared/FaqAccordion';
 import JsonLd from '@/components/shared/JsonLd';
 import LinkButton from '@/components/shared/LinkButton';
 import PageHero from '@/components/shared/PageHero';
-import QuoteBand from '@/components/shared/QuoteBand';
+// import QuoteBand from '@/components/shared/QuoteBand';
 import Reveal from '@/components/shared/Reveal';
 import { pressSteps } from '@/data/homeData';
 import { findServiceArea, getAreaHref, serviceAreas } from '@/data/serviceAreas';
@@ -237,7 +237,7 @@ export default async function AreaPage({ params }: AreaPageProps) {
         </div>
       </section>
 
-      <QuoteBand topic={`printing in ${area.name}`} />
+      {/* <QuoteBand topic={`printing in ${area.name}`} /> — hidden: the footer already has this call-to-action */}
     </>
   );
 }

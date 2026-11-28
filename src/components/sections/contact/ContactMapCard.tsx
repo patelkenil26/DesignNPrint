@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Bike, Bus, Car, Check, Copy, Hand, MapPin, MessageCircle, Navigation, Phone, type LucideIcon } from 'lucide-react';
 import LinkButton from '@/components/shared/LinkButton';
 import Reveal from '@/components/shared/Reveal';
-import { useBusinessStatus } from '@/lib/useBusinessStatus';
+// import { useBusinessStatus } from '@/lib/useBusinessStatus';
 import { buildWhatsAppLink, siteConfig } from '@/data/siteConfig';
 
 interface TravelMode {
@@ -31,7 +31,7 @@ const COPIED_FEEDBACK_MS = 2000;
  * — directions by drive / bike / bus, call, WhatsApp, copy address — is one tap away.
  */
 export default function ContactMapCard() {
-  const status = useBusinessStatus();
+  // const status = useBusinessStatus();
   const [isMapActive, setIsMapActive] = useState(false);
   const [hasCopied, setHasCopied] = useState(false);
   const copiedTimer = useRef<number | undefined>(undefined);
@@ -116,10 +116,12 @@ export default function ContactMapCard() {
             </span>
             <div className="min-w-0">
               <p className="font-display text-lg font-bold leading-tight text-ink">{siteConfig.name}</p>
+              {/* open / closed is shown in the contact details card (hidden here)
               <p className="mt-1 flex items-center gap-1.5 text-xs font-medium text-ink/70" role="status">
                 <span className={`h-2 w-2 shrink-0 rounded-full ${status?.isOpen ? 'bg-whatsapp' : 'bg-ink/30'}`} aria-hidden="true" />
                 {status ? status.statusText : 'Checking hours…'}
               </p>
+              */}
             </div>
           </div>
 

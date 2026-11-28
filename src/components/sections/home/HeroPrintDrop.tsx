@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
+// import Link from 'next/link';
 import { motion, useMotionValue, useSpring, useTransform, type MotionValue } from 'framer-motion';
 import { useHydratedReducedMotion } from '@/lib/useHydratedReducedMotion';
 import { ArrowRight, ChevronDown, MessageCircle } from 'lucide-react';
@@ -10,7 +10,7 @@ import RegisteredImage from '@/components/shared/RegisteredImage';
 import WordRise from '@/components/shared/WordRise';
 import { heroCopy, heroProofs, type HeroProofLayout } from '@/data/homeData';
 import { productCatalog } from '@/data/productCatalog';
-import { buildWhatsAppLink, getYearsInBusiness, siteConfig } from '@/data/siteConfig';
+import { buildWhatsAppLink, siteConfig } from '@/data/siteConfig';
 
 interface HeroProofProps {
   layout: HeroProofLayout;
@@ -115,11 +115,13 @@ export default function HeroPrintDrop() {
             </LinkButton>
           </div>
 
-          <dl className="mt-8 hidden max-w-md grid-cols-3 sm:grid gap-4 border-t border-ink/10 pt-5">
+          <dl className="mt-8 hidden max-w-md grid-cols-2 sm:grid gap-4 border-t border-ink/10 pt-5">
+            {/* years are shown in the badge above and in the numbers section
             <div>
               <dt className="text-xs text-muted">In business</dt>
               <dd className="font-display text-2xl font-bold text-ink">{getYearsInBusiness()}+ yrs</dd>
             </div>
+            */}
             <div>
               <dt className="text-xs text-muted">Products</dt>
               <dd className="font-display text-2xl font-bold text-ink">{productCatalog.length}</dd>
@@ -129,12 +131,14 @@ export default function HeroPrintDrop() {
               <dd className="font-display text-2xl font-bold text-ink">{siteConfig.expressDispatch}</dd>
             </div>
           </dl>
+          {/* same destination as "Explore services" above (hidden)
           <Link
             href="/services"
             className="mt-5 hidden items-center gap-2 text-sm font-semibold text-ink underline-offset-4 hover:underline sm:inline-flex"
           >
             See what we can print <ArrowRight className="h-4 w-4" />
           </Link>
+          */}
         </div>
 
         <div className="relative order-1 mx-auto mb-6 aspect-[1/1.15] w-full max-w-[28rem] sm:max-w-[32rem] lg:order-none lg:mx-0 lg:mb-0 lg:aspect-auto lg:h-[38rem] lg:max-w-none">

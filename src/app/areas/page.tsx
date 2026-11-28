@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import JsonLd from '@/components/shared/JsonLd';
 import PageHero from '@/components/shared/PageHero';
-import QuoteBand from '@/components/shared/QuoteBand';
+// import QuoteBand from '@/components/shared/QuoteBand';
 import Reveal from '@/components/shared/Reveal';
 import { getAreaHref, serviceAreas, type ServiceAreaKind } from '@/data/serviceAreas';
 import { buildBreadcrumbSchema, buildPageMetadata } from '@/lib/seo';
@@ -98,7 +98,7 @@ export default function AreasPage() {
         </div>
       </section>
 
-      <QuoteBand topic="printing" />
+      {/* <QuoteBand topic="printing" /> — hidden: the footer already has this call-to-action */}
     </>
   );
 }

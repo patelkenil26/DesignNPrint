@@ -31,7 +31,7 @@ export const deadlineChoices: ChoiceOption[] = [
 
 /** Text beside the enquiry form. */
 export const enquiryIntro: string[] = [
-  'Pick a service, leave your details — we reply the same day.',
+  'Pick a service and leave your details.',
   'Whether it is visiting cards, brochures, labels or packaging boxes, share your requirement and our team will help you choose the right paper, size and finish.',
   'No design yet? No problem — we can design it for you, or print your ready artwork.',
 ];

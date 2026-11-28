@@ -6,7 +6,7 @@ import ProductSwatchCard from '@/components/sections/Services/ProductSwatchCard'
 import FaqAccordion from '@/components/shared/FaqAccordion';
 import JsonLd from '@/components/shared/JsonLd';
 import PageHero from '@/components/shared/PageHero';
-import QuoteBand from '@/components/shared/QuoteBand';
+// import QuoteBand from '@/components/shared/QuoteBand';
 import Reveal from '@/components/shared/Reveal';
 import { findGuide, getGuideHref, guides } from '@/data/guides';
 import { findProduct } from '@/data/productCatalog';
@@ -167,7 +167,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
         </div>
       </section>
 
-      <QuoteBand topic={guide.eyebrow.toLowerCase()} />
+      {/* <QuoteBand topic={guide.eyebrow.toLowerCase()} /> — hidden: the footer already has this call-to-action */}
     </>
   );
 }
