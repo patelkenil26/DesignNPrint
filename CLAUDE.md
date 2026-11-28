@@ -39,3 +39,6 @@
 - **Smooth Transitions:** Page navigation and anchor links should scroll smoothly without abrupt jumps.
 - **Image Fallbacks:** Provide a placeholder state or fallback for images in case they fail to load.
 - **Readable Typography & Contrast:** Ensure that text has high contrast against its background and is easily readable on all screen sizes.
+
+## 9. Business Wording
+- **Service, not a press:** Design N Print provides design and printing **services**. Never write (in UI copy, metadata, SEO keywords, data files, comments or docs) that we own or are a printing press, factory or manufacturer. Avoid "our press", "printing press", "under one roof" and "in-house".

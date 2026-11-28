@@ -16,7 +16,7 @@ export const metadata: Metadata = buildPageMetadata({
   description: `All ${productCatalog.length} products Design N Print makes — ${productCatalog
     .slice(0, 8)
     .map((product) => product.name.toLowerCase())
-    .join(', ')} and more. Designed and printed under one roof in Ahmedabad since 2008.`,
+    .join(', ')} and more. Design and printing services in Ahmedabad since 2008.`,
   path: '/services',
   keywords: [
     'printing services Ahmedabad',

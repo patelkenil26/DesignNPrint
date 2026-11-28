@@ -11,29 +11,29 @@ export function getAreaIndustries(area: ServiceArea) {
   return industries.filter((industry) => area.industryIds.includes(industry.id));
 }
 
-/** Short, honest FAQs per area — delivery and visiting depend on where the area is relative to our press. */
+/** Short, honest FAQs per area — delivery and visiting depend on where the area is relative to our office. */
 export function buildAreaFaqs(area: ServiceArea) {
   const isHome = area.kind === 'home';
   const isNearby = area.kind !== 'gujarat';
   const [weekdayHours] = siteConfig.workingHours;
 
   const locationAnswer = isHome
-    ? `Yes. Our press is in ${siteConfig.location}. You are welcome to visit ${weekdayHours.label}, ${weekdayHours.value}.`
+    ? `Yes. We are in ${siteConfig.location}. You are welcome to visit ${weekdayHours.label}, ${weekdayHours.value}.`
     : isNearby
-      ? `Our press is in ${siteConfig.location}, in the same city. You can visit us ${weekdayHours.label}, ${weekdayHours.value}, or do everything on WhatsApp.`
-      : `Our press is in ${siteConfig.location}. Most ${area.name} customers brief and approve proofs on WhatsApp and email, so a visit is optional — you are always welcome to come.`;
+      ? `We are in ${siteConfig.location}, in the same city. You can visit us ${weekdayHours.label}, ${weekdayHours.value}, or do everything on WhatsApp.`
+      : `We are in ${siteConfig.location}. Most ${area.name} customers brief and approve proofs on WhatsApp and email, so a visit is optional — you are always welcome to come.`;
 
   return [
     {
       id: 'where',
-      question: `Where is your press — can I visit from ${area.name}?`,
+      question: `Where are you located — can I visit from ${area.name}?`,
       answer: locationAnswer,
     },
     {
       id: 'delivery',
       question: `Do you deliver printing to ${area.name}?`,
       answer: isHome
-        ? 'Yes — you can collect from our press, or we can arrange delivery. Tell us the quantity and we will confirm the best option.'
+        ? 'Yes — you can collect from our office, or we can arrange delivery. Tell us the quantity and we will confirm the best option.'
         : `Yes. We dispatch finished jobs to ${area.name}. Delivery method and charges depend on the size and quantity of your order — we confirm them with your quote.`,
     },
     {

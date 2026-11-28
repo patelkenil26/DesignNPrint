@@ -54,7 +54,7 @@ export interface FindUsStep {
 export const findUsSteps: FindUsStep[] = [
   { id: 'area', title: 'Find us in Ahmedabad', detail: 'Naroda, Ahmedabad — Gujarat 382330.' },
   { id: 'landmark', title: 'Find National Handloom', detail: 'Look for Modern Corner, opposite National Handloom.' },
-  { id: 'press', title: 'Come up to our press', detail: 'Near J R Amin Petrol Pump & Jolly Auto — above Hira Auto.' },
+  { id: 'press', title: 'Come up to our office', detail: 'Near J R Amin Petrol Pump & Jolly Auto — above Hira Auto.' },
 ];
 
 export const contactChannelHints = {

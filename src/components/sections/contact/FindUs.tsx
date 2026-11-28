@@ -8,7 +8,7 @@ import Reveal from '@/components/shared/Reveal';
 import { findUsSteps } from '@/data/contactData';
 import { siteConfig } from '@/data/siteConfig';
 
-/** How to find the press: three landmarks joined by a route that draws itself as you scroll, plus the map. */
+/** How to find us: three landmarks joined by a route that draws itself as you scroll, plus the map. */
 export default function FindUs() {
   const stepsRef = useRef<HTMLOListElement>(null);
   const prefersReducedMotion = useReducedMotion();

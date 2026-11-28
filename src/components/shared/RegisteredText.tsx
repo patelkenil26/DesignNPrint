@@ -53,7 +53,7 @@ function Plate({ text, color, directionX, directionY, intro, pointerX, pointerY 
 
 /**
  * Headline that "prints in misregistration" — the colour plates start offset, then snap into
- * perfect registration (the quality message of an offset press). Hover and they drift again.
+ * perfect registration (the quality message of offset printing). Hover and they drift again.
  * The visible black text is the only copy exposed to screen readers.
  */
 export default function RegisteredText({ children, className = '' }: RegisteredTextProps) {

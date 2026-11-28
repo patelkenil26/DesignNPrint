@@ -81,7 +81,7 @@ export default async function AreaPage({ params }: AreaPageProps) {
       />
 
       <PageHero
-        eyebrow={area.kind === 'home' ? 'Our home press' : `Serving ${area.name}`}
+        eyebrow={area.kind === 'home' ? 'Our home base' : `Serving ${area.name}`}
         title={area.headline}
         description={area.intro}
         breadcrumbs={[

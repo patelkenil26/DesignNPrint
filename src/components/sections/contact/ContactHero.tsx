@@ -46,7 +46,7 @@ export default function ContactHero() {
           <Reveal delay={0.5}>
             <p className="mt-6 max-w-lg text-base leading-relaxed text-ink/70 sm:text-lg">
               Tell us the product, the quantity and the deadline. We will come back with a clear quote
-              <span className="hidden sm:inline"> — or just drop in at our press in Naroda and see the paper in your hand</span>.
+              <span className="hidden sm:inline"> — or just drop in to see us in Naroda and see the paper in your hand</span>.
             </p>
             <ContactQuickActions />
             <a

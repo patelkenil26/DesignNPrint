@@ -43,7 +43,7 @@ const webMcpTools: WebMcpTool[] = [
   },
   {
     name: 'get_contact_details',
-    description: 'Address, phone / WhatsApp numbers, email and opening hours of the press in Ahmedabad.',
+    description: 'Address, phone / WhatsApp numbers, email and opening hours of the business in Ahmedabad.',
     inputSchema: { type: 'object', properties: {} },
     execute: async () =>
       toTextResult({

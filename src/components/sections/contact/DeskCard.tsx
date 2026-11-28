@@ -5,7 +5,7 @@ import LinkButton from '@/components/shared/LinkButton';
 import { buildWhatsAppLink, siteConfig } from '@/data/siteConfig';
 import { useBusinessStatus } from '@/lib/useBusinessStatus';
 
-/** "The desk" — live Ahmedabad time, whether the press is open, and the two fastest ways to reach us. */
+/** "The desk" — live Ahmedabad time, whether we are open, and the two fastest ways to reach us. */
 export default function DeskCard() {
   const status = useBusinessStatus();
 

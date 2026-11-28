@@ -84,7 +84,7 @@ export const invitationFaqs = [
     id: 'print',
     question: 'Can I also get printed invitation cards?',
     answer:
-      'Yes. Design N Print is a printing press, so we can print wedding cards and invitations on the paper and finish you choose. Ask us on WhatsApp.',
+      'Yes. Design N Print offers design and printing services, so we can print wedding cards and invitations on the paper and finish you choose. Ask us on WhatsApp.',
   },
 ];
 

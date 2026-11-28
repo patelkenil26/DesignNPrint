@@ -12,11 +12,11 @@ import ContactForm from '@/components/sections/contact/ContactForm';
 import Reveal from '@/components/shared/Reveal';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Contact Design N Print | Printing Press in Naroda, Ahmedabad',
+  title: 'Contact Design N Print | Design & Printing Services in Naroda, Ahmedabad',
   description:
-    'Get a quote or visit our press in Naroda, Ahmedabad. Call, WhatsApp or fill a job ticket — we reply the same day.',
+    'Get a quote or visit us in Naroda, Ahmedabad. Call, WhatsApp or fill a job ticket — we reply the same day.',
   path: '/contact',
-  keywords: ['printing press Naroda contact', 'printing quote Ahmedabad', 'Design N Print phone', 'printing press near me'],
+  keywords: ['printing services Naroda contact', 'printing quote Ahmedabad', 'Design N Print phone', 'printing services near me'],
 });
 
 /**
@@ -31,7 +31,7 @@ export default function ContactPage() {
         data={[
           buildWebPageSchema({
             name: 'Contact Design N Print',
-            description: 'Offset printing and packaging press in Ahmedabad, since 2008.',
+            description: 'Design, printing and packaging services in Ahmedabad, since 2008.',
             path: '/contact',
             pageType: 'ContactPage',
           }),

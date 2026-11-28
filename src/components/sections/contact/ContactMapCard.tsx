@@ -26,7 +26,7 @@ const travelModes: TravelMode[] = [
 const COPIED_FEEDBACK_MS = 2000;
 
 /**
- * The press on the map, dressed up: the Google map sits in the brand's greyscale until you wake it up (so a thumb
+ * Our location on the map, dressed up: the Google map sits in the brand's greyscale until you wake it up (so a thumb
  * scrolling the page never gets trapped inside it), a floating "address ticket" holds the details, and the next step
  * — directions by drive / bike / bus, call, WhatsApp, copy address — is one tap away.
  */
@@ -160,7 +160,7 @@ export default function ContactMapCard() {
                 <Phone className="h-4 w-4" />
               </a>
               <a
-                href={buildWhatsAppLink('Hi Design N Print, I am on my way to your press.')}
+                href={buildWhatsAppLink('Hi Design N Print, I am on my way to your office.')}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Message Design N Print on WhatsApp"

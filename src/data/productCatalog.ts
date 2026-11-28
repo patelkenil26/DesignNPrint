@@ -39,7 +39,7 @@ const catalogInWritingOrder: Product[] = [
     name: 'Visiting Card',
     tagline: 'First impressions, in your hand.',
     intro:
-      'Visiting cards in premium stock and finishes — from everyday art cards to non-tearable and metallic cards. Designed and printed under one roof in Ahmedabad.',
+      'Visiting cards in premium stock and finishes — from everyday art cards to non-tearable and metallic cards. Design and printing services in Ahmedabad.',
     accent: 'red',
     coverAlt: 'Premium printed visiting cards',
     types: [
@@ -486,7 +486,7 @@ export function buildProductFaqs(product: Product): ProductFaq[] {
     {
       id: 'delivery',
       question: 'Do you deliver outside Ahmedabad?',
-      answer: 'Yes — we dispatch across Gujarat and India. You can also visit our press in Ahmedabad.',
+      answer: 'Yes — we dispatch across Gujarat and India. You can also visit us in Ahmedabad.',
     },
   ];
 }

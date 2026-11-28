@@ -3,17 +3,17 @@ export const siteConfig = {
   name: 'Design N Print',
   /** production domain — used for canonical URLs, sitemap, Open Graph and structured data */
   siteUrl: 'https://designnprint.in',
-  /** coordinates of the press (Google Maps pin) */
+  /** coordinates of the business (Google Maps pin) */
   geo: { latitude: 23.0685788, longitude: 72.64642 },
   /** the homepage's search identity — reused by layout, schema and share cards */
-  seoTitle: 'Printing Press in Ahmedabad | Packaging & Cards | Design N Print',
+  seoTitle: 'Printing Services in Ahmedabad | Packaging & Cards | Design N Print',
   seoDescription:
-    'Printing press in Naroda, Ahmedabad — offset printing and packaging: boxes, visiting cards, brochures, stickers, pouches. Design help, proof before print, delivery across Gujarat.',
+    'Design and printing services in Naroda, Ahmedabad — offset printing and packaging: boxes, visiting cards, brochures, stickers, pouches. Design help, proof before print, delivery across Gujarat.',
   shareDescription:
-    'Printing press in Ahmedabad — boxes, visiting cards, brochures, stickers and packaging, designed and printed under one roof since 2008.',
+    'Printing services in Ahmedabad — boxes, visiting cards, brochures, stickers and packaging, with design and printing in one place since 2008.',
   seoKeywords: [
-    'printing press in Ahmedabad',
-    'printing press near me',
+    'printing services in Ahmedabad',
+    'printing services near me',
     'offset printing Ahmedabad',
     'packaging printing Ahmedabad',
     'box printing Ahmedabad',
@@ -21,17 +21,17 @@ export const siteConfig = {
     'brochure printing Ahmedabad',
     'sticker printing Ahmedabad',
     'pharma carton printing Ahmedabad',
-    'printing press in Naroda',
+    'printing services in Naroda',
     'Naroda GIDC printing',
-    'packaging box manufacturer Gujarat',
+    'packaging box printing Gujarat',
     'brochure printing Gujarat',
     'Design N Print',
   ],
   /** short brand tag lines — used in schema and the home SEO copy */
   taglines: [
-    'Designed and printed under one roof.',
+    'Design and printing, all in one place.',
     'Print that you can feel.',
-    'Your printing press in Ahmedabad since 2008.',
+    'Your design and printing partner in Ahmedabad since 2008.',
   ],
   /** Bing / Yandex IndexNow key — the same string is served at /<key>.txt (public/) */
   indexNowKey: 'b7d3f1a94c2e48d6a05f9e1c7b3a8d24',
@@ -44,7 +44,7 @@ export const siteConfig = {
   contentLastUpdated: '2026-11-12',
   /** other names customers (and Google Maps) use for the business — helps entity matching */
   alternateNames: ['Design N Prints', 'DesignNPrint'],
-  slogan: 'Designed and printed under one roof.',
+  slogan: 'Design and printing, all in one place.',
   whatsappNumber: '919725281074',
   phoneDisplay: '+91 97252 81074',
   secondaryPhoneNumber: '919913290354',

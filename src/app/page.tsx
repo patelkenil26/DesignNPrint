@@ -89,7 +89,7 @@ export default function Home() {
       {/* <HomeCallBand /> — duplicated the footer call-to-action (hidden) */}
       {/* <StartPaths /> — "Start your project" (hidden for now) */}
       {/* <HomeFaq /> — "Before you order" (hidden for now) */}
-      {/* <HomeSeoCopy /> — "Printing press in Ahmedabad" (hidden for now) */}
+      {/* <HomeSeoCopy /> — "Printing services in Ahmedabad" (hidden for now) */}
       {/* <QuoteLaunch /> — "Got an idea? Let's put it on paper" (hidden for now) */}
       {/* fixed-position pieces stay last: Next.js scrolls to the first element of a page on navigation */}
       <ScrollProgressBar />

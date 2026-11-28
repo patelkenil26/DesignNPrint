@@ -13,7 +13,7 @@ export default function AboutRange() {
           <div className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted">What we do</p>
             <h2 id="about-range-heading" className="mt-3 text-balance font-display text-3xl font-bold leading-tight text-ink sm:text-5xl">
-              {productCatalog.length} products, one reliable press.
+              {productCatalog.length} products, one reliable service.
             </h2>
           </div>
           <LinkButton href="/services" variant="outline">

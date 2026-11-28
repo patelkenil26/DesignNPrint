@@ -37,7 +37,7 @@ export default function ErrorPage({ error, reset }: ErrorPageProps) {
           Something went wrong
         </p>
         <h1 id="error-heading" className="mt-3 font-display text-3xl font-bold leading-tight text-ink sm:text-5xl">
-          The press jammed for a moment.
+          Something went wrong for a moment.
         </h1>
         <p className="mt-4 max-w-md text-base leading-relaxed text-ink/70">
           That was on our side, not yours. Try again — and if it keeps happening, message or call us and we will help you

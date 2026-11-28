@@ -1,5 +1,5 @@
 /**
- * Which Gujarati festivals the press stays closed for.
+ * Which Gujarati festivals the business stays closed for.
  *
  * Festival dates are NOT written here — they are worked out automatically every year from the
  * Hindu panchang (see `src/lib/holidays.ts`). This file only says which festivals mean a holiday.

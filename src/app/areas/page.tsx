@@ -13,13 +13,13 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     'Design N Print prints and delivers across Ahmedabad, Odhav, Vatva, Sanand, Gandhinagar, Morbi, Surat, Vadodara and Rajkot.',
   path: '/areas',
-  keywords: ['printing press Ahmedabad', 'printing delivery Gujarat', 'printing services Surat Vadodara Rajkot', 'printing press Naroda'],
+  keywords: ['design and printing services Ahmedabad', 'printing delivery Gujarat', 'printing services Surat Vadodara Rajkot', 'printing services Naroda'],
 });
 
 const accentCycle = ['red', 'yellow', 'green', 'blue'] as const;
 
 const areaGroups: Array<{ kinds: ServiceAreaKind[]; title: string; blurb: string }> = [
-  { kinds: ['home'], title: 'Our press', blurb: 'Walk in, check colour on paper and collect your job.' },
+  { kinds: ['home'], title: 'Our office', blurb: 'Walk in, check colour on paper and collect your job.' },
   {
     kinds: ['ahmedabad'],
     title: 'Ahmedabad & nearby',
@@ -44,7 +44,7 @@ export default function AreasPage() {
       <PageHero
         eyebrow="Areas we serve"
         title="Printing for Ahmedabad and all of Gujarat."
-        description="One press in Ahmedabad, delivering offset printing and packaging to businesses across the city and the state."
+        description="One team in Ahmedabad, providing design, printing and packaging services to businesses across the city and the state."
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Areas we serve' }]}
       />
 

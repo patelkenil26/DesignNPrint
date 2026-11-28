@@ -32,7 +32,7 @@ function findGaneshChaturthiFallback(festivals: { name: string; dateKey: string 
 }
 
 /**
- * Works out the days the press is closed for festivals, from today for the next ~13 months.
+ * Works out the days we are closed for festivals, from today for the next ~13 months.
  * Uses the Hindu panchang (Amanta months — the Gujarati calendar) computed for Ahmedabad, so no yearly list is needed.
  */
 export function getClosedDays(fromDate: Date = new Date()): ClosedDay[] {

@@ -67,7 +67,7 @@ export const metadata: Metadata = {
     url: "/",
     title: siteConfig.seoTitle,
     description: siteConfig.shareDescription,
-    images: [{ url: defaultOgImage, width: 1200, height: 630, alt: "Design N Print — printing press in Ahmedabad" }],
+    images: [{ url: defaultOgImage, width: 1200, height: 630, alt: "Design N Print — design and printing services in Ahmedabad" }],
   },
   twitter: {
     card: "summary_large_image",
