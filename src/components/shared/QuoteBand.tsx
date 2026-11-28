@@ -28,7 +28,7 @@ export default function QuoteBand({
         <p className="mx-auto mt-4 max-w-xl text-base text-white/70">{description}</p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
           <LinkButton href={buildWhatsAppLink(message)} isExternal variant="whatsapp">
-            <MessageCircle className="h-4 w-4" /> Get a Quote on WhatsApp
+            <MessageCircle className="h-4 w-4" /> Get a quote on WhatsApp
           </LinkButton>
           <a
             href={`tel:+${siteConfig.whatsappNumber}`}

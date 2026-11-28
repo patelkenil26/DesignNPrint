@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, type CSSProperties } from "react";
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
+import { useHydratedReducedMotion } from "@/lib/useHydratedReducedMotion";
 
 /** Seconds between one landmark starting to draw and the next. */
 const DRAW_STAGGER_S = 0.25;
@@ -120,7 +121,7 @@ function KiteFlyer({ kite, isMotionAllowed }: KiteFlyerProps) {
  * rises behind them, Uttarayan kites drift above (tap one to tug it) and the Sabarmati ripples underneath.
  */
 export default function AhmedabadSkyline() {
-  const isMotionAllowed = !useReducedMotion();
+  const isMotionAllowed = !useHydratedReducedMotion();
   const sceneRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(sceneRef, { once: true, amount: 0.2 });
 

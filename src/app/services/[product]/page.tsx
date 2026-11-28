@@ -180,7 +180,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
       <section id="types" className="scroll-mt-32 bg-paper py-16 sm:py-24" aria-labelledby="types-heading">
         <div className="mx-auto max-w-7xl px-5 sm:px-10">
           <Reveal className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted">Everything we make</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted">Everything we offer</p>
             <h2 id="types-heading" className="mt-3 text-balance font-display text-3xl font-bold leading-tight text-ink sm:text-5xl">
               All {typeCards.length} types of {product.name.toLowerCase()}.
             </h2>

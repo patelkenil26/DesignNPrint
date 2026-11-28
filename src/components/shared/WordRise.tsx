@@ -1,6 +1,7 @@
 'use client';
 
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { useHydratedReducedMotion } from '@/lib/useHydratedReducedMotion';
 
 interface WordRiseProps {
   text: string;
@@ -11,7 +12,7 @@ interface WordRiseProps {
 
 /** Each word slides up out of its own mask, one after another — a clean line-reveal for headlines. */
 export default function WordRise({ text, className = '', delay = 0 }: WordRiseProps) {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useHydratedReducedMotion();
   const words = text.split(' ');
 
   return (

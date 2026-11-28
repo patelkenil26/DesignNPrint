@@ -8,7 +8,7 @@ export default function ProductProcess() {
       <div className="mx-auto max-w-7xl px-5 sm:px-10">
         <Reveal className="max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted">How it works</p>
-          <h2 id="process-heading" className="mt-3 text-balance font-display text-3xl font-bold leading-tight text-ink sm:text-4xl">
+          <h2 id="process-heading" className="mt-3 text-balance font-display text-3xl font-bold leading-tight text-ink sm:text-5xl">
             From your idea to your doorstep.
           </h2>
         </Reveal>

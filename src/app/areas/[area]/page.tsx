@@ -105,7 +105,7 @@ export default async function AreaPage({ params }: AreaPageProps) {
         <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-10 lg:grid-cols-5 lg:gap-16">
           <Reveal className="lg:col-span-3">
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted">How it works for {area.name}</p>
-            <h2 id="area-how-heading" className="mt-3 font-display text-3xl font-bold leading-tight text-ink sm:text-4xl">
+            <h2 id="area-how-heading" className="mt-3 font-display text-3xl font-bold leading-tight text-ink sm:text-5xl">
               Design, proof, print — handled for you.
             </h2>
             <p data-speakable className="mt-5 max-w-2xl text-base leading-relaxed text-ink/70 sm:text-lg">
@@ -148,7 +148,7 @@ export default async function AreaPage({ params }: AreaPageProps) {
         <div className="mx-auto max-w-7xl px-5 sm:px-10">
           <Reveal className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted">Most requested in {area.name}</p>
-            <h2 id="area-products-heading" className="mt-3 font-display text-3xl font-bold leading-tight text-ink sm:text-4xl">
+            <h2 id="area-products-heading" className="mt-3 font-display text-3xl font-bold leading-tight text-ink sm:text-5xl">
               What {area.name} orders from us.
             </h2>
           </Reveal>
@@ -207,7 +207,7 @@ export default async function AreaPage({ params }: AreaPageProps) {
         <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-10 lg:grid-cols-5 lg:gap-16">
           <Reveal className="lg:col-span-2">
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted">Before you order</p>
-            <h2 id="area-faq-heading" className="mt-3 font-display text-3xl font-bold leading-tight text-ink sm:text-4xl">
+            <h2 id="area-faq-heading" className="mt-3 font-display text-3xl font-bold leading-tight text-ink sm:text-5xl">
               Printing in {area.name} — your questions.
             </h2>
           </Reveal>

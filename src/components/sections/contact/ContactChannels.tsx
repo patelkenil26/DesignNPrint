@@ -31,7 +31,7 @@ const channels: Channel[] = [
     icon: MessageCircle,
     cardClasses: 'bg-whatsapp text-ink',
     iconClasses: 'bg-ink text-whatsapp',
-    spotColor: 'rgba(255,255,255,0.45)',
+    spotColor: 'color-mix(in srgb, white 45%, transparent)',
     span: 'col-span-2 lg:col-span-2',
     badge: 'Fastest',
   },
@@ -45,7 +45,7 @@ const channels: Channel[] = [
     icon: Phone,
     cardClasses: 'bg-ink text-white',
     iconClasses: 'bg-brand-yellow text-ink',
-    spotColor: 'rgba(255,255,255,0.18)',
+    spotColor: 'color-mix(in srgb, white 18%, transparent)',
     span: '',
   },
   {
@@ -58,7 +58,7 @@ const channels: Channel[] = [
     icon: Mail,
     cardClasses: 'bg-white text-ink ring-1 ring-ink/10',
     iconClasses: 'bg-ink text-brand-yellow',
-    spotColor: 'rgba(0,160,227,0.18)',
+    spotColor: 'color-mix(in srgb, var(--color-brand-blue) 18%, transparent)',
     span: '',
   },
   {
@@ -71,7 +71,7 @@ const channels: Channel[] = [
     icon: MapPin,
     cardClasses: 'bg-white text-ink ring-1 ring-ink/10',
     iconClasses: 'bg-ink text-brand-yellow',
-    spotColor: 'rgba(229,36,33,0.14)',
+    spotColor: 'color-mix(in srgb, var(--color-brand-red) 14%, transparent)',
     span: 'col-span-2 lg:col-span-1',
   },
 ];

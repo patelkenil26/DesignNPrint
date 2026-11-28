@@ -1,7 +1,8 @@
 'use client';
 
 import { useRef } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { useHydratedReducedMotion } from '@/lib/useHydratedReducedMotion';
 import {
   ArrowUpRight,
   Building2,
@@ -35,7 +36,7 @@ interface IndustryCardProps {
 /** One card in the stack: it pins under the heading and is covered, one at a time, by the next one. */
 function IndustryCard({ industry, cardIndex, isLast }: IndustryCardProps) {
   const wrapperRef = useRef<HTMLDivElement>(null);
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useHydratedReducedMotion();
   const { scrollYProgress } = useScroll({ target: wrapperRef, offset: ['start start', 'end start'] });
   const scale = useTransform(scrollYProgress, [0, 1], [1, isLast ? 1 : 0.92]);
   const dim = useTransform(scrollYProgress, [0, 1], [0, isLast ? 0 : 0.35]);
@@ -108,7 +109,7 @@ function IndustryCard({ industry, cardIndex, isLast }: IndustryCardProps) {
 export default function IndustriesSection() {
   return (
     <section className="relative bg-paper text-ink" aria-labelledby="industries-heading">
-      <div className="mx-auto max-w-7xl px-5 py-20 sm:px-10 sm:py-28">
+      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-10 sm:py-24">
         <div className="max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted">Built for your industry</p>
           <h2 id="industries-heading" className="mt-3 font-display text-3xl font-bold leading-tight sm:text-5xl">

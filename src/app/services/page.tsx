@@ -13,7 +13,7 @@ import { getAllProductCards } from '@/lib/productCards';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Printing & Packaging Services in Ahmedabad – All Products | Design N Print',
-  description: `All ${productCatalog.length} products Design N Print makes — ${productCatalog
+  description: `All ${productCatalog.length} products Design N Print offers — ${productCatalog
     .slice(0, 8)
     .map((product) => product.name.toLowerCase())
     .join(', ')} and more. Design and printing services in Ahmedabad since 2008.`,
@@ -44,7 +44,7 @@ export default function ServicesPage() {
           ]),
           buildWebPageSchema({
             name: 'Printing & packaging services in Ahmedabad',
-            description: `All ${productCatalog.length} products Design N Print makes.`,
+            description: `All ${productCatalog.length} products Design N Print offers.`,
             path: '/services',
             pageType: 'CollectionPage',
           }),
@@ -65,7 +65,7 @@ export default function ServicesPage() {
               Every product. Every type. One click away.
             </h2>
             <p className="mt-4 max-w-lg text-base leading-relaxed text-ink/70">
-              {totalTypeCount}+ types across {productCatalog.length} products. Open any card to see every type we make,
+              {totalTypeCount}+ types across {productCatalog.length} products. Open any card to see every type we offer,
               the finishes available and how to order.
             </p>
           </Reveal>

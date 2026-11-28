@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import PageHero from '@/components/shared/PageHero';
-import QuoteBand from '@/components/shared/QuoteBand';
+// import QuoteBand from '@/components/shared/QuoteBand'; // hidden for now
 import Reveal from '@/components/shared/Reveal';
 import { legalLastUpdated, type LegalDocument } from '@/data/legalContent';
 
@@ -80,7 +80,7 @@ export default function LegalPage({ document }: LegalPageProps) {
         </div>
       </section>
 
-      <QuoteBand />
+      {/* <QuoteBand /> — "Ready to print something remarkable?" (hidden for now) */}
     </>
   );
 }

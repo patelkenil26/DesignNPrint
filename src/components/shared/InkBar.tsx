@@ -1,6 +1,7 @@
 'use client';
 
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { useHydratedReducedMotion } from '@/lib/useHydratedReducedMotion';
 
 interface InkBarProps {
   color: string;
@@ -10,7 +11,7 @@ interface InkBarProps {
 
 /** A vertical bar of ink that fills from the bottom when scrolled into view. */
 export default function InkBar({ color, delay = 0, className = '' }: InkBarProps) {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useHydratedReducedMotion();
   return (
     <motion.span
       aria-hidden="true"

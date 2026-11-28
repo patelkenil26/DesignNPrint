@@ -134,7 +134,7 @@ function ReviewSpotlight() {
 /** Trust proof: oversized counting numbers, then one real-voice review at a time. */
 export default function ProofSection() {
   return (
-    <section className="bg-paper-deep/60 py-20 sm:py-28" aria-labelledby="proof-heading">
+    <section className="bg-paper-deep/60 py-16 sm:py-24" aria-labelledby="proof-heading">
       <div className="mx-auto max-w-7xl px-5 sm:px-10">
         <Reveal className="max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted">Trusted since {siteConfig.foundedYear}</p>

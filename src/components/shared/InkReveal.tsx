@@ -1,7 +1,8 @@
 'use client';
 
 import React from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { useHydratedReducedMotion } from '@/lib/useHydratedReducedMotion';
 
 interface InkRevealProps {
   children: React.ReactNode;
@@ -18,7 +19,7 @@ const inkLayers = ['var(--color-brand-yellow)', 'var(--color-brand-red)', 'var(-
  * Wrap images or cards (the wrapper clips, so give it the rounded corners you need).
  */
 export default function InkReveal({ children, delay = 0, className = '' }: InkRevealProps) {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useHydratedReducedMotion();
 
   if (prefersReducedMotion) {
     return <div className={`overflow-hidden ${className}`}>{children}</div>;

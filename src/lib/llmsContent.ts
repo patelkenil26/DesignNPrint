@@ -94,7 +94,7 @@ export function buildLlmsFullTxt(): string {
     ...buildBusinessFacts(),
     '',
     '## How an order works',
-    '1. Message us on WhatsApp (or fill the job ticket on the contact page) with product, size, quantity and finish.',
+    '1. Message us on WhatsApp (or use the enquiry form on the contact page) with product, size, quantity and finish.',
     '2. We design from scratch, improve your artwork or print your finished file.',
     '3. You approve a digital proof before a single sheet is run.',
     '4. We print, finish and deliver or hand over at our office.',

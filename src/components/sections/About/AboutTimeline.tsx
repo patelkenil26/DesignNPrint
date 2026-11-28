@@ -1,7 +1,8 @@
 'use client';
 
 import { useRef } from 'react';
-import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
+import { motion, useScroll, useSpring } from 'framer-motion';
+import { useHydratedReducedMotion } from '@/lib/useHydratedReducedMotion';
 import Reveal from '@/components/shared/Reveal';
 import { timelineMilestones } from '@/data/aboutData';
 
@@ -11,12 +12,12 @@ const timelineGradient =
 /** Our journey — a four-colour line that is "printed" down the page as you scroll. */
 export default function AboutTimeline() {
   const listRef = useRef<HTMLOListElement>(null);
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useHydratedReducedMotion();
   const { scrollYProgress } = useScroll({ target: listRef, offset: ['start 0.7', 'end 0.55'] });
   const lineProgress = useSpring(scrollYProgress, { stiffness: 110, damping: 26, mass: 0.4 });
 
   return (
-    <section className="bg-paper py-16 text-ink sm:py-28" aria-labelledby="journey-heading">
+    <section className="bg-paper py-16 text-ink sm:py-24" aria-labelledby="journey-heading">
       <div className="mx-auto max-w-5xl px-5 sm:px-10">
         <Reveal className="max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted">Our journey</p>

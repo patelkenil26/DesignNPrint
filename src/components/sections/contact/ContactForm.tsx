@@ -122,7 +122,7 @@ export default function ContactForm() {
         id="contact-form"
         onSubmit={handleContactSubmit}
         noValidate
-        className="mx-auto max-w-2xl space-y-5 rounded-3xl bg-paper p-5 shadow-xl ring-1 ring-ink/5 sm:p-9"
+        className="space-y-5 rounded-3xl bg-paper p-5 shadow-xl ring-1 ring-ink/5 sm:p-9"
       >
         <div className="grid gap-5 sm:grid-cols-2">
           <label className="block">

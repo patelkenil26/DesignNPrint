@@ -5,11 +5,11 @@ import {
   animate,
   motion,
   useMotionValue,
-  useReducedMotion,
   useSpring,
   useTransform,
   type MotionValue,
 } from 'framer-motion';
+import { useHydratedReducedMotion } from '@/lib/useHydratedReducedMotion';
 
 interface RegisteredTextProps {
   children: string;
@@ -57,16 +57,19 @@ function Plate({ text, color, directionX, directionY, intro, pointerX, pointerY 
  * The visible black text is the only copy exposed to screen readers.
  */
 export default function RegisteredText({ children, className = '' }: RegisteredTextProps) {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useHydratedReducedMotion();
   const wrapperRef = useRef<HTMLSpanElement>(null);
-  const intro = useMotionValue(prefersReducedMotion ? 0 : 1);
+  const intro = useMotionValue(1);
   const rawPointerX = useMotionValue(0);
   const rawPointerY = useMotionValue(0);
   const pointerX = useSpring(rawPointerX, { stiffness: 140, damping: 18 });
   const pointerY = useSpring(rawPointerY, { stiffness: 140, damping: 18 });
 
   useEffect(() => {
-    if (prefersReducedMotion) return;
+    if (prefersReducedMotion) {
+      intro.set(0);
+      return;
+    }
     const controls = animate(intro, 0, { duration: 1.7, delay: 0.25, ease: [0.22, 1, 0.36, 1] });
     return () => controls.stop();
   }, [intro, prefersReducedMotion]);

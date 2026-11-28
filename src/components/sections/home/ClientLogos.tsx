@@ -1,6 +1,7 @@
 'use client';
 
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { useHydratedReducedMotion } from '@/lib/useHydratedReducedMotion';
 import { Building2 } from 'lucide-react';
 import SafeImage from '@/components/shared/SafeImage';
 import { clientLogos, type ClientLogo } from '@/data/clientLogos';
@@ -32,11 +33,11 @@ function LogoTile({ client }: LogoTileProps) {
  * a gap, and the edges fade out. Logos come from `src/data/clientLogos.ts`.
  */
 export default function ClientLogos() {
-  const isMotionAllowed = !useReducedMotion();
+  const isMotionAllowed = !useHydratedReducedMotion();
   const secondRow = [...clientLogos].reverse();
 
   return (
-    <section className="overflow-hidden bg-paper py-14 sm:py-20" aria-labelledby="clients-heading">
+    <section className="overflow-hidden bg-paper py-16 sm:py-24" aria-labelledby="clients-heading">
       <motion.div
         className="mx-auto max-w-7xl px-5 text-center sm:px-10"
         initial={isMotionAllowed ? { opacity: 0, y: 24 } : false}
@@ -45,7 +46,7 @@ export default function ClientLogos() {
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       >
         <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted">Our clients</p>
-        <h2 id="clients-heading" className="mt-2 font-display text-2xl font-bold leading-tight text-ink sm:text-4xl">
+        <h2 id="clients-heading" className="mt-3 font-display text-3xl font-bold leading-tight text-ink sm:text-5xl">
           Trusted by businesses across Gujarat.
         </h2>
       </motion.div>

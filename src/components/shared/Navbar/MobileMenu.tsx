@@ -1,13 +1,14 @@
 'use client';
 
-import { useState } from 'react';
+// import { useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronDown, MessageCircle, Phone } from 'lucide-react';
+import { MessageCircle, Phone } from 'lucide-react';
 import SearchBox from '@/components/shared/Navbar/SearchBox';
 import { invitationsCopy } from '@/data/invitationsData';
-import { productCatalog } from '@/data/productCatalog';
+// import { productCatalog } from '@/data/productCatalog';
 import { buildWhatsAppLink, siteConfig } from '@/data/siteConfig';
+// import { groupProductsByCategory } from '@/lib/groupProductsByCategory';
 
 interface MobileMenuProps {
   isOpen: boolean;
@@ -16,10 +17,13 @@ interface MobileMenuProps {
 }
 
 const linkBaseClasses = 'block rounded-xl px-3 py-3 transition-colors hover:bg-white/5';
+// const productGroups = groupProductsByCategory(productCatalog);
 
-/** Slide-down mobile menu: search, the main pages, and an accordion of every product. */
+/** Slide-down mobile menu: search and the main pages.
+ * The product list under "Services" is commented out below; to restore it, uncomment it with its imports,
+ * `productGroups`, the `isServicesOpen` state and the `ChevronDown` icon. */
 export default function MobileMenu({ isOpen, pathname, onNavigate }: MobileMenuProps) {
-  const [isServicesOpen, setIsServicesOpen] = useState(false);
+  // const [isServicesOpen, setIsServicesOpen] = useState(false);
 
   const isCurrent = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href));
   const linkClasses = (href: string) =>
@@ -47,6 +51,13 @@ export default function MobileMenu({ isOpen, pathname, onNavigate }: MobileMenuP
               </Link>
             </li>
 
+            <li>
+              <Link href="/services" onClick={onNavigate} aria-current={pathname === '/services' ? 'page' : undefined} className={linkClasses('/services')}>
+                Services
+              </Link>
+            </li>
+
+            {/* "Services" with the product list — hidden on mobile for now
             <li>
               <div className="flex items-stretch">
                 <Link
@@ -76,25 +87,36 @@ export default function MobileMenu({ isOpen, pathname, onNavigate }: MobileMenuP
                     exit={{ height: 0, opacity: 0 }}
                     className="overflow-hidden pl-3"
                   >
-                    {productCatalog.map((product) => (
-                      <li key={product.slug}>
-                        <Link
-                          href={`/services/${product.slug}`}
-                          onClick={onNavigate}
-                          aria-current={pathname === `/services/${product.slug}` ? 'page' : undefined}
-                          className={`flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-medium hover:text-white ${
-                            pathname === `/services/${product.slug}` ? 'text-brand-yellow' : 'text-white/85'
-                          }`}
-                        >
-                          <span className="inline-block h-2 w-2 rounded-full" style={{ backgroundColor: `var(--color-brand-${product.accent})` }} />
-                          {product.name}
-                        </Link>
+                    {productGroups.map((group) => (
+                      <li key={group.id} className="pt-3">
+                        <p className="flex items-center gap-2 px-3 pb-1 text-[11px] font-bold uppercase tracking-[0.18em] text-white/55">
+                          <span className="h-1.5 w-5 shrink-0 rounded-full" style={{ backgroundColor: `var(--color-brand-${group.accent})` }} aria-hidden="true" />
+                          {group.name}
+                        </p>
+                        <ul aria-label={group.name}>
+                          {group.items.map((product) => (
+                            <li key={product.slug}>
+                              <Link
+                                href={`/services/${product.slug}`}
+                                onClick={onNavigate}
+                                aria-current={pathname === `/services/${product.slug}` ? 'page' : undefined}
+                                className={`flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-medium hover:text-white active:bg-white/5 ${
+                                  pathname === `/services/${product.slug}` ? 'text-brand-yellow' : 'text-white/85'
+                                }`}
+                              >
+                                <span className="inline-block h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: `var(--color-brand-${group.accent})` }} aria-hidden="true" />
+                                {product.name}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
                       </li>
                     ))}
                   </motion.ul>
                 )}
               </AnimatePresence>
             </li>
+            */}
 
             <li>
               <Link
@@ -124,7 +146,7 @@ export default function MobileMenu({ isOpen, pathname, onNavigate }: MobileMenuP
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-2 rounded-full bg-whatsapp px-5 py-3 text-sm font-semibold text-ink transition-all active:scale-95"
               >
-                <MessageCircle className="h-4 w-4" /> Get a Quote
+                <MessageCircle className="h-4 w-4" /> Get a quote
               </a>
               <a
                 href={`tel:+${siteConfig.whatsappNumber}`}

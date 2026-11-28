@@ -25,7 +25,7 @@ export default function MobileCategoryScroller() {
       <div className="px-4 pb-8 pt-8 sm:px-8 sm:pb-12 sm:pt-12">
         <div className="shrink-0">
           <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted">Explore by category</p>
-          <h2 id="mobile-category-heading" className="mt-1.5 font-display text-2xl font-bold leading-tight text-ink sm:text-4xl">
+          <h2 id="mobile-category-heading" className="mt-3 font-display text-3xl font-bold leading-tight text-ink sm:text-5xl">
             Six ways we bring your brand to life.
           </h2>
         </div>

@@ -135,12 +135,12 @@ export default function ProductMosaic({ products }: ProductMosaicProps) {
             <span className="cmyk-strip block h-1.5 w-14 rounded-full" />
             <div className="mt-6">
               <h3 className="font-display text-xl font-bold leading-tight sm:text-2xl">
-                {hasNoResults ? 'We could not find that — but we may still make it.' : 'Don’t see what you need?'}
+                {hasNoResults ? 'We could not find that — but we may still help.' : 'Don’t see what you need?'}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-white/70">
                 {hasNoResults
                   ? 'Tell us what you are looking for — if it can be printed, we will find a way.'
-                  : 'If it can be printed, we can make it. Tell us what you have in mind.'}
+                  : 'If it can be printed, we can help. Tell us what you have in mind.'}
               </p>
               <a
                 href={buildWhatsAppLink(

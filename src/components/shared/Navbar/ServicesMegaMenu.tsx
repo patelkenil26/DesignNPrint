@@ -6,7 +6,7 @@ import { motion, useReducedMotion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import LinkButton from '@/components/shared/LinkButton';
 import SafeImage from '@/components/shared/SafeImage';
-import { productCategories } from '@/data/categories';
+import { groupProductsByCategory } from '@/lib/groupProductsByCategory';
 import type { ProductCardData } from '@/lib/productCards';
 
 interface ServicesMegaMenuProps {
@@ -17,20 +17,6 @@ interface ServicesMegaMenuProps {
 
 const MAX_TYPE_CHIPS = 4;
 const easeOutExpo = [0.22, 1, 0.36, 1] as const;
-
-/** Products grouped by category; anything not listed in a category still gets a place under "More". */
-function groupProductsByCategory(products: ProductCardData[]) {
-  const bySlug = new Map(products.map((product) => [product.slug, product]));
-  const groups = productCategories.map((category) => ({
-    id: category.id,
-    name: category.name,
-    accent: category.accent,
-    items: category.productSlugs.flatMap((slug) => bySlug.get(slug) ?? []).sort((a, b) => a.name.localeCompare(b.name, "en")),
-  }));
-  const grouped = new Set(groups.flatMap((group) => group.items.map((item) => item.slug)));
-  const leftovers = products.filter((product) => !grouped.has(product.slug));
-  return leftovers.length ? [...groups, { id: 'more', name: 'More', accent: 'yellow' as const, items: leftovers }] : groups;
-}
 
 /**
  * The panel under "Services": products grouped by category on the left, and a live preview card on the right

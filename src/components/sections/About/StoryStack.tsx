@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { useHydratedReducedMotion } from '@/lib/useHydratedReducedMotion';
 import { storyHighlights } from '@/data/aboutData';
 
 /** Phones: each card pins a little lower than the one before, so the three sheets pile up as you scroll. */
@@ -24,7 +25,7 @@ const cardPoses = [
  */
 export default function StoryStack() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useHydratedReducedMotion();
   const [isStackLayout, setIsStackLayout] = useState(false);
   const { scrollYProgress } = useScroll({ target: containerRef, offset: ['start end', 'end start'] });
 

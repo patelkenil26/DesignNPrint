@@ -1,8 +1,9 @@
 'use client';
 
 import { useRef } from 'react';
-import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
-import { Camera, Share2 } from 'lucide-react';
+import { motion, useScroll, useSpring } from 'framer-motion';
+import { useHydratedReducedMotion } from '@/lib/useHydratedReducedMotion';
+import { FaFacebookF, FaInstagram } from 'react-icons/fa';
 import ContactMapCard from '@/components/sections/contact/ContactMapCard';
 import Reveal from '@/components/shared/Reveal';
 import { findUsSteps } from '@/data/contactData';
@@ -11,7 +12,7 @@ import { siteConfig } from '@/data/siteConfig';
 /** How to find us: three landmarks joined by a route that draws itself as you scroll, plus the map. */
 export default function FindUs() {
   const stepsRef = useRef<HTMLOListElement>(null);
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useHydratedReducedMotion();
   const { scrollYProgress } = useScroll({ target: stepsRef, offset: ['start 0.8', 'end 0.6'] });
   const routeProgress = useSpring(scrollYProgress, { stiffness: 110, damping: 26, mass: 0.4 });
 
@@ -71,7 +72,7 @@ export default function FindUs() {
               aria-label="Design N Print on Instagram"
               className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-ink/20 text-ink transition-all duration-300 hover:-translate-y-0.5 hover:bg-ink hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
             >
-              <Camera className="h-4 w-4" />
+              <FaInstagram className="h-4 w-4" aria-hidden="true" />
             </a>
             <a
               href={siteConfig.facebookUrl}
@@ -80,7 +81,7 @@ export default function FindUs() {
               aria-label="Design N Print on Facebook"
               className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-ink/20 text-ink transition-all duration-300 hover:-translate-y-0.5 hover:bg-ink hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
             >
-              <Share2 className="h-4 w-4" />
+              <FaFacebookF className="h-4 w-4" aria-hidden="true" />
             </a>
           </Reveal>
         </div>

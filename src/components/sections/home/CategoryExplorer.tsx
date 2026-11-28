@@ -17,7 +17,7 @@ export default function CategoryExplorer() {
   const [activeIndex, setActiveIndex] = useState(0);
 
   return (
-    <section className="bg-paper py-20 sm:py-28" aria-labelledby="category-heading">
+    <section className="bg-paper py-16 sm:py-24" aria-labelledby="category-heading">
       <div className="mx-auto max-w-7xl px-5 sm:px-10">
         <motion.div
           className="max-w-2xl"
@@ -31,7 +31,7 @@ export default function CategoryExplorer() {
             Six ways we bring your brand to life.
           </h2>
           <p className="mt-4 max-w-lg text-base leading-relaxed text-ink/70">
-            Hover or tap a swatch to open it. Each family has its own page — and every product inside it is shown one by one just below.
+            Hover or tap a swatch to open it, then explore the products in each family.
           </p>
         </motion.div>
 

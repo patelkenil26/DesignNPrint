@@ -53,7 +53,7 @@ export default function ContactHero() {
               href="#job-ticket"
               className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-ink underline decoration-brand-yellow decoration-2 underline-offset-8 transition-colors hover:text-brand-blue focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue"
             >
-              Start a job ticket ↓
+              Send an enquiry ↓
             </a>
           </Reveal>
         </div>

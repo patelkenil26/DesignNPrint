@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion';
+import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { useHydratedReducedMotion } from '@/lib/useHydratedReducedMotion';
 import ProductArt from '@/components/shared/ProductArt';
 import SafeImage from '@/components/shared/SafeImage';
 import type { ProductCardData } from '@/lib/productCards';
@@ -32,7 +33,7 @@ const formatNumber = (value: number) => String(value).padStart(2, '0');
 /** A hand of printed covers that fans out on load, spreads on hover and leans toward the pointer. */
 export default function ProductFan({ products }: ProductFanProps) {
   const [isSpread, setIsSpread] = useState(false);
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useHydratedReducedMotion();
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
   const tiltY = useSpring(useTransform(pointerX, [-0.5, 0.5], [-8, 8]), { stiffness: 120, damping: 20 });

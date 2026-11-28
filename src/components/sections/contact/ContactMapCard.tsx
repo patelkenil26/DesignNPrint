@@ -115,7 +115,7 @@ export default function ContactMapCard() {
               <MapPin className="relative h-5 w-5 text-ink" />
             </span>
             <div className="min-w-0">
-              <p className="font-display text-lg font-bold leading-tight text-ink">Design N Prints</p>
+              <p className="font-display text-lg font-bold leading-tight text-ink">{siteConfig.name}</p>
               <p className="mt-1 flex items-center gap-1.5 text-xs font-medium text-ink/70" role="status">
                 <span className={`h-2 w-2 shrink-0 rounded-full ${status?.isOpen ? 'bg-whatsapp' : 'bg-ink/30'}`} aria-hidden="true" />
                 {status ? status.statusText : 'Checking hours…'}

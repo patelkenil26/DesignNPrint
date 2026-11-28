@@ -126,7 +126,7 @@ const catalogInWritingOrder: Product[] = [
     tagline: 'Recognition, worth framing.',
     intro:
       'Appreciation, achievement, training and school certificates on premium paper — with gold foil, embossing and seals that make every award feel earned.',
-    accent: 'yellow',
+    accent: 'red',
     coverAlt: 'Printed appreciation and award certificates',
     types: [
       { name: 'Appreciation Certificate', line: 'Recognise effort with an elegant, formal layout.' },
@@ -207,7 +207,7 @@ const catalogInWritingOrder: Product[] = [
     tagline: 'Horizontal. Vertical. Yours.',
     intro:
       'Folding and tuck-end cartons in every shape — from pharma and cosmetic packaging to display and gift boxes — printed with sharp detail.',
-    accent: 'blue',
+    accent: 'red',
     coverAlt: 'Printed product boxes',
     types: [
       { name: 'Custom Product Box', line: 'Cartons cut and printed to your product.' },
@@ -245,7 +245,7 @@ const catalogInWritingOrder: Product[] = [
     tagline: 'Every product, beautifully in order.',
     intro:
       'Product catalogues, lookbooks and price lists — wire-bound or perfect-bound, with sharp photography and clean layouts that help your buyers choose.',
-    accent: 'blue',
+    accent: 'yellow',
     coverAlt: 'Printed product catalogues on a desk',
     types: [
       { name: 'Product Catalogue', line: 'Multi-page catalogues, bound beautifully.' },
@@ -261,7 +261,7 @@ const catalogInWritingOrder: Product[] = [
     tagline: 'Your brand, every day of the year.',
     intro:
       'Wall, poster, desk, card and magnetic calendars — printed in time for the new year, so your name stays in view for twelve months.',
-    accent: 'red',
+    accent: 'yellow',
     coverAlt: 'Printed wall and desk calendars',
     types: [
       { name: 'Wall Calendar', line: 'Brand impressions on the wall for a whole year.' },
@@ -278,7 +278,7 @@ const catalogInWritingOrder: Product[] = [
     tagline: 'Every invoice, in order.',
     intro:
       'Challan books, bill books and receipt books with your company details — numbered, perforated and carbonless options for everyday business.',
-    accent: 'green',
+    accent: 'red',
     coverAlt: 'Printed challan and bill books',
     needsConfirmation: true,
     types: [
@@ -295,7 +295,7 @@ const catalogInWritingOrder: Product[] = [
     tagline: 'Carry it. Gift it. Brand it.',
     intro:
       'Cotton and custom pouches in your size and finish — for retail, food, cosmetics, seeds and gifting.',
-    accent: 'blue',
+    accent: 'yellow',
     coverAlt: 'Custom printed pouches',
     types: [
       { name: 'Stand-up Pouch', line: 'Stands on the shelf, seals to stay fresh.' },
@@ -375,7 +375,7 @@ const catalogInWritingOrder: Product[] = [
     tagline: 'Clear, sharp, lasting.',
     intro:
       'Acrylic name plates, signage and display boards — cut, printed and finished for offices, shops and events.',
-    accent: 'green',
+    accent: 'yellow',
     coverAlt: 'Acrylic signage and display boards',
     needsConfirmation: true,
     types: [
@@ -394,7 +394,7 @@ const catalogInWritingOrder: Product[] = [
     tagline: 'Big. Bold. Weather-ready.',
     intro:
       'Large-format flex banners, roller standees and backdrops — high-resolution printing that is ready before the doors open.',
-    accent: 'green',
+    accent: 'yellow',
     coverAlt: 'Printed flex banners and roller standees',
     types: [
       { name: 'Outdoor Flex Banner', line: 'Weather-resistant banners for hoardings and shopfronts.' },

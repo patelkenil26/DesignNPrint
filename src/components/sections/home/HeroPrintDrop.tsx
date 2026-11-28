@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { motion, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionValue } from 'framer-motion';
+import { motion, useMotionValue, useSpring, useTransform, type MotionValue } from 'framer-motion';
+import { useHydratedReducedMotion } from '@/lib/useHydratedReducedMotion';
 import { ArrowRight, ChevronDown, MessageCircle } from 'lucide-react';
 import LinkButton from '@/components/shared/LinkButton';
 import RegisteredImage from '@/components/shared/RegisteredImage';
@@ -20,7 +21,9 @@ interface HeroProofProps {
 
 /** One printed proof: drops in, snaps into register, then floats and leans toward the pointer. */
 function HeroProof({ layout, pointerX, pointerY, isMotionAllowed }: HeroProofProps) {
-  const [isRegistered, setIsRegistered] = useState(!isMotionAllowed);
+  const [hasRegistered, setIsRegistered] = useState(false);
+  // with reduced motion there is no intro: the proof is shown already in register
+  const isRegistered = hasRegistered || !isMotionAllowed;
   const offsetX = useTransform(pointerX, (value) => value * layout.depth);
   const offsetY = useTransform(pointerY, (value) => value * layout.depth);
 
@@ -58,7 +61,7 @@ function HeroProof({ layout, pointerX, pointerY, isMotionAllowed }: HeroProofPro
 
 /** Home hero — product proofs "print in" as three ink plates snap into register, with pointer parallax. */
 export default function HeroPrintDrop() {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useHydratedReducedMotion();
   const isMotionAllowed = !prefersReducedMotion;
   const rawPointerX = useMotionValue(0);
   const rawPointerY = useMotionValue(0);
@@ -105,10 +108,10 @@ export default function HeroPrintDrop() {
 
           <div className="mt-7 flex flex-wrap gap-3">
             <LinkButton href={buildWhatsAppLink('Hi Design N Print, I would like a quote.')} isExternal variant="whatsapp">
-              <MessageCircle className="h-4 w-4" /> Get a Quote on WhatsApp
+              <MessageCircle className="h-4 w-4" /> Get a quote on WhatsApp
             </LinkButton>
             <LinkButton href="/services" variant="outline">
-              Explore Services <ArrowRight className="h-4 w-4" />
+              Explore services <ArrowRight className="h-4 w-4" />
             </LinkButton>
           </div>
 

@@ -10,11 +10,12 @@ import ContactForm from '@/components/sections/contact/ContactForm';
 // import JobTicketForm from '@/components/sections/contact/JobTicketForm';
 // import QuoteChecklist from '@/components/sections/contact/QuoteChecklist';
 import Reveal from '@/components/shared/Reveal';
+import { enquiryIntro } from '@/data/contactData';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Contact Design N Print | Design & Printing Services in Naroda, Ahmedabad',
   description:
-    'Get a quote or visit us in Naroda, Ahmedabad. Call, WhatsApp or fill a job ticket — we reply the same day.',
+    'Get a quote or visit us in Naroda, Ahmedabad. Call, WhatsApp or send an enquiry — we reply the same day.',
   path: '/contact',
   keywords: ['printing services Naroda contact', 'printing quote Ahmedabad', 'Design N Print phone', 'printing services near me'],
 });
@@ -64,15 +65,19 @@ export default function ContactPage() {
           </div>
           */}
 
-          <Reveal className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted">Send an enquiry</p>
-            <h2 id="ticket-heading" className="mt-3 text-balance font-display text-3xl font-bold leading-tight text-ink sm:text-5xl">
-              Tell us what you need.
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-ink/70">Pick a service, leave your details — we reply the same day.</p>
-          </Reveal>
+          <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
+            <Reveal>
+              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted">Send an enquiry</p>
+              <h2 id="ticket-heading" className="mt-3 text-balance font-display text-3xl font-bold leading-tight text-ink sm:text-5xl">
+                Tell us what you need.
+              </h2>
+              <div className="mt-5 max-w-lg space-y-4 text-base leading-relaxed text-ink/70">
+                {enquiryIntro.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+            </Reveal>
 
-          <div className="mt-10">
             <Suspense fallback={<p className="text-center text-sm text-muted">Loading the form…</p>}>
               <ContactForm />
             </Suspense>
