@@ -51,8 +51,8 @@ Har step ke aage `[ ]` hai — kar do to `[x]` kar dena.
 - [ ] Hours site ke saath same: Mon–Sat 10:00–19:00, Sunday closed.
 - [ ] Phone, address bilkul site jaisa (NAP same: naam, address, phone).
 - [ ] Services / Products add karo (21 products ki list `src/data/productCatalog.ts` me hai).
-- [ ] Kam se kam 10–15 real photos: press, machines, finished work, team.
-- [ ] Description me "printing press in Ahmedabad since 2008" likho (750 chars tak).
+- [ ] Kam se kam 10–15 real photos: finished work, office, team.
+- [ ] Description me "design and printing services in Ahmedabad since 2008" likho (750 chars tak).
 - [ ] Review link customers ko bhejo: `https://search.google.com/local/writereview?placeid=ChIJD_1aL2sKCGwRynL88rkay5s`
 - [ ] Har review ka reply do. Target: 20+ real reviews, jisme service ka naam ho ("visiting card", "pharma box").
 - [ ] Weekly 1 Google Post (new work / offer) daalo.
@@ -64,14 +64,14 @@ Har step ke aage `[ ]` hai — kar do to `[x]` kar dena.
 - [ ] TradeIndia
 - [ ] Facebook page + Instagram bio me website link
 - [ ] LinkedIn company page
-- [ ] YouTube channel (press ke short videos) — description me website link
+- [ ] YouTube channel (kaam ke short videos) — description me website link
 - [ ] Ahmedabad / Gujarat printing-packaging association ya GIDC directory (backlink)
 - [ ] Apple Maps (Apple Business Connect) — iPhone users ke liye
 - [ ] Bing Places (Bing Webmaster se import ho jata hai)
 
 ## 5. Backlinks / Authority (dheere dheere)
 - [ ] Client ya supplier websites se "printing partner" mention + link maango.
-- [ ] Local news / blogs me "Ahmedabad printing press" story ya guest post.
+- [ ] Local news / blogs me "Ahmedabad design and printing services" story ya guest post.
 - [ ] Har naya project ka photo + short case-study blog (hamari site par) — fir social par share.
 
 ## 6. Content (index hone ke baad ranking ke liye)
@@ -91,7 +91,7 @@ Har step ke aage `[ ]` hai — kar do to `[x]` kar dena.
 - [ ] Lighthouse / PageSpeed Insights chalao (mobile) — 3D scenes ka load check karo.
 - [ ] Broken links aur 404 check karo.
 - [ ] Naye reviews ka reply, naye photos upload.
-- [ ] Rank check: "printing press in Ahmedabad", "visiting card printing Ahmedabad", "box printing Ahmedabad".
+- [ ] Rank check: "printing services in Ahmedabad", "visiting card printing Ahmedabad", "box printing Ahmedabad".
 
 ## 9. Common problems
 | Problem | Kya karna hai |

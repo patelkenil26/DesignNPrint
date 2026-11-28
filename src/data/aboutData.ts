@@ -66,20 +66,20 @@ export const timelineMilestones: TimelineMilestone[] = [
   {
     id: 'growth',
     year: 'Growth',
-    title: 'A leading offset press',
+    title: 'Offset printing services',
     description: 'Complex jobs for commerce and industry across Gujarat — executed with timely delivery.',
   },
   {
     id: 'today',
     year: 'Today',
     title: 'Print, packaging and more',
-    description: 'From visiting cards to rigid boxes, labels, files and display — all under one roof.',
+    description: 'From visiting cards to rigid boxes, labels, files and display — all in one place.',
   },
 ];
 
 /** The line that scrolls in word by word. Built from the site's existing copy — no new claims. */
 export const aboutManifesto =
-  'Fine-quality printing and packaging for the commerce and industry of Gujarat — designed, printed and finished under one roof, checked by hand at every step, and delivered on time.';
+  'Fine-quality printing and packaging for the commerce and industry of Gujarat — designed, printed and finished by one team, checked by hand at every step, and delivered on time.';
 
 export interface StoryHighlight {
   id: string;
@@ -91,9 +91,9 @@ export interface StoryHighlight {
 export const storyHighlights: StoryHighlight[] = [
   {
     id: 'offset',
-    label: 'Offset press',
+    label: 'Offset printing',
     title: 'Fine-quality printing',
-    body: 'A leading offset press in Ahmedabad, serving commerce and industry across Gujarat.',
+    body: 'Offset printing services in Ahmedabad, serving commerce and industry across Gujarat.',
   },
   {
     id: 'complex',

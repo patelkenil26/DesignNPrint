@@ -1,7 +1,7 @@
 import Reveal from '@/components/shared/Reveal';
 import { pressSteps } from '@/data/homeData';
 
-/** Four-step "what happens after you say yes" strip — same steps as the home-page press story. */
+/** Four-step "what happens after you say yes" strip — same steps as the home-page process story. */
 export default function ProductProcess() {
   return (
     <section className="bg-paper-deep/60 py-16 sm:py-24" aria-labelledby="process-heading">

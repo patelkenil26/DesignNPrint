@@ -1,23 +1,24 @@
 import React from "react";
 import { FaFacebookF, FaInstagram, FaWhatsapp } from "react-icons/fa";
-import { ArrowRight, Clock, Mail, MapPin, Phone } from "lucide-react";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
+import LinkButton from "@/components/shared/LinkButton";
 import FooterOpenStatus from "@/components/shared/Footer/FooterOpenStatus";
 import AhmedabadSkyline from "@/components/shared/Footer/AhmedabadSkyline";
 import { invitationsCopy } from "@/data/invitationsData";
-import { productCatalog } from "@/data/productCatalog";
+// import { productCatalog } from "@/data/productCatalog"; // only used by the "What we print" footer block
 import { buildWhatsAppLink, siteConfig } from "@/data/siteConfig";
 
 const quickLinks = [
   { label: "Home", href: "/" },
-  { label: "All products", href: "/services" },
+  { label: "Services", href: "/services" },
   { label: invitationsCopy.navLabel, href: invitationsCopy.path },
-  { label: "Areas we serve", href: "/areas" },
-  { label: "Printing guides", href: "/guides" },
+  // { label: "Areas we serve", href: "/areas" }, // hidden for now
+  // { label: "Printing guides", href: "/guides" }, // hidden for now
   { label: "About Us", href: "/about" },
   { label: "Contact", href: "/contact" },
-  { label: "Start a job ticket", href: "/contact#job-ticket" },
+  // { label: "Start a job ticket", href: "/contact#job-ticket" }, // hidden for now
 ];
 
 const socialLinks = [
@@ -37,20 +38,30 @@ const Footer = () => {
       <span className="cmyk-strip block h-1.5 w-full" aria-hidden="true" />
 
       {/* closing call-to-action */}
-      <div className="mx-auto hidden max-w-7xl flex-wrap items-center justify-between gap-6 px-5 sm:flex sm:px-10 sm:pb-2 sm:pt-12">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-5 px-5 pt-8 sm:px-10">
         <p className="max-w-xl font-display text-2xl font-bold leading-tight sm:text-3xl">
           Have a job in mind? <span className="text-brand-yellow">Tell us — we reply the same day.</span>
         </p>
-        <Link
-          href="/contact#job-ticket"
-          className="group inline-flex items-center gap-2 rounded-full bg-brand-yellow px-6 py-3.5 text-sm font-semibold text-ink transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-        >
-          Start a job ticket
-          <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-        </Link>
+        <div className="flex flex-wrap gap-3">
+          <LinkButton href={`tel:+${siteConfig.whatsappNumber}`} variant="accent" isExternal>
+            <Phone className="h-4 w-4" aria-hidden="true" /> Call us
+          </LinkButton>
+          <LinkButton href={buildWhatsAppLink("Hi Design N Print, I would like a quote.")} variant="whatsapp" isExternal>
+            <FaWhatsapp className="h-4 w-4" aria-hidden="true" /> WhatsApp
+          </LinkButton>
+        </div>
       </div>
 
-      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-8 px-5 py-8 sm:gap-10 sm:px-10 sm:py-14 lg:grid-cols-[1.2fr_0.8fr_1.4fr_1.2fr]">
+      {/* link columns, with the Ahmedabad skyline faded in behind them (decorative, so it adds no height of its own) */}
+      <div className="relative">
+        <div
+          className="pointer-events-none absolute inset-x-0 bottom-0 opacity-[0.14] [mask-image:linear-gradient(to_top,black_20%,transparent_90%)]"
+          aria-hidden="true"
+        >
+          <AhmedabadSkyline />
+        </div>
+
+      <div className="relative mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-8 px-5 py-8 sm:grid-cols-3 sm:gap-10 sm:px-10 sm:py-10 lg:grid-cols-[1.4fr_0.8fr_1.2fr] lg:gap-16">
         {/* Brand */}
         <div className="col-span-2 flex items-center justify-between gap-4 sm:col-span-1 sm:block">
           <Link href="/" aria-label="Design N Print — home" className="relative block h-11 w-36 sm:mb-5 sm:h-12 sm:w-40">
@@ -90,7 +101,7 @@ const Footer = () => {
           </ul>
         </nav>
 
-        {/* Products */}
+        {/* Products — "What we print" (hidden for now, uncomment to restore)
         <nav aria-label="Products" className="col-span-2 sm:col-span-1">
           <h2 className={footerHeadingClasses}>What we print</h2>
           <ul className="flex flex-wrap gap-2 text-xs text-white/70 sm:grid sm:grid-cols-2 sm:gap-x-6 sm:gap-y-3 sm:text-sm sm:text-white/60">
@@ -103,6 +114,7 @@ const Footer = () => {
             ))}
           </ul>
         </nav>
+        */}
 
         {/* Contact */}
         <div className="col-span-2 sm:col-span-1">
@@ -159,9 +171,7 @@ const Footer = () => {
           </ul>
         </div>
       </div>
-
-      {/* Ahmedabad skyline scene */}
-      <AhmedabadSkyline />
+      </div>
 
       <div className="relative border-t border-white/10 px-5 pb-24 pt-6 text-center text-sm text-white/50 sm:pb-6">
         <p className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">

@@ -5,7 +5,7 @@ import LinkButton from '@/components/shared/LinkButton';
 import { buildWhatsAppLink, siteConfig } from '@/data/siteConfig';
 import { useBusinessStatus } from '@/lib/useBusinessStatus';
 
-/** "The desk" — live Ahmedabad time, whether the press is open, and the two fastest ways to reach us. */
+/** "The desk" — live Ahmedabad time, whether we are open, and the two fastest ways to reach us. */
 export default function DeskCard() {
   const status = useBusinessStatus();
 
@@ -49,12 +49,9 @@ export default function DeskCard() {
           <LinkButton href={buildWhatsAppLink('Hi Design N Print, I would like a quote.')} isExternal variant="whatsapp">
             <MessageCircle className="h-4 w-4" /> WhatsApp us
           </LinkButton>
-          <a
-            href={`tel:+${siteConfig.whatsappNumber}`}
-            className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 px-6 py-3.5 text-sm font-semibold transition-all duration-300 hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-ink active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
-          >
+          <LinkButton href={`tel:+${siteConfig.whatsappNumber}`} variant="outline-light">
             <Phone className="h-4 w-4" /> Call now
-          </a>
+          </LinkButton>
         </div>
       </div>
     </div>

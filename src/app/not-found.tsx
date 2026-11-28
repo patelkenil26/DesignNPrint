@@ -34,7 +34,7 @@ export default function NotFound() {
             Page not found
           </p>
           <h1 id="not-found-heading" className="mt-3 font-display text-3xl font-bold leading-tight text-ink sm:text-5xl">
-            This page went off the press.
+            This page went missing.
           </h1>
           <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-ink/70">
             The address may have changed or the page may have moved. Head back home, or tell us what you were looking for

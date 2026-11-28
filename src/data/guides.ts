@@ -49,7 +49,7 @@ export const guides: Guide[] = [
     title: 'Visiting card paper and GSM guide: which card should you choose?',
     metaTitle: 'Visiting Card Paper & GSM Guide – Which Card to Choose | Design N Print',
     description:
-      'Compare art card, matt, non-tearable, metallic and textured visiting cards, and learn which GSM feels premium. A plain-language guide from a printing press in Ahmedabad.',
+      'Compare art card, matt, non-tearable, metallic and textured visiting cards, and learn which GSM feels premium. A plain-language guide from a design and printing service in Ahmedabad.',
     summary: 'Art card, matt, NT, metallic or textured — and how many GSM feels right in the hand.',
     eyebrow: 'Visiting cards',
     readMinutes: 4,
@@ -120,7 +120,7 @@ export const guides: Guide[] = [
     title: 'How to prepare a print-ready file: bleed, CMYK and resolution',
     metaTitle: 'Print-Ready File Guide – Bleed, CMYK, 300 DPI | Design N Print',
     description:
-      'A short checklist for sending artwork to a printing press: bleed, safe margin, CMYK colour mode, 300 DPI images, fonts and the right file formats.',
+      'A short checklist for sending artwork for printing: bleed, safe margin, CMYK colour mode, 300 DPI images, fonts and the right file formats.',
     summary: 'Bleed, CMYK, 300 DPI and fonts — the checklist that avoids reprints and delays.',
     eyebrow: 'Artwork',
     readMinutes: 3,
@@ -147,7 +147,7 @@ export const guides: Guide[] = [
       {
         heading: 'Colour: CMYK, not RGB',
         paragraphs: [
-          'Screens mix light (RGB); presses mix ink (CMYK — cyan, magenta, yellow and black). Convert your artwork to CMYK before sending, otherwise very bright screen colours — neon greens, electric blues — will print duller than you expect.',
+          'Screens mix light (RGB); printing mixes ink (CMYK — cyan, magenta, yellow and black). Convert your artwork to CMYK before sending, otherwise very bright screen colours — neon greens, electric blues — will print duller than you expect.',
           'For brand colours that must match exactly, tell us the Pantone reference or send a printed sample.',
         ],
       },
@@ -205,7 +205,7 @@ export const guides: Guide[] = [
       'mono carton printing Ahmedabad',
       'rigid box vs mono carton',
       'corrugated box vs carton',
-      'packaging box manufacturer Gujarat',
+      'packaging box printing Gujarat',
       'custom packaging boxes Ahmedabad',
     ],
     quickAnswer:
@@ -353,7 +353,7 @@ export const guides: Guide[] = [
       {
         heading: 'How offset printing works',
         paragraphs: [
-          'Offset printing transfers ink from metal plates to a rubber blanket and then to paper. Plates take time to set up, but once the press runs, each extra sheet costs very little — which is why catalogues, brochures, packaging and large print runs are printed this way.',
+          'Offset printing transfers ink from metal plates to a rubber blanket and then to paper. Plates take time to set up, but once printing starts, each extra sheet costs very little — which is why catalogues, brochures, packaging and large print runs are printed this way.',
           'It also gives the most accurate, consistent colour across a whole run, supports special inks such as Pantone, and prints on the widest range of papers and boards.',
         ],
       },

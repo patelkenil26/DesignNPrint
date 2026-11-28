@@ -9,8 +9,8 @@
 - `/areas` + 11 area pages (`src/data/serviceAreas.ts`) — add a new area by adding one object.
 
 ## Added in the 2026-11-12 SEO pass
-- **Titles / descriptions:** keyword-first titles on every page (home: "Printing Press in Ahmedabad | Packaging & Cards"; products: "<Product> Printing in Ahmedabad – N Types"); descriptions auto-trimmed to ≤158 chars (`fitDescription` in `src/lib/seo.ts`). Home title/description live in `siteConfig.seoTitle` / `seoDescription`.
-- **Keywords:** `siteConfig.seoKeywords` + per-product (`buildProductKeywords`) and per-area (`buildAreaKeywords`) phrases, including "near me" and "manufacturer" variants.
+- **Titles / descriptions:** keyword-first titles on every page (home: "Printing Services in Ahmedabad | Packaging & Cards"; products: "<Product> Printing in Ahmedabad – N Types"); descriptions auto-trimmed to ≤158 chars (`fitDescription` in `src/lib/seo.ts`). Home title/description live in `siteConfig.seoTitle` / `seoDescription`.
+- **Keywords:** `siteConfig.seoKeywords` + per-product (`buildProductKeywords`) and per-area (`buildAreaKeywords`) phrases, including "near me" and "printing services" variants.
 - **Share cards with the logo:** every Open Graph image (home, product, area, guide) now carries the square DNP mark; schema `logo` is the same square mark (`siteConfig.logoMarkPath`).
 - **hreflang** (`en-IN` + `x-default`) and geo meta tags (`geo.region`, `geo.position`, `ICBM`).
 - **Schema:** LocalBusiness gets ImageObject logo, contactPoint, OfferCatalog, city-level `areaServed`; WebSite gets alternate names; home gets WebPage + ItemList; products get image / url / keywords; guides get Article.

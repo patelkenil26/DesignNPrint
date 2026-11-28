@@ -7,7 +7,7 @@ export type BrandAccent = 'red' | 'yellow' | 'green' | 'blue';
 /* ───────────── Hero (print-drop collage) ───────────── */
 export const heroCopy = {
   title: 'Print that you can feel.',
-  body: 'Visiting cards to luxury packaging — designed and printed under one roof in Naroda, Ahmedabad.',
+  body: 'Visiting cards to luxury packaging — design and printing services in Naroda, Ahmedabad.',
 };
 
 /** The proofs that "print in" on the hero. Extras and brand art only — every product has its own place further down. */
@@ -87,7 +87,7 @@ export const heroProofs: HeroProofLayout[] = [
   },
 ];
 
-/* ───────────── Press process ───────────── */
+/* ───────────── Printing process ───────────── */
 export interface PressStep {
   id: string;
   number: string;
@@ -316,7 +316,7 @@ export const trustPoints: TrustPoint[] = [
   { id: 'proof', icon: 'proof', title: 'Digital proof first', detail: 'You approve before we print' },
   { id: 'express', icon: 'express', title: 'Express dispatch', detail: '24–48 hrs on selected jobs' },
   { id: 'delivery', icon: 'delivery', title: 'Gujarat & India', detail: 'Packed and shipped to you' },
-  { id: 'location', icon: 'location', title: 'Ahmedabad', detail: 'Visit our press in person' },
+  { id: 'location', icon: 'location', title: 'Ahmedabad', detail: 'Visit us in person' },
 ];
 
 /* ───────────── "Two ways to start" ───────────── */
@@ -364,7 +364,7 @@ export const homeFaqs: FaqItem[] = [
     id: 'design-too',
     question: 'Do you design as well as print?',
     answer:
-      'Yes. Our team can design from scratch, improve an existing design, or print your finished artwork as it is — all under one roof in Ahmedabad.',
+      'Yes. Our team can design from scratch, improve an existing design, or print your finished artwork as it is — all in one place in Ahmedabad.',
   },
   {
     id: 'proof',
@@ -391,11 +391,11 @@ export const homeFaqs: FaqItem[] = [
   {
     id: 'delivery',
     question: 'Do you deliver outside Ahmedabad?',
-    answer: 'Yes — we dispatch across Gujarat and India. You can also visit our press in Ahmedabad.',
+    answer: 'Yes — we dispatch across Gujarat and India. You can also visit us in Ahmedabad.',
   },
 ];
 
-/* ───────────── Job ticket (how a job moves through the press) ───────────── */
+/* ───────────── Job ticket (how a job moves from start to finish) ───────────── */
 export interface JobTicketLine {
   id: string;
   title: string;
@@ -420,7 +420,7 @@ export const jobTicketLines: JobTicketLine[] = [
     title: 'Four-colour printing',
     note: 'Cyan, magenta, yellow and black, perfectly registered.',
     image: '/images/products/box/cover.jpg',
-    imageAlt: 'Printed cartons coming off the press',
+    imageAlt: 'Freshly printed cartons',
   },
   {
     id: 'finish',
@@ -442,13 +442,13 @@ export const jobTicketLines: JobTicketLine[] = [
 /* ───────────── SEO copy (home) ───────────── */
 /**
  * Crawlable, human-readable summary of what the business is and where it works — the sentences search
- * engines and AI assistants quote for "printing press in Ahmedabad". Facts only; keep in line with siteConfig.
+ * engines and AI assistants quote for "printing services in Ahmedabad". Facts only; keep in line with siteConfig.
  */
 export const homeSeoCopy = {
-  eyebrow: 'Printing press in Ahmedabad',
-  heading: 'Your printing and packaging press in Naroda, Ahmedabad.',
+  eyebrow: 'Printing services in Ahmedabad',
+  heading: 'Your design, printing and packaging partner in Naroda, Ahmedabad.',
   paragraphs: [
-    'Design N Print is an offset printing and packaging press in Naroda, Ahmedabad, working since 2008. We design and print visiting cards, brochures, pamphlets, letterheads, stickers, bottle labels, boxes, pouches, books, bill books, corrugated and rigid boxes, flex banners and more — all under one roof.',
+    'Design N Print provides design, printing and packaging services in Naroda, Ahmedabad, since 2008. We design and print visiting cards, brochures, pamphlets, letterheads, stickers, bottle labels, boxes, pouches, books, bill books, corrugated and rigid boxes, flex banners and more — all in one place.',
     'Businesses in Naroda GIDC, Odhav, Vatva, Sanand, Gandhinagar and across Gujarat use us for packaging printing and everyday stationery, from pharma and cosmetics cartons to corporate stationery. You approve a digital proof before a single sheet is printed, and we dispatch across Gujarat and India.',
   ],
   productsHeading: 'What we print',

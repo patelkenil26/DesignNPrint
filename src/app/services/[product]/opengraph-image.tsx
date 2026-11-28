@@ -15,7 +15,7 @@ export default async function ProductOpenGraphImage({ params }: { params: Promis
   return renderOgCard({
     eyebrow: 'Printing in Ahmedabad',
     title: product ? product.name : 'Printing & packaging',
-    subtitle: product ? `${product.tagline} ${product.types.length} types, designed and printed under one roof.` : undefined,
+    subtitle: product ? `${product.tagline} ${product.types.length} types, with design and printing in one place.` : undefined,
     accent: product?.accent ?? 'red',
   });
 }

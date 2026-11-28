@@ -30,7 +30,7 @@ interface ProofSheetProps {
   isPriority?: boolean;
 }
 
-/** The little squares and ramp every press sheet carries along its edge. */
+/** The little squares and ramp every print sheet carries along its edge. */
 function ColourBar({ label }: { label: string }) {
   return (
     <div className="mt-2 flex items-center gap-2 sm:mt-3" aria-hidden="true">
@@ -45,7 +45,7 @@ function ColourBar({ label }: { label: string }) {
   );
 }
 
-/** Crop marks and a registration target in the corners, like the edge of a real press proof. */
+/** Crop marks and a registration target in the corners, like the edge of a real print proof. */
 function PressMarks() {
   const corners = [
     'left-0 top-0 -translate-x-full -translate-y-full border-b border-r',

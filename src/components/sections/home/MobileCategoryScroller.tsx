@@ -1,8 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
+import LinkButton from '@/components/shared/LinkButton';
 import SafeImage from '@/components/shared/SafeImage';
 import { getCategoryHref, productCategories } from '@/data/categories';
 
@@ -78,13 +78,9 @@ export default function MobileCategoryScroller() {
                   <h3 className="mt-1 font-display text-xl font-bold leading-tight sm:text-3xl">{category.name}</h3>
                   <p className="mt-1.5 max-w-md text-sm leading-relaxed text-white/80">{category.blurb}</p>
                   <div className="mt-3 flex flex-wrap items-center gap-2.5">
-                    <Link
-                      href={getCategoryHref(category.slug)}
-                      tabIndex={isActive ? 0 : -1}
-                      className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-sm font-semibold text-ink transition-all active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-yellow"
-                    >
+                    <LinkButton href={getCategoryHref(category.slug)} tabIndex={isActive ? 0 : -1} variant="light" size="sm">
                       Explore {category.name.split(',')[0]} <ArrowRight className="h-4 w-4" />
-                    </Link>
+                    </LinkButton>
                     <span className="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-white/10 px-3 py-1.5 text-xs font-semibold backdrop-blur">
                       <span className="font-display text-sm font-black text-brand-yellow">{category.productSlugs.length}</span>
                       {category.productSlugs.length === 1 ? 'product' : 'products'}

@@ -26,8 +26,8 @@ const shiftDateKey = (dateKey: string, daysAhead: number): string =>
   new Date(Date.parse(`${dateKey}T00:00:00Z`) + daysAhead * 86_400_000).toISOString().slice(0, 10);
 
 /**
- * Works out whether the press is open right now, using Ahmedabad time whatever the visitor's timezone is.
- * `closedDays` are festival holidays (Diwali, Uttarayan …) — the press is shut on those even on a normal working weekday.
+ * Works out whether we are open right now, using Ahmedabad time whatever the visitor's timezone is.
+ * `closedDays` are festival holidays (Diwali, Uttarayan …) — we are shut on those even on a normal working weekday.
  */
 export function computeBusinessStatus(now: Date, closedDays: readonly ClosedDay[] = []): BusinessStatus {
   const { timeZone, openWeekdays, openHour, closeHour } = siteConfig.businessHours;

@@ -63,14 +63,14 @@ export function buildPageMetadata({
   };
 }
 
-/** Search phrases for a product page: the product, each type, and the "near me / manufacturer" variants buyers type. */
+/** Search phrases for a product page: the product, each type, and the "near me / services" variants buyers type. */
 export function buildProductKeywords(product: Product): string[] {
   const name = product.name.toLowerCase();
   return [
     `${name} printing in Ahmedabad`,
     `${name} printing near me`,
     `${name} printing Gujarat`,
-    `${name} manufacturer Ahmedabad`,
+    `${name} printing services Ahmedabad`,
     `custom ${name} printing`,
     `buy ${name} online Ahmedabad`,
     ...product.types.map((type) => `${type.name.toLowerCase()} Ahmedabad`),
@@ -81,12 +81,12 @@ export function buildProductKeywords(product: Product): string[] {
 export function buildAreaKeywords(area: ServiceArea): string[] {
   const place = area.name;
   return [
-    `printing press in ${place}`,
+    `printing services in ${place}`,
     `printing services ${place}`,
     `packaging printing ${place}`,
     `visiting card printing ${place}`,
     `box printing ${place}`,
-    `printing press near ${place}`,
+    `printing services near ${place}`,
   ];
 }
 
@@ -127,7 +127,7 @@ export function buildLocalBusinessSchema() {
     slogan: siteConfig.slogan,
     url: siteConfig.siteUrl,
     description:
-      'Offset printing and packaging press in Ahmedabad — visiting cards, brochures, boxes, stickers, pouches and more, designed and printed under one roof since 2008.',
+      'Design, printing and packaging services in Ahmedabad — visiting cards, brochures, boxes, stickers, pouches and more, all in one place since 2008.',
     foundingDate: String(siteConfig.foundedYear),
     telephone: `+${siteConfig.whatsappNumber}`,
     email: siteConfig.email,

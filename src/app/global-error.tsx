@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react';
 import './globals.css';
+import Button from '@/components/shared/Button';
 
 interface GlobalErrorProps {
   error: Error & { digest?: string };
@@ -23,13 +24,9 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
           <p className="mt-4 text-base leading-relaxed text-white/70">
             Something went wrong while loading the page. Please try again in a moment.
           </p>
-          <button
-            type="button"
-            onClick={reset}
-            className="mt-8 rounded-full bg-brand-yellow px-6 py-3.5 text-sm font-semibold text-ink transition-transform hover:-translate-y-0.5 active:scale-95"
-          >
+          <Button onClick={reset} variant="accent" className="mt-8">
             Try again
-          </button>
+          </Button>
         </div>
       </body>
     </html>

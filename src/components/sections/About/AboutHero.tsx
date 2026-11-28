@@ -15,7 +15,7 @@ const heroFacts = [
   { id: 'clients', value: `${proofStatCounts.clients}+`, label: 'clients' },
 ] as const;
 
-/** About hero — a headline that snaps into registration, next to a drawn press sheet. */
+/** About hero — says who we are in the very first line, next to a drawn print sheet. */
 export default function AboutHero() {
   return (
     <section className="bg-studio relative overflow-hidden" aria-labelledby="about-heading">
@@ -43,19 +43,19 @@ export default function AboutHero() {
 
           <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-muted">
             <span className="cmyk-strip h-1.5 w-8 rounded-full" />
-            Since {siteConfig.foundedYear} · {siteConfig.location}
+            Quick designing. Quality printing.
           </p>
           <h1
             id="about-heading"
-            className="mt-4 text-balance font-display text-[clamp(2.5rem,11.5vw,3.4rem)] font-bold leading-[1.02] tracking-tight text-ink sm:text-7xl"
+            className="mt-4 text-balance font-display text-[clamp(2.1rem,9vw,2.75rem)] font-bold leading-[1.08] tracking-tight text-ink sm:text-6xl"
           >
-            <RegisteredText>Quick designing. Quality printing.</RegisteredText>
+            <RegisteredText>{`${siteConfig.name} offers design and printing services in ${siteConfig.location}.`}</RegisteredText>
           </h1>
 
           <Reveal delay={0.2}>
             <p className="mt-6 max-w-lg text-base leading-relaxed text-ink/70 sm:text-lg">
-              Design N Print is a leading offset press in Ahmedabad — fine-quality printing and supporting services for
-              the commerce and industry of Gujarat.
+              Since {siteConfig.foundedYear}, we have been providing design and printing services to businesses across Gujarat — visiting
+              cards, brochures, labels, packaging boxes and more, with careful quality and timely delivery.
             </p>
             <div className="mt-8 flex flex-col gap-3 min-[420px]:flex-row min-[420px]:flex-wrap">
               <LinkButton href="/contact" variant="solid">

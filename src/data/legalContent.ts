@@ -40,7 +40,7 @@ export const privacyPolicy: LegalDocument = {
       id: 'who-we-are',
       title: 'Who we are',
       paragraphs: [
-        `${siteConfig.name} is an offset printing and packaging press based in ${siteConfig.location}, Gujarat, India, serving businesses since ${siteConfig.foundedYear}. In this policy, “we”, “us” and “our” mean ${siteConfig.name}.`,
+        `${siteConfig.name} provides design, printing and packaging services and is based in ${siteConfig.location}, Gujarat, India, serving businesses since ${siteConfig.foundedYear}. In this policy, “we”, “us” and “our” mean ${siteConfig.name}.`,
       ],
     },
     {

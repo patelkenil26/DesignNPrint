@@ -31,9 +31,9 @@ function buildBusinessFacts(): string[] {
 
 export function buildLlmsTxt(): string {
   const lines = [
-    `# ${siteConfig.name} — Offset Printing & Packaging Press, Ahmedabad`,
+    `# ${siteConfig.name} — Design, Printing & Packaging Services, Ahmedabad`,
     '',
-    `> Offset printing and packaging press in ${siteConfig.location}, Gujarat, India, operating since ${siteConfig.foundedYear}. Designs and prints ${productCatalog.length} product families — visiting cards, brochures, boxes, stickers, pouches and more — under one roof.`,
+    `> Design, printing and packaging services in ${siteConfig.location}, Gujarat, India, operating since ${siteConfig.foundedYear}. Designs and prints ${productCatalog.length} product families — visiting cards, brochures, boxes, stickers, pouches and more — all in one place.`,
     '',
     '## Business',
     ...buildBusinessFacts(),
@@ -97,7 +97,7 @@ export function buildLlmsFullTxt(): string {
     '1. Message us on WhatsApp (or fill the job ticket on the contact page) with product, size, quantity and finish.',
     '2. We design from scratch, improve your artwork or print your finished file.',
     '3. You approve a digital proof before a single sheet is run.',
-    '4. We print, finish and deliver or hand over at our press.',
+    '4. We print, finish and deliver or hand over at our office.',
     '',
     'Price depends on quantity, paper or material, size and finishing; a clear quote is shared after the brief.',
     '',
@@ -131,7 +131,7 @@ export function buildProductMarkdown(product: Product): string {
     '',
     `Source: ${absoluteUrl(`/services/${product.slug}`)} · Last updated ${siteConfig.contentLastUpdated}`,
     '',
-    `${siteConfig.name}, a printing press in ${siteConfig.location} since ${siteConfig.foundedYear}, designs and prints ${product.name.toLowerCase()} in ${product.types.length} types. ${product.intro}`,
+    `${siteConfig.name}, a design and printing service in ${siteConfig.location} since ${siteConfig.foundedYear}, designs and prints ${product.name.toLowerCase()} in ${product.types.length} types. ${product.intro}`,
     '',
     '## Types',
     ...product.types.map((type) => `- **${type.name}** — ${type.line}`),

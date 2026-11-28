@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
     id: '/',
     name: `${siteConfig.name} — Printing & Packaging, Ahmedabad`,
     short_name: siteConfig.name,
-    description: 'Offset printing and packaging press in Ahmedabad.',
+    description: 'Design, printing and packaging services in Ahmedabad.',
     lang: 'en-IN',
     start_url: '/',
     scope: '/',

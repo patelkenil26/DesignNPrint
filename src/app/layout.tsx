@@ -67,7 +67,7 @@ export const metadata: Metadata = {
     url: "/",
     title: siteConfig.seoTitle,
     description: siteConfig.shareDescription,
-    images: [{ url: defaultOgImage, width: 1200, height: 630, alt: "Design N Print — printing press in Ahmedabad" }],
+    images: [{ url: defaultOgImage, width: 1200, height: 630, alt: "Design N Print — design and printing services in Ahmedabad" }],
   },
   twitter: {
     card: "summary_large_image",
@@ -96,7 +96,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en-IN">
+    <html lang="en-IN" data-scroll-behavior="smooth">
       <body className={`${geistSans.variable} ${geistMono.variable} ${poppins.variable} ${sora.variable} font-poppins antialiased min-h-screen flex flex-col`}>
         <JsonLd data={[buildLocalBusinessSchema(), buildWebSiteSchema()]} />
         <a

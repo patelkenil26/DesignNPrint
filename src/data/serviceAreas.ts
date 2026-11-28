@@ -1,6 +1,6 @@
 /**
  * Places we print for — drives /areas, /areas/[area], the sitemap, footer links and llms.txt.
- * Copy stays factual: we are one press in Ahmedabad (Naroda), so every other area is "delivered to", never "located in".
+ * Copy stays factual: we are based only in Ahmedabad (Naroda), so every other area is "delivered to", never "located in".
  * NOTE: keep this file free of `@/` imports — scripts may read it directly.
  */
 
@@ -27,11 +27,11 @@ export const serviceAreas: ServiceArea[] = [
     slug: 'naroda-gidc',
     name: 'Naroda',
     kind: 'home',
-    headline: 'Printing press in Ahmedabad',
+    headline: 'Printing services in Ahmedabad',
     intro:
       'Design N Print runs from Naroda, Ahmedabad itself — walk in with your artwork, sit with a designer, approve a proof and collect your job the same week. Offset printing and packaging for the industrial estate and the neighbourhood around it, since 2008.',
     localAngle:
-      'Being inside the estate means no courier wait: factories and traders in Naroda can send a runner for proofs, approve colour on paper in person and pick up urgent jobs from our press.',
+      'Being inside the estate means no courier wait: factories and traders in Naroda can send a runner for proofs, approve colour on paper in person and pick up urgent jobs from us.',
     industryIds: ['pharma', 'cosmetics', 'agro', 'corporate'],
     productSlugs: ['box', 'sticker', 'bill-book', 'letterhead', 'visiting-card', 'file'],
   },
@@ -41,9 +41,9 @@ export const serviceAreas: ServiceArea[] = [
     kind: 'ahmedabad',
     headline: 'Printing and packaging services in Ahmedabad',
     intro:
-      'From start-ups in SG Highway offices to old-city traders, Ahmedabad businesses use Design N Print for visiting cards, brochures, boxes, stickers, pouches and more — designed and printed under one roof at our Naroda press.',
+      'From start-ups in SG Highway offices to old-city traders, Ahmedabad businesses use Design N Print for visiting cards, brochures, boxes, stickers, pouches and more — with design and printing handled by one team in Naroda.',
     localAngle:
-      'Share your brief on WhatsApp, approve the digital proof from your desk and we deliver across Ahmedabad — or you can drop in at our Ahmedabad press to check colour and paper first.',
+      'Share your brief on WhatsApp, approve the digital proof from your desk and we deliver across Ahmedabad — or you can drop in to see us in Ahmedabad to check colour and paper first.',
     industryIds: ['corporate', 'cosmetics', 'events', 'pharma'],
     productSlugs: ['visiting-card', 'brochure', 'box', 'pouch', 'sticker', 'flex-banner'],
   },
@@ -51,11 +51,11 @@ export const serviceAreas: ServiceArea[] = [
     slug: 'odhav',
     name: 'Odhav',
     kind: 'ahmedabad',
-    headline: 'Printing press for Odhav industrial estate',
+    headline: 'Printing services for Odhav industrial estate',
     intro:
-      'Odhav manufacturers need packaging and labels that arrive on schedule. Design N Print prints cartons, stickers, bill books and brochures for Odhav units from our nearby Naroda press.',
+      'Odhav manufacturers need packaging and labels that arrive on schedule. Design N Print prints cartons, stickers, bill books and brochures for Odhav units from nearby Naroda.',
     localAngle:
-      'Repeat orders — cartons, labels, invoice books — are easiest when the press is a short ride away. Send the previous job as a reference and we reprint it to match.',
+      'Repeat orders — cartons, labels, invoice books — are easiest when we are a short ride away. Send the previous job as a reference and we reprint it to match.',
     industryIds: ['pharma', 'agro', 'cosmetics', 'corporate'],
     productSlugs: ['box', 'corrugated-box', 'sticker', 'bill-book', 'letterhead', 'bopp-bag'],
   },
@@ -75,9 +75,9 @@ export const serviceAreas: ServiceArea[] = [
     slug: 'kathwada',
     name: 'Kathwada',
     kind: 'ahmedabad',
-    headline: 'Printing press serving Kathwada',
+    headline: 'Printing services in Kathwada',
     intro:
-      'Kathwada businesses and industrial units are close to our Naroda press. We handle packaging, labels, catalogues and office stationery for Kathwada — with design help if you need it.',
+      'Kathwada businesses and industrial units are close to us in Naroda. We handle packaging, labels, catalogues and office stationery for Kathwada — with design help if you need it.',
     localAngle:
       'A nearby location means quick proof-to-print turnaround and easy visits when a job needs a colour check on paper.',
     industryIds: ['ceramic', 'cosmetics', 'corporate'],
@@ -89,7 +89,7 @@ export const serviceAreas: ServiceArea[] = [
     kind: 'ahmedabad',
     headline: 'Printing and packaging delivered to Sanand',
     intro:
-      'Sanand’s growing industrial belt — food, auto, electronics and packaging units — gets offset-printed cartons, labels, stationery and brochures from Design N Print, delivered from our Naroda press.',
+      'Sanand’s growing industrial belt — food, auto, electronics and packaging units — gets offset-printed cartons, labels, stationery and brochures from Design N Print, delivered from Naroda.',
     localAngle:
       'Plan bulk orders in advance and we schedule production and dispatch to your plant, with a digital proof before every run.',
     industryIds: ['corporate', 'cosmetics', 'agro'],
@@ -101,7 +101,7 @@ export const serviceAreas: ServiceArea[] = [
     kind: 'gujarat',
     headline: 'Printing services for Gandhinagar',
     intro:
-      'Offices, institutions and businesses in Gandhinagar order brochures, files, letterheads, certificates and packaging from Design N Print — designed in-house and delivered from Naroda.',
+      'Offices, institutions and businesses in Gandhinagar order brochures, files, letterheads, certificates and packaging from Design N Print — designed by our team and delivered from Naroda.',
     localAngle:
       'Order by WhatsApp, approve the proof online and receive the finished print at your office in Gandhinagar.',
     industryIds: ['corporate', 'events'],
@@ -149,7 +149,7 @@ export const serviceAreas: ServiceArea[] = [
     kind: 'gujarat',
     headline: 'Printing and packaging dispatched to Rajkot',
     intro:
-      'Rajkot’s engineering, auto-parts and trading businesses get offset-printed boxes, labels, catalogues and stationery from Design N Print, sent from our Ahmedabad press.',
+      'Rajkot’s engineering, auto-parts and trading businesses get offset-printed boxes, labels, catalogues and stationery from Design N Print, sent from Ahmedabad.',
     localAngle:
       'Send your requirement on WhatsApp, approve the proof and we arrange dispatch to Rajkot with the finished job.',
     industryIds: ['corporate', 'cosmetics', 'events'],

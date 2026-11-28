@@ -28,7 +28,7 @@ export default function ProductQuickAnswer({ product }: ProductQuickAnswerProps)
             Where can I get {name} printed in Ahmedabad?
           </h2>
           <p data-speakable className="mt-3 max-w-3xl text-base leading-relaxed text-ink/75">
-            {siteConfig.name}, a printing press in {siteConfig.location} since {siteConfig.foundedYear}, designs and
+            {siteConfig.name}, a design and printing service in {siteConfig.location} since {siteConfig.foundedYear}, designs and
             prints {name} in {typeNames.length} types. {product.intro}
           </p>
           <div className="mt-6 grid gap-x-8 gap-y-4 text-sm sm:grid-cols-[9rem_1fr]">

@@ -1,9 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
+import LinkButton from '@/components/shared/LinkButton';
 import SafeImage from '@/components/shared/SafeImage';
 import { getCategoryHref, productCategories } from '@/data/categories';
 
@@ -103,13 +103,9 @@ export default function CategoryExplorer() {
                     <span className="font-display text-base font-black text-brand-yellow">{category.productSlugs.length}</span>
                     {category.productSlugs.length === 1 ? 'product' : 'products'} in this family
                   </p>
-                  <Link
-                    href={getCategoryHref(category.slug)}
-                    tabIndex={isActive ? 0 : -1}
-                    className="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-ink transition-all hover:-translate-y-0.5 hover:shadow-lg active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-yellow"
-                  >
+                  <LinkButton href={getCategoryHref(category.slug)} tabIndex={isActive ? 0 : -1} variant="light" size="sm" className="mt-5">
                     Explore {category.name} <ArrowRight className="h-4 w-4" />
-                  </Link>
+                  </LinkButton>
                 </div>
               </motion.article>
             );

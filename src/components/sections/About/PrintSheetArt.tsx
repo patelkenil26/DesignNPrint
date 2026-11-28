@@ -1,7 +1,7 @@
 import TiltCard from '@/components/shared/TiltCard';
 import { siteConfig } from '@/data/siteConfig';
 
-/** Colour-control bar swatches printed along the bottom of every press sheet. */
+/** Colour-control bar swatches printed along the bottom of every print sheet. */
 const controlBarSwatches = [
   'var(--color-brand-blue)',
   'var(--color-brand-red)',
@@ -23,7 +23,7 @@ function RegistrationMark({ className = '' }: { className?: string }) {
 }
 
 /**
- * A press sheet drawn in CSS/SVG: crop marks, registration targets and the colour-control bar,
+ * A print sheet drawn in CSS/SVG: crop marks, registration targets and the colour-control bar,
  * with "Since 2008" printed on it. Pure artwork — no photo needed.
  */
 export default function PrintSheetArt() {

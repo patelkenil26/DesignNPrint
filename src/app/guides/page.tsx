@@ -10,7 +10,7 @@ import { buildBreadcrumbSchema, buildItemListSchema, buildPageMetadata, buildWeb
 
 const guidesTitle = 'Printing & Packaging Guides – Paper, Boxes, Stickers, Files | Design N Print';
 const guidesDescription =
-  'Plain-language buying guides from a printing press in Ahmedabad: visiting card GSM, mono carton vs rigid box, sticker materials, print-ready files, offset vs digital and brochure folds.';
+  'Plain-language buying guides from a design and printing service in Ahmedabad: visiting card GSM, mono carton vs rigid box, sticker materials, print-ready files, offset vs digital and brochure folds.';
 
 export const metadata: Metadata = buildPageMetadata({
   title: guidesTitle,
@@ -21,7 +21,7 @@ export const metadata: Metadata = buildPageMetadata({
     'packaging guide',
     'how to choose visiting card paper',
     'printing tips Ahmedabad',
-    'printing press Ahmedabad blog',
+    'printing services Ahmedabad blog',
   ],
 });
 
@@ -51,7 +51,7 @@ export default function GuidesPage() {
       <PageHero
         eyebrow="Guides"
         title="Print smarter. Pick the right paper, box and finish."
-        description="Short, honest guides from our press in Ahmedabad — so you know what to ask for before you ask for a quote."
+        description="Short, honest guides from our team in Ahmedabad — so you know what to ask for before you ask for a quote."
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Guides' }]}
       />
 

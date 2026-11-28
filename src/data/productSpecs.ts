@@ -3,7 +3,7 @@
  * summary on each product page. Keyed by product slug (see `productCatalog`).
  *
  * NOTE: written from general trade knowledge (common Indian stationery and packaging sizes); confirm the
- * exact ranges with the press before treating them as a price list. Keep this file free of `@/` imports.
+ * exact ranges with the business before treating them as a price list. Keep this file free of `@/` imports.
  */
 export interface ProductSpecs {
   /** common standard sizes, plus whether custom sizes are possible */
