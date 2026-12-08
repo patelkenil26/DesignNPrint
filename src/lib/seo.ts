@@ -176,14 +176,6 @@ export function buildLocalBusinessSchema() {
       latitude: siteConfig.geo.latitude,
       longitude: siteConfig.geo.longitude,
     },
-    openingHoursSpecification: [
-      {
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-        opens: '10:00',
-        closes: '19:00',
-      },
-    ],
     areaServed: [
       { '@type': 'State', name: 'Gujarat' },
       ...serviceAreas.filter((area) => area.kind !== 'home').map((area) => ({ '@type': 'City', name: area.name })),

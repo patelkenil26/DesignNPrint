@@ -46,7 +46,7 @@ export default function DeskCard() {
         </dl>
 
         <div className="mt-6 hidden flex-wrap gap-3 lg:flex">
-          <LinkButton href={buildWhatsAppLink('Hi Design N Print, I would like a quote.')} isExternal variant="whatsapp">
+          <LinkButton href={buildWhatsAppLink('Hi Design N Prints, I would like a quote.')} isExternal variant="whatsapp">
             <MessageCircle className="h-4 w-4" /> WhatsApp us
           </LinkButton>
           <LinkButton href={`tel:+${siteConfig.whatsappNumber}`} variant="outline-light">

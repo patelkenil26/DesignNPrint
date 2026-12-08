@@ -60,7 +60,7 @@ export const timelineMilestones: TimelineMilestone[] = [
   {
     id: 'start',
     year: String(siteConfig.foundedYear),
-    title: 'Design N Print begins',
+    title: 'Design N Prints begins',
     description: 'We start in Ahmedabad with a simple promise: fine-quality printing, delivered on time.',
   },
   {

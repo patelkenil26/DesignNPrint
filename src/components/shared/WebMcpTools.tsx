@@ -23,7 +23,7 @@ const toTextResult = (data: unknown) => ({ content: [{ type: 'text' as const, te
 const webMcpTools: WebMcpTool[] = [
   {
     name: 'search_products',
-    description: 'Find Design N Print products (visiting cards, boxes, stickers, brochures…) by name, alias or Hindi/Gujarati word.',
+    description: 'Find Design N Prints products (visiting cards, boxes, stickers, brochures…) by name, alias or Hindi/Gujarati word.',
     inputSchema: { type: 'object', properties: { query: { type: 'string', description: 'What the customer wants printed' } }, required: ['query'] },
     execute: async (input) => {
       const { hits, isApproximate } = searchProducts(String(input.query ?? ''), 6);
@@ -36,14 +36,14 @@ const webMcpTools: WebMcpTool[] = [
   },
   {
     name: 'list_products',
-    description: 'List every product family Design N Print prints, with its page URL.',
+    description: 'List every product family Design N Prints prints, with its page URL.',
     inputSchema: { type: 'object', properties: {} },
     execute: async () =>
       toTextResult(productCatalog.map((product) => ({ name: product.name, url: `${siteConfig.siteUrl}/services/${product.slug}` }))),
   },
   {
     name: 'get_contact_details',
-    description: 'Address, phone / WhatsApp numbers, email and opening hours of the business in Ahmedabad.',
+    description: 'Address, phone / WhatsApp numbers, and email of the business in Ahmedabad.',
     inputSchema: { type: 'object', properties: {} },
     execute: async () =>
       toTextResult({
@@ -51,7 +51,6 @@ const webMcpTools: WebMcpTool[] = [
         address: siteConfig.addressLines.join(' '),
         phone: [siteConfig.phoneDisplay, siteConfig.secondaryPhoneDisplay],
         email: siteConfig.email,
-        hours: siteConfig.workingHours,
         contactPage: `${siteConfig.siteUrl}/contact`,
       }),
   },
@@ -64,7 +63,7 @@ const webMcpTools: WebMcpTool[] = [
       required: ['product'],
     },
     execute: async (input) => {
-      const message = `Hi Design N Print, I would like a quote for ${String(input.product ?? 'printing')}${
+      const message = `Hi Design N Prints, I would like a quote for ${String(input.product ?? 'printing')}${
         input.quantity ? `, quantity ${String(input.quantity)}` : ''
       }${input.notes ? `. ${String(input.notes)}` : '.'}`;
       return toTextResult({ whatsappUrl: buildWhatsAppLink(message) });

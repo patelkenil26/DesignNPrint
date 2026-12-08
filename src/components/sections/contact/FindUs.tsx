@@ -72,7 +72,7 @@ export default function FindUs() {
               href={siteConfig.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Design N Print on Instagram"
+              aria-label="Design N Prints on Instagram"
               className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-ink/20 text-ink transition-all duration-300 hover:-translate-y-0.5 hover:bg-ink hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
             >
               <FaInstagram className="h-4 w-4" aria-hidden="true" />
@@ -81,7 +81,7 @@ export default function FindUs() {
               href={siteConfig.facebookUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Design N Print on Facebook"
+              aria-label="Design N Prints on Facebook"
               className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-ink/20 text-ink transition-all duration-300 hover:-translate-y-0.5 hover:bg-ink hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
             >
               <FaFacebookF className="h-4 w-4" aria-hidden="true" />

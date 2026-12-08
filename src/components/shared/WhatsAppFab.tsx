@@ -5,10 +5,10 @@ import { buildWhatsAppLink } from "@/data/siteConfig";
 export default function WhatsAppFab() {
   return (
     <a
-      href={buildWhatsAppLink("Hi Design N Print, I would like to know more.")}
+      href={buildWhatsAppLink("Hi Design N Prints, I would like to know more.")}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Chat with Design N Print on WhatsApp"
+      aria-label="Chat with Design N Prints on WhatsApp"
       className="group fixed bottom-4 left-4 z-40 flex h-12 items-center sm:bottom-5 sm:left-5 sm:h-14 overflow-hidden rounded-full bg-whatsapp text-ink shadow-xl transition-all duration-300 hover:-translate-y-0.5 hover:shadow-2xl active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
     >
       <span className="relative flex h-12 w-12 shrink-0 items-center justify-center sm:h-14 sm:w-14">

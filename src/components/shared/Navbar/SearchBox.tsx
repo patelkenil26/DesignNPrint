@@ -152,7 +152,7 @@ export default function SearchBox({ variant = 'desktop', onNavigate }: SearchBox
                 ))}
               </ul>
               <a
-                href={buildWhatsAppLink(`Hi Design N Print, I am looking for: ${trimmedTerm}.`)}
+                href={buildWhatsAppLink(`Hi Design N Prints, I am looking for: ${trimmedTerm}.`)}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={handleResultClick}

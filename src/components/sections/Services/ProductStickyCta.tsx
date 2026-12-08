@@ -51,13 +51,13 @@ export default function ProductStickyCta({ productName }: ProductStickyCtaProps)
           <p className="min-w-0 flex-1 truncate text-xs font-semibold text-white/80">{productName}</p>
           <a
             href={`tel:+${siteConfig.whatsappNumber}`}
-            aria-label="Call Design N Print"
+            aria-label="Call Design N Prints"
             className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/20 transition-all active:scale-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-yellow"
           >
             <Phone className="h-4 w-4" />
           </a>
           <a
-            href={buildWhatsAppLink(`Hi Design N Print, I would like a quote for ${productName}.`)}
+            href={buildWhatsAppLink(`Hi Design N Prints, I would like a quote for ${productName}.`)}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full bg-whatsapp px-4 text-xs font-bold text-ink transition-all active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"

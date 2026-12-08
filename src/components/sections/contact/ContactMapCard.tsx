@@ -69,7 +69,7 @@ export default function ContactMapCard() {
             allowFullScreen
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
-            title="Design N Print location on Google Maps"
+            title="Design N Prints location on Google Maps"
           />
 
           {/* wakes the map; keeps page scrolling smooth until then */}
@@ -156,16 +156,16 @@ export default function ContactMapCard() {
             <div className="flex items-center gap-2">
               <a
                 href={`tel:+${siteConfig.whatsappNumber}`}
-                aria-label="Call Design N Print"
+                aria-label="Call Design N Prints"
                 className="flex h-10 w-10 items-center justify-center rounded-full bg-paper text-ink transition-all hover:-translate-y-0.5 hover:bg-ink hover:text-white active:scale-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
               >
                 <Phone className="h-4 w-4" />
               </a>
               <a
-                href={buildWhatsAppLink('Hi Design N Print, I am on my way to your office.')}
+                href={buildWhatsAppLink('Hi Design N Prints, I am on my way to your office.')}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Message Design N Print on WhatsApp"
+                aria-label="Message Design N Prints on WhatsApp"
                 className="flex h-10 w-10 items-center justify-center rounded-full bg-whatsapp text-ink transition-all hover:-translate-y-0.5 active:scale-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
               >
                 <MessageCircle className="h-4 w-4" />

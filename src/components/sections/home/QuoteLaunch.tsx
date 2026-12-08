@@ -25,8 +25,8 @@ export default function QuoteLaunch() {
 
   const quoteMessage =
     selectedLabels.length > 0
-      ? `Hi Design N Print, I need a quote for: ${selectedLabels.join(', ')}.`
-      : 'Hi Design N Print, I would like a quote.';
+      ? `Hi Design N Prints, I need a quote for: ${selectedLabels.join(', ')}.`
+      : 'Hi Design N Prints, I would like a quote.';
   const quoteLink = buildWhatsAppLink(quoteMessage);
 
   const handleSlideConfirm = () => {

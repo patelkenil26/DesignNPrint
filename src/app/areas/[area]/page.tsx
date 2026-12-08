@@ -29,10 +29,10 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: AreaPageProps): Promise<Metadata> {
   const { area: areaSlug } = await params;
   const area = findServiceArea(areaSlug);
-  if (!area) return { title: 'Area not found | Design N Print' };
+  if (!area) return { title: 'Area not found | Design N Prints' };
 
   const pageMetadata = buildPageMetadata({
-    title: `${area.headline} | Design N Print`,
+    title: `${area.headline} | Design N Prints`,
     description: area.intro,
     path: getAreaHref(area.slug),
     keywords: buildAreaKeywords(area),
@@ -53,7 +53,6 @@ export default async function AreaPage({ params }: AreaPageProps) {
   const areaIndustries = getAreaIndustries(area);
   const faqs = buildAreaFaqs(area);
   const otherAreas = serviceAreas.filter((other) => other.slug !== area.slug);
-  const [weekdayHours] = siteConfig.workingHours;
 
   const areaSchema = {
     '@context': 'https://schema.org',
@@ -92,7 +91,7 @@ export default async function AreaPage({ params }: AreaPageProps) {
       >
         <div className="flex flex-wrap gap-3">
           <LinkButton
-            href={buildWhatsAppLink(`Hi Design N Print, I am from ${area.name} and would like a printing quote.`)}
+            href={buildWhatsAppLink(`Hi Design N Prints, I am from ${area.name} and would like a printing quote.`)}
             isExternal
             variant="whatsapp"
           >
@@ -128,9 +127,6 @@ export default async function AreaPage({ params }: AreaPageProps) {
               <MapPin className="h-5 w-5 text-brand-yellow" aria-hidden="true" />
               <p className="mt-3 font-display text-xl font-bold">{siteConfig.name}</p>
               <p className="mt-2 text-sm leading-relaxed text-white/70">{siteConfig.addressLines.join(' ')}</p>
-              <p className="mt-3 text-sm text-white/70">
-                {weekdayHours.label}: {weekdayHours.value}
-              </p>
               <a
                 href={siteConfig.googleProfileUrl}
                 target="_blank"

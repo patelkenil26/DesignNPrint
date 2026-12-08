@@ -8,7 +8,7 @@ import Reveal from '@/components/shared/Reveal';
 import { getGuideHref, guides } from '@/data/guides';
 import { buildBreadcrumbSchema, buildItemListSchema, buildPageMetadata, buildWebPageSchema } from '@/lib/seo';
 
-const guidesTitle = 'Printing & Packaging Guides – Paper, Boxes, Stickers, Files | Design N Print';
+const guidesTitle = 'Printing & Packaging Guides – Paper, Boxes, Stickers, Files | Design N Prints';
 const guidesDescription =
   'Plain-language buying guides from a design and printing service in Ahmedabad: visiting card GSM, mono carton vs rigid box, sticker materials, print-ready files, offset vs digital and brochure folds.';
 

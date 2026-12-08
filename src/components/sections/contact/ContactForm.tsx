@@ -85,7 +85,7 @@ export default function ContactForm() {
     setIsSending(true);
     try {
       const message = [
-        'Hi Design N Print, I would like a quote.',
+        'Hi Design N Prints, I would like a quote.',
         values.service.trim() && `Service: ${values.service.trim()}`,
         `Name: ${values.name.trim()}`,
         `Phone: ${values.phone.trim()}`,

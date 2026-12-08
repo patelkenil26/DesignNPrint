@@ -23,7 +23,7 @@ const statValues: Record<string, number> = {
 /** The numbers as four ink columns that fill up while the figures count. */
 export default function AboutStats() {
   return (
-    <section className="bg-studio-dark text-white" aria-label="Design N Print in numbers">
+    <section className="bg-studio-dark text-white" aria-label="Design N Prints in numbers">
       <dl className="mx-auto grid max-w-7xl grid-cols-2 gap-5 px-5 py-14 sm:px-10 sm:py-20 lg:grid-cols-4">
         {aboutStatLabels.map((stat, index) => (
           <Reveal key={stat.id} delay={index * 0.08}>

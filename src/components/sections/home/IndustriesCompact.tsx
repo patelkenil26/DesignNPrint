@@ -118,7 +118,7 @@ export default function IndustriesCompact() {
                     <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </LinkButton>
                   <LinkButton
-                    href={buildWhatsAppLink(`Hi Design N Print, I need a quote for ${industry.name} printing.`)}
+                    href={buildWhatsAppLink(`Hi Design N Prints, I need a quote for ${industry.name} printing.`)}
                     isExternal
                     variant="outline"
                     size="sm"

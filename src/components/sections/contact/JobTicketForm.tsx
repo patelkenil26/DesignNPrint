@@ -191,7 +191,7 @@ export default function JobTicketForm() {
     setIsSending(true);
     try {
       const message = [
-        'Hi Design N Print, I would like a quote.',
+        'Hi Design N Prints, I would like a quote.',
         `Job ticket: ${ticketNumber}`,
         ...ticketRows.filter((row) => row.value).map((row) => `${row.label}: ${row.value}`),
       ].join('\n');

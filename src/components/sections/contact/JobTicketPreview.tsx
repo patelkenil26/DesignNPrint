@@ -36,7 +36,7 @@ export default function JobTicketPreview({ ticketNumber, rows, progress, isSendi
               <p className="mt-1 font-display text-2xl font-bold tabular-nums text-ink">{ticketNumber}</p>
             </div>
             <div className="text-right">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted">Design N Print</p>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted">Design N Prints</p>
               <p className="text-xs text-muted">Naroda, Ahmedabad</p>
             </div>
           </div>

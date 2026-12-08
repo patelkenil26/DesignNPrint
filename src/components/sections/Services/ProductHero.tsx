@@ -78,7 +78,7 @@ export default function ProductHero({ product, number, coverImage }: ProductHero
           <Reveal delay={0.15} className="mt-7">
             <div className="flex flex-wrap gap-3">
               <LinkButton
-                href={buildWhatsAppLink(`Hi Design N Print, I would like a quote for ${product.name}.`)}
+                href={buildWhatsAppLink(`Hi Design N Prints, I would like a quote for ${product.name}.`)}
                 isExternal
                 variant="whatsapp"
               >

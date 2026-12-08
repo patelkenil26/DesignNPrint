@@ -60,13 +60,13 @@ export interface FindUsStep {
 /** Landmarks taken straight from the printed address in siteConfig. */
 export const findUsSteps: FindUsStep[] = [
   { id: 'area', title: 'Find us in Ahmedabad', detail: 'Naroda, Ahmedabad — Gujarat 382330.' },
-  { id: 'landmark', title: 'Find National Handloom', detail: 'Look for Modern Corner, opposite National Handloom.' },
+  { id: 'landmark', title: 'Find National Handloom', detail: 'Right opposite National Handloom.' },
   { id: 'press', title: 'Come up to our office', detail: 'Near J R Amin Petrol Pump & Jolly Auto — above Hira Auto.' },
 ];
 
 export const contactChannelHints = {
   whatsapp: 'Fastest — send photos, files and details in one chat.',
-  call: 'Talk to the team directly during working hours.',
+  call: 'Talk to the team directly on call.',
   email: 'Best for artwork files and detailed briefs.',
   visit: 'See samples, paper and finishes in your hand.',
 } as const;

@@ -1,10 +1,9 @@
 import React from "react";
 import { FaFacebookF, FaInstagram, FaWhatsapp } from "react-icons/fa";
-import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import LinkButton from "@/components/shared/LinkButton";
-import FooterOpenStatus from "@/components/shared/Footer/FooterOpenStatus";
 import AhmedabadSkyline from "@/components/shared/Footer/AhmedabadSkyline";
 import { invitationsCopy } from "@/data/invitationsData";
 // import { productCatalog } from "@/data/productCatalog"; // only used by the "What we print" footer block
@@ -24,7 +23,7 @@ const quickLinks = [
 const socialLinks = [
   { href: siteConfig.facebookUrl, label: "Facebook", icon: <FaFacebookF size={16} /> },
   { href: siteConfig.instagramUrl, label: "Instagram", icon: <FaInstagram size={16} /> },
-  { href: buildWhatsAppLink("Hi Design N Print"), label: "WhatsApp", icon: <FaWhatsapp size={16} /> },
+  { href: buildWhatsAppLink("Hi Design N Prints"), label: "WhatsApp", icon: <FaWhatsapp size={16} /> },
 ];
 
 const footerLinkClasses =
@@ -46,7 +45,7 @@ const Footer = () => {
           <LinkButton href={`tel:+${siteConfig.whatsappNumber}`} variant="accent" isExternal>
             <Phone className="h-4 w-4" aria-hidden="true" /> Call us
           </LinkButton>
-          <LinkButton href={buildWhatsAppLink("Hi Design N Print, I would like a quote.")} variant="whatsapp" isExternal>
+          <LinkButton href={buildWhatsAppLink("Hi Design N Prints, I would like a quote.")} variant="whatsapp" isExternal>
             <FaWhatsapp className="h-4 w-4" aria-hidden="true" /> WhatsApp
           </LinkButton>
         </div>
@@ -64,8 +63,8 @@ const Footer = () => {
       <div className="relative mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-8 px-5 py-8 sm:grid-cols-3 sm:gap-10 sm:px-10 sm:py-10 lg:grid-cols-[1.4fr_0.8fr_1.2fr] lg:gap-16">
         {/* Brand */}
         <div className="col-span-2 flex items-center justify-between gap-4 sm:col-span-1 sm:block">
-          <Link href="/" aria-label="Design N Print — home" className="relative block h-11 w-36 sm:mb-5 sm:h-12 sm:w-40">
-            <Image src="/images/Logo/DesignNPrint.png" alt="Design N Print" fill sizes="160px" className="object-contain object-left" />
+          <Link href="/" aria-label="Design N Prints — home" className="relative block h-11 w-36 sm:mb-5 sm:h-12 sm:w-40">
+            <Image src="/images/Logo/DesignNPrint.png" alt="Design N Prints" fill sizes="160px" className="object-contain object-left" />
           </Link>
           <p className="hidden max-w-xs text-sm leading-relaxed text-white/60 sm:block">
             Fine-quality printing and packaging for commerce and industry in Gujarat — since {siteConfig.foundedYear}. A reliable
@@ -78,7 +77,7 @@ const Footer = () => {
                 href={social.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`Design N Print on ${social.label}`}
+                aria-label={`Design N Prints on ${social.label}`}
                 className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white/80 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-yellow hover:text-brand-yellow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-yellow"
               >
                 {social.icon}
@@ -154,20 +153,6 @@ const Footer = () => {
                 {siteConfig.email}
               </a>
             </li>
-            <li className="flex gap-3">
-              <Clock className="mt-0.5 h-4 w-4 shrink-0 text-brand-yellow" />
-              <div>
-                <dl className="space-y-0.5">
-                  {siteConfig.workingHours.map((slot) => (
-                    <div key={slot.label} className="flex flex-wrap gap-x-2">
-                      <dt className="font-semibold text-white/80">{slot.label}</dt>
-                      <dd>{slot.value}</dd>
-                    </div>
-                  ))}
-                </dl>
-                <FooterOpenStatus />
-              </div>
-            </li>
           </ul>
         </div>
       </div>
@@ -184,7 +169,7 @@ const Footer = () => {
           </Link>
         </p>
         <p className="mt-3">
-          Copyright © {new Date().getFullYear()} Design N Print. All Rights Reserved | Designed by{" "}
+          Copyright © {new Date().getFullYear()} Design N Prints. All Rights Reserved | Designed by{" "}
           <span className="text-brand-yellow">KENIL IT Solution</span>.
         </p>
       </div>

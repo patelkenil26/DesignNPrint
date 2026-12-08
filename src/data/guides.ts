@@ -47,7 +47,7 @@ export const guides: Guide[] = [
   {
     slug: 'visiting-card-paper-gsm-guide',
     title: 'Visiting card paper and GSM guide: which card should you choose?',
-    metaTitle: 'Visiting Card Paper & GSM Guide – Which Card to Choose | Design N Print',
+    metaTitle: 'Visiting Card Paper & GSM Guide – Which Card to Choose | Design N Prints',
     description:
       'Compare art card, matt, non-tearable, metallic and textured visiting cards, and learn which GSM feels premium. A plain-language guide from a design and printing service in Ahmedabad.',
     summary: 'Art card, matt, NT, metallic or textured — and how many GSM feels right in the hand.',
@@ -118,7 +118,7 @@ export const guides: Guide[] = [
   {
     slug: 'print-ready-file-guide',
     title: 'How to prepare a print-ready file: bleed, CMYK and resolution',
-    metaTitle: 'Print-Ready File Guide – Bleed, CMYK, 300 DPI | Design N Print',
+    metaTitle: 'Print-Ready File Guide – Bleed, CMYK, 300 DPI | Design N Prints',
     description:
       'A short checklist for sending artwork for printing: bleed, safe margin, CMYK colour mode, 300 DPI images, fonts and the right file formats.',
     summary: 'Bleed, CMYK, 300 DPI and fonts — the checklist that avoids reprints and delays.',
@@ -192,7 +192,7 @@ export const guides: Guide[] = [
   {
     slug: 'mono-carton-vs-rigid-box-vs-corrugated-box',
     title: 'Mono carton vs rigid box vs corrugated box: which packaging fits your product?',
-    metaTitle: 'Mono Carton vs Rigid Box vs Corrugated Box – How to Choose | Design N Print',
+    metaTitle: 'Mono Carton vs Rigid Box vs Corrugated Box – How to Choose | Design N Prints',
     description:
       'Folding mono cartons, premium rigid boxes and corrugated shipping boxes do different jobs. Here is how to pick the right packaging for your product, budget and shipping.',
     summary: 'Three box families, three jobs — retail shelf, premium gifting and safe shipping.',
@@ -265,7 +265,7 @@ export const guides: Guide[] = [
   {
     slug: 'sticker-and-label-material-guide',
     title: 'Sticker and label materials: paper, PVC, vinyl and BOPP compared',
-    metaTitle: 'Sticker & Label Material Guide – Paper vs PVC vs Vinyl | Design N Print',
+    metaTitle: 'Sticker & Label Material Guide – Paper vs PVC vs Vinyl | Design N Prints',
     description:
       'Choosing the right sticker or bottle-label material: paper, PVC, vinyl, transparent and BOPP — which survive water, oil and the fridge, and which are best for a clean premium look.',
     summary: 'Paper, PVC, vinyl, transparent or BOPP — match the material to where the label lives.',
@@ -331,7 +331,7 @@ export const guides: Guide[] = [
   {
     slug: 'offset-vs-digital-printing',
     title: 'Offset vs digital printing: which one is right for your job?',
-    metaTitle: 'Offset vs Digital Printing – Which Is Right for Your Job? | Design N Print',
+    metaTitle: 'Offset vs Digital Printing – Which Is Right for Your Job? | Design N Prints',
     description:
       'Offset printing gives the lowest cost per piece at volume and the best colour accuracy; digital suits short runs and personalisation. Learn how to choose, in plain language.',
     summary: 'Volume and colour accuracy favour offset; very short runs and variable data favour digital.',
@@ -396,7 +396,7 @@ export const guides: Guide[] = [
   {
     slug: 'brochure-fold-types-guide',
     title: 'Brochure fold types: bi-fold, tri-fold, gate-fold and Z-fold explained',
-    metaTitle: 'Brochure Fold Types – Bi-fold, Tri-fold, Gate-fold, Z-fold | Design N Print',
+    metaTitle: 'Brochure Fold Types – Bi-fold, Tri-fold, Gate-fold, Z-fold | Design N Prints',
     description:
       'Not sure which brochure fold to pick? See how bi-fold, tri-fold, gate-fold and Z-fold brochures read, what each suits, and how paper and finishes change the result.',
     summary: 'Two, three or four panels — how each fold shapes the way your story is read.',

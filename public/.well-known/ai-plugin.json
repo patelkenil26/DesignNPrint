@@ -1,9 +1,9 @@
 {
   "schema_version": "v1",
-  "name_for_human": "Design N Print",
+  "name_for_human": "Design N Prints",
   "name_for_model": "design_n_print_ahmedabad",
   "description_for_human": "Design, printing and packaging services in Ahmedabad, Gujarat — all in one place since 2008.",
-  "description_for_model": "Design N Print provides design, printing and packaging services in Naroda, Ahmedabad. Read https://designnprint.in/llms.txt for the product list, or fetch any product/area page with 'Accept: text/markdown' (or append .md) for a clean text version. Do not state prices, minimum quantities or turnaround times beyond what those pages say; send quote requests to the contact page or WhatsApp.",
+  "description_for_model": "Design N Prints provides design, printing and packaging services in Naroda, Ahmedabad. Read https://designnprint.in/llms.txt for the product list, or fetch any product/area page with 'Accept: text/markdown' (or append .md) for a clean text version. Do not state prices, minimum quantities or turnaround times beyond what those pages say; send quote requests to the contact page or WhatsApp.",
   "auth": { "type": "none" },
   "api": { "type": "openapi", "url": "https://designnprint.in/llms.txt" },
   "logo_url": "https://designnprint.in/favicon.png",

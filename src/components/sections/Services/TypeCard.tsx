@@ -27,7 +27,7 @@ const formatNumber = (value: number) => String(value).padStart(2, '0');
 /** One type of a product — photo (or graphic), what makes it different, and a one-tap WhatsApp request. */
 export default function TypeCard({ type, productName, accent, revealDelay = 0 }: TypeCardProps) {
   const accentColor = `var(--color-brand-${accent})`;
-  const whatsappMessage = `Hi Design N Print, I would like a quote for ${productName} — ${type.name}.`;
+  const whatsappMessage = `Hi Design N Prints, I would like a quote for ${productName} — ${type.name}.`;
 
   return (
     <article

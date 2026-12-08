@@ -4,7 +4,7 @@
   ─────────────────────────────────────────────
   DESIGN TOKENS — "CMYK Studio"
   Every colour used by components AND by the WebGL scenes is read from here.
-  Brand colours are taken from the Design N Print logo strip.
+  Brand colours are taken from the Design N Prints logo strip.
   `static` makes sure the variables are always emitted so three.js can read them.
   ─────────────────────────────────────────────
 */

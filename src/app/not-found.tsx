@@ -49,7 +49,7 @@ export default function NotFound() {
               Browse services
             </LinkButton>
             <LinkButton
-              href={buildWhatsAppLink('Hi Design N Print, I could not find a page on your website.')}
+              href={buildWhatsAppLink('Hi Design N Prints, I could not find a page on your website.')}
               isExternal
               variant="whatsapp"
             >

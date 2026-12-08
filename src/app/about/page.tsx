@@ -14,11 +14,11 @@ import ProductMarquee from '@/components/sections/Services/ProductMarquee';
 import ScrollProgressBar from '@/components/shared/ScrollProgressBar';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'About Design N Print | Design & Printing Services in Ahmedabad Since 2008',
+  title: 'About Design N Prints | Design & Printing Services in Ahmedabad Since 2008',
   description:
-    'Design N Print provides design and printing services in Ahmedabad, with fine-quality printing and supporting services for commerce and industry of Gujarat since 2008.',
+    'Design N Prints provides design and printing services in Ahmedabad, with fine-quality printing and supporting services for commerce and industry of Gujarat since 2008.',
   path: '/about',
-  keywords: ['about Design N Print', 'design and printing services Ahmedabad', 'printing services since 2008', 'Naroda printing services'],
+  keywords: ['about Design N Prints', 'design and printing services Ahmedabad', 'printing services since 2008', 'Naroda printing services'],
 });
 
 /**
@@ -31,7 +31,7 @@ export default function AboutPage() {
       <JsonLd
         data={[
           buildWebPageSchema({
-            name: 'About Design N Print',
+            name: 'About Design N Prints',
             description: 'Design, printing and packaging services in Ahmedabad, since 2008.',
             path: '/about',
             pageType: 'AboutPage',

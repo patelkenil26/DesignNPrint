@@ -26,7 +26,7 @@ const channels: Channel[] = [
     title: 'WhatsApp',
     detail: siteConfig.phoneDisplay,
     hint: contactChannelHints.whatsapp,
-    href: buildWhatsAppLink('Hi Design N Print, I would like a quote.'),
+    href: buildWhatsAppLink('Hi Design N Prints, I would like a quote.'),
     isExternal: true,
     icon: MessageCircle,
     cardClasses: 'bg-whatsapp text-ink',

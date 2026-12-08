@@ -44,7 +44,7 @@ export const heroProofs: HeroProofLayout[] = [
   {
     id: 'brochure',
     image: '/images/products/brochure/cover.jpg',
-    alt: 'Printed corporate brochure on a blue Design N Print page',
+    alt: 'Printed corporate brochure on a blue Design N Prints page',
     label: 'Brochures',
     className: 'right-[0%] top-[3%] w-[40%] sm:top-[0%] sm:w-[40%]',
     aspectClass: 'aspect-square',
@@ -55,7 +55,7 @@ export const heroProofs: HeroProofLayout[] = [
   {
     id: 'catalogue',
     image: '/images/products/catalogue/cover.jpg',
-    alt: 'Printed company catalogues on a green Design N Print page',
+    alt: 'Printed company catalogues on a green Design N Prints page',
     label: 'Catalogues',
     className: 'left-[31%] top-[44%] w-[38%] sm:left-[26%] sm:top-[44%] sm:w-[38%]',
     aspectClass: 'aspect-square',
@@ -66,7 +66,7 @@ export const heroProofs: HeroProofLayout[] = [
   {
     id: 'letterhead',
     image: '/images/products/letterhead/cover.jpg',
-    alt: 'Printed letterheads on a yellow Design N Print page',
+    alt: 'Printed letterheads on a yellow Design N Prints page',
     label: 'Letterheads',
     className: 'right-[0%] top-[62%] w-[36%] sm:right-[2%] sm:top-[56%] sm:w-[36%]',
     aspectClass: 'aspect-square',
@@ -77,8 +77,8 @@ export const heroProofs: HeroProofLayout[] = [
   {
     id: 'brand',
     image: '/images/home/brand-cover.jpg',
-    alt: 'Design N Print yellow origami cover artwork',
-    label: 'Design N Print',
+    alt: 'Design N Prints yellow origami cover artwork',
+    label: 'Design N Prints',
     className: 'left-[0%] top-[70%] w-[30%] sm:top-[66%]',
     aspectClass: 'aspect-square',
     rotate: 5,
@@ -278,13 +278,13 @@ export const quoteCollage: QuoteCollagePiece[] = [
   },
   {
     image: '/images/products/brochure/cover.jpg',
-    alt: 'Printed corporate brochure on a blue Design N Print page',
+    alt: 'Printed corporate brochure on a blue Design N Prints page',
     className: 'right-[0%] top-[22%] w-[52%] lg:top-[16%]',
     rotate: 5,
   },
   {
     image: '/images/products/catalogue/cover.jpg',
-    alt: 'Printed company catalogues on a green Design N Print page',
+    alt: 'Printed company catalogues on a green Design N Prints page',
     className: 'left-[18%] top-[50%] w-[54%] lg:top-[46%]',
     rotate: -2,
   },
@@ -338,7 +338,7 @@ export const startPaths: StartPath[] = [
     body: 'Send print-ready artwork or a rough file. We check size, bleed and colours, then send a proof.',
     steps: ['Send your file', 'Get a digital proof', 'Approve & we print'],
     ctaLabel: 'Send my artwork',
-    whatsappMessage: 'Hi Design N Print, I have my design ready and would like a print quote.',
+    whatsappMessage: 'Hi Design N Prints, I have my design ready and would like a print quote.',
   },
   {
     id: 'need-design',
@@ -347,7 +347,7 @@ export const startPaths: StartPath[] = [
     body: 'Tell us about your brand. Our designers create it from scratch — or refresh what you already have.',
     steps: ['Share your brief', 'Review the design', 'Approve & we print'],
     ctaLabel: 'Talk to a designer',
-    whatsappMessage: 'Hi Design N Print, I need help designing my print material. Can I talk to a designer?',
+    whatsappMessage: 'Hi Design N Prints, I need help designing my print material. Can I talk to a designer?',
   },
 ];
 
@@ -448,7 +448,7 @@ export const homeSeoCopy = {
   eyebrow: 'Printing services in Ahmedabad',
   heading: 'Your design, printing and packaging partner in Naroda, Ahmedabad.',
   paragraphs: [
-    'Design N Print provides design, printing and packaging services in Naroda, Ahmedabad, since 2008. We design and print visiting cards, brochures, pamphlets, letterheads, stickers, bottle labels, boxes, pouches, books, bill books, corrugated and rigid boxes, flex banners and more — all in one place.',
+    'Design N Prints provides design, printing and packaging services in Naroda, Ahmedabad, since 2008. We design and print visiting cards, brochures, pamphlets, letterheads, stickers, bottle labels, boxes, pouches, books, bill books, corrugated and rigid boxes, flex banners and more — all in one place.',
     'Businesses in Naroda GIDC, Odhav, Vatva, Sanand, Gandhinagar and across Gujarat use us for packaging printing and everyday stationery, from pharma and cosmetics cartons to corporate stationery. You approve a digital proof before a single sheet is printed, and we dispatch across Gujarat and India.',
   ],
   productsHeading: 'What we print',

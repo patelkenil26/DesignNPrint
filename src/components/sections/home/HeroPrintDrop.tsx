@@ -78,7 +78,7 @@ export default function HeroPrintDrop() {
   return (
     <section
       className="bg-studio relative overflow-hidden"
-      aria-label="Design N Print — printing and packaging in Ahmedabad"
+      aria-label="Design N Prints — printing and packaging in Ahmedabad"
       onPointerMove={handlePointerMove}
     >
       {/* registration target slowly turning behind everything */}
@@ -107,7 +107,7 @@ export default function HeroPrintDrop() {
           <p className="mt-4 max-w-md text-base leading-relaxed text-ink/70 sm:text-lg">{heroCopy.body}</p>
 
           <div className="mt-7 flex flex-wrap gap-3">
-            <LinkButton href={buildWhatsAppLink('Hi Design N Print, I would like a quote.')} isExternal variant="whatsapp">
+            <LinkButton href={buildWhatsAppLink('Hi Design N Prints, I would like a quote.')} isExternal variant="whatsapp">
               <MessageCircle className="h-4 w-4" /> Get a quote on WhatsApp
             </LinkButton>
             <LinkButton href="/services" variant="outline">

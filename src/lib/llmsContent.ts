@@ -12,8 +12,6 @@ import { absoluteUrl } from '@/lib/seo';
  * do not add machinery, MOQs, ratings or payment claims until the client confirms them.
  */
 
-const [weekdayHours, sundayHours] = siteConfig.workingHours;
-
 function buildBusinessFacts(): string[] {
   return [
     `- **Name:** ${siteConfig.name}`,
@@ -21,7 +19,6 @@ function buildBusinessFacts(): string[] {
     `- **Address:** ${siteConfig.addressLines.join(' ')}`,
     `- **Phone / WhatsApp:** ${siteConfig.phoneDisplay}, ${siteConfig.secondaryPhoneDisplay}`,
     `- **Email:** ${siteConfig.email}`,
-    `- **Hours:** ${weekdayHours.label} ${weekdayHours.value}; ${sundayHours.label} ${sundayHours.value} (IST)`,
     `- **Express dispatch:** ${siteConfig.expressDispatch} on eligible jobs`,
     `- **Google Business Profile:** ${siteConfig.googleProfileUrl}`,
     `- **Website:** ${siteConfig.siteUrl}`,

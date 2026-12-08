@@ -9,9 +9,9 @@ import { getAreaHref, serviceAreas, type ServiceAreaKind } from '@/data/serviceA
 import { buildBreadcrumbSchema, buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Areas We Serve — Printing in Ahmedabad & Gujarat | Design N Print',
+  title: 'Areas We Serve — Printing in Ahmedabad & Gujarat | Design N Prints',
   description:
-    'Design N Print prints and delivers across Ahmedabad, Odhav, Vatva, Sanand, Gandhinagar, Morbi, Surat, Vadodara and Rajkot.',
+    'Design N Prints prints and delivers across Ahmedabad, Odhav, Vatva, Sanand, Gandhinagar, Morbi, Surat, Vadodara and Rajkot.',
   path: '/areas',
   keywords: ['design and printing services Ahmedabad', 'printing delivery Gujarat', 'printing services Surat Vadodara Rajkot', 'printing services Naroda'],
 });

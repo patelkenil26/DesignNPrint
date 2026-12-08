@@ -92,7 +92,7 @@ export async function renderOgCard({ eyebrow, title, subtitle, accent = 'red' }:
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <div style={{ display: 'flex', alignItems: 'center' }}>
             {/* eslint-disable-next-line @next/next/no-img-element -- next/og renders plain <img>, not next/image */}
-            <img src={logoDataUri} width={84} height={84} alt="Design N Print logo" style={{ marginRight: 24, borderRadius: 18 }} />
+            <img src={logoDataUri} width={84} height={84} alt="Design N Prints logo" style={{ marginRight: 24, borderRadius: 18 }} />
             <div style={{ display: 'flex', flexDirection: 'column' }}>
               <div style={{ fontSize: 38, fontWeight: 800 }}>{siteConfig.name}</div>
               <div style={{ fontSize: 24, color: ogTheme.muted }}>

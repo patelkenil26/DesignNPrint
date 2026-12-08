@@ -1,12 +1,12 @@
 /** Central business constants — change here, the whole site updates. */
 export const siteConfig = {
-  name: 'Design N Print',
+  name: 'Design N Prints',
   /** production domain — used for canonical URLs, sitemap, Open Graph and structured data */
   siteUrl: 'https://designnprint.in',
   /** coordinates of the business (Google Maps pin) */
   geo: { latitude: 23.0685788, longitude: 72.64642 },
   /** the homepage's search identity — reused by layout, schema and share cards */
-  seoTitle: 'Printing Services in Ahmedabad | Packaging & Cards | Design N Print',
+  seoTitle: 'Printing Services in Ahmedabad | Packaging & Cards | Design N Prints',
   seoDescription:
     'Design and printing services in Naroda, Ahmedabad — offset printing and packaging: boxes, visiting cards, brochures, stickers, pouches. Design help, proof before print, delivery across Gujarat.',
   shareDescription:
@@ -25,7 +25,7 @@ export const siteConfig = {
     'Naroda GIDC printing',
     'packaging box printing Gujarat',
     'brochure printing Gujarat',
-    'Design N Print',
+    'Design N Prints',
   ],
   /** short brand tag lines — used in schema and the home SEO copy */
   taglines: [
@@ -43,16 +43,16 @@ export const siteConfig = {
   /** bump when page content is reviewed — feeds sitemap lastModified, schema dateModified and llms.txt */
   contentLastUpdated: '2026-11-12',
   /** other names customers (and Google Maps) use for the business — helps entity matching */
-  alternateNames: ['Design N Prints', 'DesignNPrint'],
+  alternateNames: ['Design N Print', 'DesignNPrint', 'DesignNPrints'],
   slogan: 'Design and printing, all in one place.',
   whatsappNumber: '919725281074',
   phoneDisplay: '+91 97252 81074',
-  secondaryPhoneNumber: '919913290354',
-  secondaryPhoneDisplay: '+91 99132 90354',
+  secondaryPhoneNumber: '917984769501',
+  secondaryPhoneDisplay: '+91 79847 69501',
   email: 'designnprintsamd@gmail.com',
   location: 'Ahmedabad',
   addressLines: [
-    'Modern Corner, Opp. National Handloom,',
+    'Opp. National Handloom,',
     'Nr. J R Amin Petrol Pump & Jolly Auto, Above Hira Auto,',
     'Naroda, Ahmedabad, Gujarat 382330',
   ],

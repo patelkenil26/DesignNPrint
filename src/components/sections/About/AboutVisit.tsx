@@ -1,9 +1,9 @@
-import { Clock, MapPin, Phone } from 'lucide-react';
+import { MapPin, Phone } from 'lucide-react';
 import ContactMapCard from '@/components/sections/contact/ContactMapCard';
 import Reveal from '@/components/shared/Reveal';
 import { siteConfig } from '@/data/siteConfig';
 
-/** Trust through a real address: where we are, when we are open, and a map. */
+/** Trust through a real address: where we are and a map. */
 export default function AboutVisit() {
   return (
     <section className="bg-paper-deep/60 py-16 sm:py-24" aria-labelledby="visit-heading">
@@ -29,19 +29,6 @@ export default function AboutVisit() {
                   </span>
                 ))}
               </address>
-            </li>
-            <li className="flex gap-4">
-              <span className="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ink text-brand-yellow">
-                <Clock className="h-4 w-4" />
-              </span>
-              <dl className="space-y-1">
-                {siteConfig.workingHours.map((slot) => (
-                  <div key={slot.label} className="flex flex-wrap gap-x-3">
-                    <dt className="font-semibold text-ink">{slot.label}</dt>
-                    <dd>{slot.value}</dd>
-                  </div>
-                ))}
-              </dl>
             </li>
             <li className="flex gap-4">
               <span className="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ink text-brand-yellow">

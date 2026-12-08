@@ -1,7 +1,7 @@
 import { findProduct, productCatalog } from '@/data/productCatalog';
 import { ogImageContentType, ogImageSize, renderOgCard } from '@/lib/ogImage';
 
-export const alt = 'Design N Print product share card';
+export const alt = 'Design N Prints product share card';
 export const size = ogImageSize;
 export const contentType = ogImageContentType;
 

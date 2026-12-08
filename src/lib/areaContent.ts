@@ -15,12 +15,11 @@ export function getAreaIndustries(area: ServiceArea) {
 export function buildAreaFaqs(area: ServiceArea) {
   const isHome = area.kind === 'home';
   const isNearby = area.kind !== 'gujarat';
-  const [weekdayHours] = siteConfig.workingHours;
 
   const locationAnswer = isHome
-    ? `Yes. We are in ${siteConfig.location}. You are welcome to visit ${weekdayHours.label}, ${weekdayHours.value}.`
+    ? `Yes. We are in ${siteConfig.location}. You are welcome to visit our office, or connect on WhatsApp.`
     : isNearby
-      ? `We are in ${siteConfig.location}, in the same city. You can visit us ${weekdayHours.label}, ${weekdayHours.value}, or do everything on WhatsApp.`
+      ? `We are in ${siteConfig.location}, in the same city. You can visit our office, or do everything on WhatsApp.`
       : `We are in ${siteConfig.location}. Most ${area.name} customers brief and approve proofs on WhatsApp and email, so a visit is optional — you are always welcome to come.`;
 
   return [

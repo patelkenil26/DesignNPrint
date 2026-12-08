@@ -25,7 +25,7 @@ export default function InvitationStoreFrame({ src }: InvitationStoreFrameProps)
       )}
       <iframe
         src={src}
-        title="Design N Print video invitation designs"
+        title="Design N Prints video invitation designs"
         allow="autoplay; fullscreen"
         sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms"
         onLoad={() => setIsLoaded(true)}

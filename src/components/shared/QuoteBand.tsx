@@ -17,8 +17,8 @@ export default function QuoteBand({
   topic,
 }: QuoteBandProps) {
   const message = topic
-    ? `Hi Design N Print, I would like a quote for ${topic}.`
-    : 'Hi Design N Print, I would like a quote.';
+    ? `Hi Design N Prints, I would like a quote for ${topic}.`
+    : 'Hi Design N Prints, I would like a quote.';
 
   return (
     <section className="bg-studio-dark text-white" aria-label="Request a quote">

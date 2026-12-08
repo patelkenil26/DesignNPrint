@@ -13,7 +13,7 @@ export const invitationsCopy = {
   eyebrow: 'Video invitations',
   homeHeading: 'Invites that move. Swipe through them.',
   homeBody: 'Wedding, engagement, birthday and baby-shower video invitations — pick a design, we customise it with your details.',
-  pageTitle: 'Video Invitations in Ahmedabad – Wedding, Engagement & Birthday | Design N Print',
+  pageTitle: 'Video Invitations in Ahmedabad – Wedding, Engagement & Birthday | Design N Prints',
   pageDescription:
     'Personalised video invitations for weddings, engagements, birthdays, anniversaries and baby showers — in Gujarati, Hindi, Marathi, Tamil and more. Choose a design, send details on WhatsApp, get your video.',
   heroHeading: 'Make every invite a celebration.',
@@ -84,11 +84,11 @@ export const invitationFaqs = [
     id: 'print',
     question: 'Can I also get printed invitation cards?',
     answer:
-      'Yes. Design N Print offers design and printing services, so we can print wedding cards and invitations on the paper and finish you choose. Ask us on WhatsApp.',
+      'Yes. Design N Prints offers design and printing services, so we can print wedding cards and invitations on the paper and finish you choose. Ask us on WhatsApp.',
   },
 ];
 
 export const invitationWhatsAppMessage = (designTitle?: string) =>
   designTitle
-    ? `Hi Design N Print, I like the "${designTitle}" video invitation. Please share the details and pricing.`
-    : 'Hi Design N Print, I am interested in a video invitation. Please share the details and pricing.';
+    ? `Hi Design N Prints, I like the "${designTitle}" video invitation. Please share the details and pricing.`
+    : 'Hi Design N Prints, I am interested in a video invitation. Please share the details and pricing.';

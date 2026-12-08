@@ -17,7 +17,7 @@ export default function HomeCallBand() {
           <LinkButton href={`tel:+${siteConfig.whatsappNumber}`} variant="primary" isExternal>
             <Phone className="h-4 w-4" aria-hidden="true" /> Call {siteConfig.phoneDisplay}
           </LinkButton>
-          <LinkButton href={buildWhatsAppLink('Hi Design N Print, I would like a quote.')} variant="whatsapp" isExternal>
+          <LinkButton href={buildWhatsAppLink('Hi Design N Prints, I would like a quote.')} variant="whatsapp" isExternal>
             <MessageCircle className="h-4 w-4" aria-hidden="true" /> WhatsApp
           </LinkButton>
         </div>

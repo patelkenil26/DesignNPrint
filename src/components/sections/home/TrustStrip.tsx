@@ -15,7 +15,7 @@ const trustIcons: Record<TrustIconName, LucideIcon> = {
 /** Reassurance band under the hero: each promise pops in one after another, with its CMYK underline drawing itself. */
 export default function TrustStrip() {
   return (
-    <section className="relative bg-ink text-white" aria-label="Why customers choose Design N Print">
+    <section className="relative bg-ink text-white" aria-label="Why customers choose Design N Prints">
       <span className="cmyk-strip absolute inset-x-0 top-0 h-1" />
       <ul className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-8 px-5 py-9 sm:px-10 lg:grid-cols-5 lg:py-12">
         {trustPoints.map((point, index) => {

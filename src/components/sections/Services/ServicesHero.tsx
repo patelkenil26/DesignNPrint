@@ -67,7 +67,7 @@ export default function ServicesHero({ fanProducts }: ServicesHeroProps) {
               <LinkButton href="#range" variant="solid">
                 Browse the range <ArrowDown className="h-4 w-4" />
               </LinkButton>
-              <LinkButton href={buildWhatsAppLink('Hi Design N Print, I would like a quote.')} isExternal variant="whatsapp">
+              <LinkButton href={buildWhatsAppLink('Hi Design N Prints, I would like a quote.')} isExternal variant="whatsapp">
                 <MessageCircle className="h-4 w-4" /> Get a quote
               </LinkButton>
             </div>

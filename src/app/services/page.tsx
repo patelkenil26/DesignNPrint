@@ -12,8 +12,8 @@ import { productCatalog } from '@/data/productCatalog';
 import { getAllProductCards } from '@/lib/productCards';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Printing & Packaging Services in Ahmedabad – All Products | Design N Print',
-  description: `All ${productCatalog.length} products Design N Print offers — ${productCatalog
+  title: 'Printing & Packaging Services in Ahmedabad – All Products | Design N Prints',
+  description: `All ${productCatalog.length} products Design N Prints offers — ${productCatalog
     .slice(0, 8)
     .map((product) => product.name.toLowerCase())
     .join(', ')} and more. Design and printing services in Ahmedabad since 2008.`,
@@ -44,12 +44,12 @@ export default function ServicesPage() {
           ]),
           buildWebPageSchema({
             name: 'Printing & packaging services in Ahmedabad',
-            description: `All ${productCatalog.length} products Design N Print offers.`,
+            description: `All ${productCatalog.length} products Design N Prints offers.`,
             path: '/services',
             pageType: 'CollectionPage',
           }),
           buildItemListSchema(
-            'Design N Print products',
+            'Design N Prints products',
             productCatalog.map((product) => ({ name: product.name, path: `/services/${product.slug}` })),
           ),
         ]}

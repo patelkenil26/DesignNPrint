@@ -39,7 +39,7 @@ const Navbar = ({ menuProducts }: NavbarProps) => {
         <div className="flex items-center gap-3">
           <SearchBox />
           <LinkButton
-            href={buildWhatsAppLink("Hi Design N Print, I would like a quote.")}
+            href={buildWhatsAppLink("Hi Design N Prints, I would like a quote.")}
             isExternal
             variant="accent"
             size="sm"

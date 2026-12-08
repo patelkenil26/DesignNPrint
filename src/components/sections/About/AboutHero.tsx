@@ -57,7 +57,7 @@ export default function AboutHero() {
               </LinkButton>
             </div>
             {/* same numbers as the stats section below (hidden)
-            <ul className="mt-7 flex flex-wrap gap-2" aria-label="Design N Print at a glance">
+            <ul className="mt-7 flex flex-wrap gap-2" aria-label="Design N Prints at a glance">
               {heroFacts.map((fact) => (
                 <li key={fact.id} className="inline-flex items-baseline gap-1.5 rounded-full border border-ink/10 bg-white/70 px-4 py-2 backdrop-blur">
                   <span className="font-display text-lg font-bold text-ink">{fact.value}</span>

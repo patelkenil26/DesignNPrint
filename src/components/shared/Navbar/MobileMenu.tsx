@@ -141,7 +141,7 @@ export default function MobileMenu({ isOpen, pathname, onNavigate }: MobileMenuP
 
             <li className="grid gap-3 pt-3 sm:grid-cols-2">
               <a
-                href={buildWhatsAppLink('Hi Design N Print, I would like a quote.')}
+                href={buildWhatsAppLink('Hi Design N Prints, I would like a quote.')}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-2 rounded-full bg-whatsapp px-5 py-3 text-sm font-semibold text-ink transition-all active:scale-95"

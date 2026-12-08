@@ -145,8 +145,8 @@ export default function ProductMosaic({ products }: ProductMosaicProps) {
               <a
                 href={buildWhatsAppLink(
                   searchTerm.trim()
-                    ? `Hi Design N Print, I am looking for: ${searchTerm.trim()}.`
-                    : 'Hi Design N Print, I need something that is not on your website.',
+                    ? `Hi Design N Prints, I am looking for: ${searchTerm.trim()}.`
+                    : 'Hi Design N Prints, I need something that is not on your website.',
                 )}
                 target="_blank"
                 rel="noopener noreferrer"

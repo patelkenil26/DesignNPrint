@@ -4,9 +4,9 @@ import LegalPage from '@/components/shared/LegalPage';
 import { privacyPolicy } from '@/data/legalContent';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Privacy Policy | Design N Print',
+  title: 'Privacy Policy | Design N Prints',
   description:
-    'How Design N Print handles the information you share when you enquire or order — what we receive, how we use it and your choices.',
+    'How Design N Prints handles the information you share when you enquire or order — what we receive, how we use it and your choices.',
   path: '/privacy-policy',
 });
 

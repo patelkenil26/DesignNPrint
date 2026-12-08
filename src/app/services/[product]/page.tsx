@@ -54,11 +54,11 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
   const { product: productSlug } = await params;
   const product = findProduct(productSlug);
-  if (!product) return { title: 'Product not found | Design N Print' };
+  if (!product) return { title: 'Product not found | Design N Prints' };
 
   const typeNames = product.types.map((type) => type.name).join(', ');
   const pageMetadata = buildPageMetadata({
-    title: `${product.name} Printing in Ahmedabad – ${product.types.length} Types | Design N Print`,
+    title: `${product.name} Printing in Ahmedabad – ${product.types.length} Types | Design N Prints`,
     description: `${product.intro} Types: ${typeNames}. Free proof, delivery across Gujarat.`,
     path: `/services/${product.slug}`,
     keywords: buildProductKeywords(product),
@@ -100,7 +100,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
             alt: product.coverAlt,
             title: product.name,
             line: product.tagline,
-            whatsappMessage: `Hi Design N Print, I would like a quote for ${product.name}.`,
+            whatsappMessage: `Hi Design N Prints, I would like a quote for ${product.name}.`,
           },
         ]
       : []),
@@ -113,7 +113,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
               alt: `${type.name} — ${product.name.toLowerCase()} sample`,
               title: type.name,
               line: type.line,
-              whatsappMessage: `Hi Design N Print, I would like a quote for ${product.name} — ${type.name}.`,
+              whatsappMessage: `Hi Design N Prints, I would like a quote for ${product.name} — ${type.name}.`,
             },
           ]
         : [],
@@ -160,7 +160,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
             path: `/services/${product.slug}`,
           }),
           buildHowToSchema(
-            `How to order ${product.name.toLowerCase()} from Design N Print`,
+            `How to order ${product.name.toLowerCase()} from Design N Prints`,
             pressSteps.map((step) => ({ title: step.title, body: step.body })),
           ),
           buildBreadcrumbSchema([
@@ -205,7 +205,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
                   </p>
                   <div className="mt-5">
                     <LinkButton
-                      href={buildWhatsAppLink(`Hi Design N Print, please help me choose the right ${product.name}.`)}
+                      href={buildWhatsAppLink(`Hi Design N Prints, please help me choose the right ${product.name}.`)}
                       isExternal
                       variant="whatsapp"
                     >

@@ -1,7 +1,7 @@
 import { findServiceArea, serviceAreas } from '@/data/serviceAreas';
 import { ogImageContentType, ogImageSize, renderOgCard } from '@/lib/ogImage';
 
-export const alt = 'Design N Print service area share card';
+export const alt = 'Design N Prints service area share card';
 export const size = ogImageSize;
 export const contentType = ogImageContentType;
 
