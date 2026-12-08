@@ -7,7 +7,7 @@ const nextConfig: NextConfig = {
   images: {
     // AVIF first, WebP fallback — smaller photos, better LCP
     formats: ["image/avif", "image/webp"],
-    minimumCacheTTL: 60 * 60 * 24 * 30,
+    minimumCacheTTL: 60 * 60 * 24,
   },
   async redirects() {
     return legacyRedirects.map((redirect) => ({ ...redirect, permanent: true }));
@@ -57,6 +57,17 @@ const nextConfig: NextConfig = {
           { key: "Content-Security-Policy", value: "frame-ancestors 'self'; base-uri 'self'; object-src 'none'" },
           // agent discovery (RFC 8288): where the plain-text site summary and the sitemap live
           { key: "Link", value: '</llms.txt>; rel="describedby"; type="text/plain", </sitemap.xml>; rel="sitemap"; type="application/xml"' },
+        ],
+      },
+      {
+        // Always revalidate HTML page responses in returning browsers / proxies after a deploy
+        source: "/:path*",
+        has: [{ type: "header", key: "accept", value: "(.*)text/html(.*)" }],
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=0, must-revalidate",
+          },
         ],
       },
       {

@@ -8,6 +8,7 @@ import ScrollToTopButton from "@/components/shared/ScrollToTopButton";
 import WhatsAppFab from "@/components/shared/WhatsAppFab";
 import WebMcpTools from "@/components/shared/WebMcpTools";
 import JsonLd from "@/components/shared/JsonLd";
+import CacheCleanup from "@/components/shared/CacheCleanup";
 import { getAllProductCards } from "@/lib/productCards";
 import { siteConfig } from "@/data/siteConfig";
 import { buildLocalBusinessSchema, buildWebSiteSchema, defaultOgImage } from "@/lib/seo";
@@ -115,6 +116,7 @@ export default function RootLayout({
           <ScrollToTopButton />
         </SiteChrome>
         <WebMcpTools />
+        <CacheCleanup />
       </body>
     </html>
   );
