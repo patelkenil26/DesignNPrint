@@ -218,38 +218,63 @@ export interface CustomerReview {
   time: string;
 }
 
-/**
- * PLACEHOLDER reviews carried over from the old site.
- * Replace with the client's real Google reviews before going live.
- */
+/** Real Google reviews from Design N Prints customers on Google Maps. */
 export const customerReviews: CustomerReview[] = [
   {
     id: 'r1',
-    reviewerName: 'Priya Sharma',
+    reviewerName: 'Nilkanth Techno',
     rating: 5,
-    text: 'Excellent service! Their quality is top-notch and delivery is always on time. Highly recommend for all printing needs.',
-    time: '2 days ago',
+    text: 'Good printing services. Awesome visiting card with drip off & UV. Also good paper quality. I suggest to everyone for printing services in Ahmedabad.',
+    time: '2 years ago',
   },
   {
     id: 'r2',
-    reviewerName: 'Rahul Patel',
-    rating: 4,
-    text: 'Good printing company. The staff is cooperative and the output quality is reliable. Overall very satisfied.',
-    time: '1 week ago',
+    reviewerName: 'B.D PATEL',
+    rating: 5,
+    text: 'Excellent designs and top-notch printing quality. Very satisfied with the Service!',
+    time: '2 years ago',
   },
   {
     id: 'r3',
-    reviewerName: 'Sneha Gupta',
+    reviewerName: 'FLAME DIGI PRINT',
     rating: 5,
-    text: 'Absolutely fantastic experience! From design to final product, everything was handled professionally.',
-    time: '3 weeks ago',
+    text: 'Best service Naroda in Matt with UV Visiting Card. I refer for this shop.',
+    time: '2 years ago',
   },
   {
     id: 'r4',
-    reviewerName: 'Amit Singh',
+    reviewerName: 'MALAV THAKAR',
     rating: 5,
-    text: 'Our packaging boxes came out better than the sample. Great finishing and a team that listens.',
-    time: '1 month ago',
+    text: 'Wow....Its a Best Quality and Service in Naroda Must Visit at Shop',
+    time: '2 years ago',
+  },
+  {
+    id: 'r5',
+    reviewerName: '9 gold',
+    rating: 5,
+    text: 'Best Design, Better Quality Printing & Service',
+    time: 'a year ago',
+  },
+  {
+    id: 'r6',
+    reviewerName: 'EARTH POWERTECH',
+    rating: 5,
+    text: 'Best Works For designs and Prints for Catlogues also!',
+    time: '2 years ago',
+  },
+  {
+    id: 'r7',
+    reviewerName: 'patel mahesul',
+    rating: 5,
+    text: 'Good services and best quality',
+    time: '8 months ago',
+  },
+  {
+    id: 'r8',
+    reviewerName: 'V.R.J TRACTORS',
+    rating: 5,
+    text: 'Best designer.',
+    time: 'a year ago',
   },
 ];
 

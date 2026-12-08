@@ -85,7 +85,7 @@ function ReviewSpotlight() {
       </div>
 
       <div className="relative mt-8 flex items-center justify-between gap-4">
-        <div className="flex gap-2" role="tablist" aria-label="Choose a review">
+        <div className="flex flex-1 flex-wrap items-center gap-1.5 sm:gap-2" role="tablist" aria-label="Choose a review">
           {customerReviews.map((item, index) => (
             <button
               key={item.id}
@@ -94,7 +94,7 @@ function ReviewSpotlight() {
               aria-selected={index === activeIndex}
               aria-label={`Review from ${item.reviewerName}`}
               onClick={() => setActiveIndex(index)}
-              className="relative h-1.5 w-10 overflow-hidden rounded-full bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-yellow sm:w-14"
+              className="relative h-1.5 min-w-4 max-w-12 flex-1 overflow-hidden rounded-full bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-yellow sm:max-w-14"
             >
               {index === activeIndex && (
                 <motion.span
@@ -157,7 +157,15 @@ export default function ProofSection() {
 
         <div className="mt-14">
           <ReviewSpotlight />
-          <p className="mt-6 text-center">
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-center">
+            <a
+              href={siteConfig.googleProfileUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm font-semibold text-ink underline underline-offset-4 hover:text-brand-blue"
+            >
+              Read all reviews on Google
+            </a>
             <a
               href={siteConfig.googleReviewUrl}
               target="_blank"
@@ -166,7 +174,7 @@ export default function ProofSection() {
             >
               Loved your print? Write us a Google review
             </a>
-          </p>
+          </div>
         </div>
       </div>
     </section>
