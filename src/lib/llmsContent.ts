@@ -145,7 +145,6 @@ export function buildProductMarkdown(product: Product): string {
     `- WhatsApp: https://wa.me/${siteConfig.whatsappNumber}`,
     `- Phone: ${siteConfig.phoneDisplay}`,
     `- Address: ${siteConfig.addressLines.join(' ')}`,
-    `- Hours: ${weekdayHours.label} ${weekdayHours.value}`,
     '',
   ].join('\n');
 }

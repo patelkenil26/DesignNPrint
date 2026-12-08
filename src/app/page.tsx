@@ -65,12 +65,12 @@ export default function Home() {
       />
       <HeroPrintDrop />
       {/* <TrustStrip /> — promises strip (hidden for now) */}
-      <div className="hidden lg:block">
+      {/* <div className="hidden lg:block">
         <CategoryExplorer />
       </div>
       <div className="lg:hidden">
         <MobileCategoryScroller />
-      </div>
+      </div> */}
       {/* "The full range" section — hidden from the UI for now (code kept, uncomment to restore)
       <div className="hidden lg:block">
         <ProductShowcase products={productCards} />
@@ -82,7 +82,7 @@ export default function Home() {
       {/* <TypeMarquee /> — scrolling words band (hidden for now) */}
       {/* <HomeInvitations /> — video invitations (hidden for now) */}
       {/* <JobTicket /> — "How a job moves" (hidden for now) */}
-      <IndustriesSection />
+      {/* <IndustriesSection /> */}
       {/* <IndustriesCompact /> — swipeable row of industry cards (hidden for now) */}
       <ProofSection />
       <ClientLogos />
