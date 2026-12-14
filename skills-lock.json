@@ -8,6 +8,20 @@
       "source": "addyosmani/web-quality-skills",
       "sourceType": "github"
     },
+    "conversion-optimization": {
+      "commit": "436074a61568d7805e94607bdedec4a73784a6da",
+      "computedHash": "db262d678eace5c4b26add261df2a7d72b71e9c054c11a8dc956bae8b80bb7f6",
+      "skillPath": "conversion-optimization/SKILL.md",
+      "source": "wondelai/skills",
+      "sourceType": "github"
+    },
+    "frontend-design-audit": {
+      "commit": "40c9a5f91a523dc152deb789033ef556ca8fd252",
+      "computedHash": "c55e8a61f0fbe5606b60842f855648fa335326549547aa660ad9f1b80b115894",
+      "skillPath": ".claude/skills/frontend-design-audit/SKILL.md",
+      "source": "mistyhx/frontend-design-audit",
+      "sourceType": "github"
+    },
     "impeccable": {
       "commit": "6a5c946804d4429fbc04662917b5f1d1cd276be9",
       "computedHash": "0634d05b0db7b63057386f22005717c2a4757426b2e719817d6092c738cb6cd2",
@@ -22,6 +36,13 @@
       "installMode": "copy",
       "skillPath": ".claude/skills/ui-ux-pro-max/SKILL.md",
       "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
+    },
+    "ux-audit": {
+      "commit": "76eb1ab73560c90275823395fda52c3ca4ea8b2b",
+      "computedHash": "51c616deffc6d2cb8c8640bdd2fc701617fc3a27c0822141ebc9f78f3fb2e3f5",
+      "skillPath": "SKILL.md",
+      "source": "EliaAlberti/ux-audit-skill",
       "sourceType": "github"
     },
     "web-design-guidelines": {
