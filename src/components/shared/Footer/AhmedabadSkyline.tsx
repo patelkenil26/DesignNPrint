@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, type CSSProperties } from "react";
-import { motion, useInView } from "framer-motion";
+import { useInView } from "framer-motion";
 import { useHydratedReducedMotion } from "@/lib/useHydratedReducedMotion";
 
 /** Seconds between one landmark starting to draw and the next. */
@@ -65,20 +65,16 @@ const landmarks: Landmark[] = [
   },
 ];
 
-const landmarkNames = landmarks.map((landmark) => landmark.id).join(", ");
-
 interface Kite {
   id: string;
   color: string;
-  /** position in the sky */
   className: string;
-  /** hidden on phones so the sky stays clean */
   isDesktopOnly: boolean;
   rotate: number;
   floatDelay: string;
 }
 
-/** Uttarayan kites in the four print colours. */
+/** Decorative Uttarayan kites in print colours (kept purely non-interactive inside the footer backdrop). */
 const kites: Kite[] = [
   { id: "red", color: "var(--color-brand-red)", className: "left-[14%] top-[8%]", isDesktopOnly: false, rotate: -14, floatDelay: "0s" },
   { id: "yellow", color: "var(--color-brand-yellow)", className: "left-[44%] top-[12%]", isDesktopOnly: true, rotate: 10, floatDelay: "-3s" },
@@ -86,59 +82,29 @@ const kites: Kite[] = [
   { id: "green", color: "var(--color-brand-green)", className: "left-[29%] top-[2%]", isDesktopOnly: true, rotate: -8, floatDelay: "-7s" },
 ];
 
-interface KiteFlyerProps {
-  kite: Kite;
-  isMotionAllowed: boolean;
-}
-
-/** A kite that bobs on its own and gives a little tug upward when tapped. */
-function KiteFlyer({ kite, isMotionAllowed }: KiteFlyerProps) {
-  return (
-    <div className={`absolute ${kite.className} ${kite.isDesktopOnly ? "hidden sm:block" : ""}`}>
-      <div className="animate-float-slow" style={{ animationDelay: kite.floatDelay }}>
-        <motion.button
-          type="button"
-          aria-label={`Give the ${kite.id} kite a tug`}
-          whileTap={isMotionAllowed ? { y: -26, rotate: kite.rotate + 12, scale: 1.12 } : undefined}
-          whileHover={isMotionAllowed ? { y: -8 } : undefined}
-          transition={{ type: "spring", stiffness: 300, damping: 12 }}
-          className="block cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-yellow"
-          style={{ rotate: kite.rotate }}
-        >
-          <svg viewBox="0 0 44 96" className="h-16 w-7 sm:h-20 sm:w-9" aria-hidden="true">
-            <polygon points="22,0 44,20 22,52 0,20" fill={kite.color} />
-            <path d="M22 0 V52 M0 20 H44" stroke="var(--color-ink)" strokeOpacity="0.35" strokeWidth="1.2" />
-            <path d="M22 52 C 10 62 34 72 22 82 C 14 88 28 92 22 96" fill="none" stroke={kite.color} strokeWidth="2" strokeLinecap="round" />
-          </svg>
-        </motion.button>
-      </div>
-    </div>
-  );
-}
-
-/**
- * Footer scene for Ahmedabad: the city's landmarks draw themselves in line art as the footer scrolls in, a sun
- * rises behind them, Uttarayan kites drift above (tap one to tug it) and the Sabarmati ripples underneath.
- */
+/** Purely decorative Ahmedabad skyline backdrop behind the footer links. */
 export default function AhmedabadSkyline() {
-  const isMotionAllowed = !useHydratedReducedMotion();
+  const prefersReducedMotion = useHydratedReducedMotion();
   const sceneRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(sceneRef, { once: true, amount: 0.2 });
 
   return (
-    <div className="relative mx-auto w-full max-w-5xl overflow-hidden">
-      <div ref={sceneRef} className={`relative h-28 w-full sm:h-auto sm:aspect-[1200/235] ${isInView ? "skyline-on" : ""}`}>
+    <div className="relative mx-auto w-full max-w-5xl overflow-hidden" aria-hidden="true">
+      <div ref={sceneRef} className={`relative h-28 w-full sm:h-auto sm:aspect-[1200/235] ${isInView || prefersReducedMotion ? "skyline-on" : ""}`}>
         {kites.map((kite) => (
-          <KiteFlyer key={kite.id} kite={kite} isMotionAllowed={isMotionAllowed} />
+          <div key={kite.id} className={`absolute ${kite.className} ${kite.isDesktopOnly ? "hidden sm:block" : ""}`}>
+            <div className="animate-float-slow" style={{ animationDelay: kite.floatDelay, transform: `rotate(${kite.rotate}deg)` }}>
+              <svg viewBox="0 0 44 96" className="h-16 w-7 sm:h-20 sm:w-9">
+                <polygon points="22,0 44,20 22,52 0,20" fill={kite.color} />
+                <path d="M22 0 V52 M0 20 H44" stroke="var(--color-ink)" strokeOpacity="0.35" strokeWidth="1.2" />
+                <path d="M22 52 C 10 62 34 72 22 82 C 14 88 28 92 22 96" fill="none" stroke={kite.color} strokeWidth="2" strokeLinecap="round" />
+              </svg>
+            </div>
+          </div>
         ))}
 
         {/* wider than a phone, centred, so only the middle landmarks show on small screens */}
-        <svg
-          viewBox="0 0 1200 230"
-          role="img"
-          aria-label={`Ahmedabad skyline: ${landmarkNames}`}
-          className="absolute bottom-0 left-1/2 w-[720px] max-w-none -translate-x-1/2 sm:w-full"
-        >
+        <svg viewBox="0 0 1200 230" className="absolute bottom-0 left-1/2 w-[720px] max-w-none -translate-x-1/2 sm:w-full">
           <circle cx="600" cy="130" r="78" className="skyline-sun fill-brand-yellow" />
 
           {landmarks.map((landmark, landmarkIndex) => {

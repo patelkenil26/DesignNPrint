@@ -36,34 +36,40 @@ export default function ProductHero({ product, number, coverImage }: ProductHero
         {formatNumber(number)}
       </span>
 
-      <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-5 py-10 sm:gap-10 sm:px-10 sm:py-20 lg:grid-cols-[1.05fr_0.95fr]">
-        <div className="order-2 lg:order-none">
+      <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-5 py-10 sm:gap-10 sm:px-10 sm:py-16 lg:grid-cols-[1.05fr_0.95fr]">
+        <div>
           <nav aria-label="Breadcrumb" className="mb-5">
-            <ol className="flex flex-wrap items-center gap-1 text-xs font-medium text-ink/60">
-              <li className="flex items-center gap-1">
-                <Link href="/" className="transition-colors hover:text-ink">
+            <ol className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-ink/75">
+              <li className="flex items-center gap-1.5">
+                <Link
+                  href="/"
+                  className="inline-flex min-h-8 items-center rounded transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+                >
                   Home
                 </Link>
-                <ChevronRight className="h-3 w-3" />
+                <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
               </li>
-              <li className="flex items-center gap-1">
-                <Link href="/services" className="transition-colors hover:text-ink">
+              <li className="flex items-center gap-1.5">
+                <Link
+                  href="/services"
+                  className="inline-flex min-h-8 items-center rounded transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+                >
                   Services
                 </Link>
-                <ChevronRight className="h-3 w-3" />
+                <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
               </li>
-              <li className="text-ink" aria-current="page">
+              <li className="font-semibold text-ink" aria-current="page">
                 {product.name}
               </li>
             </ol>
           </nav>
 
           <Reveal>
-            <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold uppercase tracking-[0.2em] text-ink/60 sm:tracking-[0.25em]">
-              <span className="whitespace-nowrap font-display text-ink">
+            <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold uppercase tracking-[0.2em] text-ink/75 sm:tracking-[0.25em]">
+              <span className="whitespace-nowrap font-display text-ink tabular-nums">
                 {formatNumber(number)} / {formatNumber(productCatalog.length)}
               </span>
-              <span className="hidden h-px w-8 bg-ink/30 sm:block" />
+              <span className="hidden h-px w-8 bg-ink/30 sm:block" aria-hidden="true" />
               <span>{product.tagline}</span>
             </p>
             <h1
@@ -72,7 +78,7 @@ export default function ProductHero({ product, number, coverImage }: ProductHero
             >
               {product.name}
             </h1>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-ink/75 sm:text-lg">{product.intro}</p>
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-ink/80 sm:text-lg">{product.intro}</p>
           </Reveal>
 
           <Reveal delay={0.15} className="mt-7">
@@ -82,20 +88,20 @@ export default function ProductHero({ product, number, coverImage }: ProductHero
                 isExternal
                 variant="whatsapp"
               >
-                <MessageCircle className="h-4 w-4" /> Get a quote
+                <MessageCircle className="h-4 w-4" aria-hidden="true" /> Get a quote
               </LinkButton>
               <LinkButton href="#types" variant="outline">
-                See all {product.types.length} types <ArrowDown className="h-4 w-4" />
+                See all {product.types.length} types <ArrowDown className="h-4 w-4" aria-hidden="true" />
               </LinkButton>
             </div>
           </Reveal>
         </div>
 
-        <Reveal delay={0.1} className="order-1 lg:order-none">
+        <Reveal delay={0.1}>
           <TiltCard>
             <div className="relative">
               <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-white shadow-2xl ring-1 ring-ink/10">
-                <InkReveal className="h-full w-full" delay={0.2}>
+                <InkReveal className="h-full w-full" delay={0.15}>
                   {coverImage ? (
                     <SafeImage
                       src={coverImage}
@@ -111,15 +117,15 @@ export default function ProductHero({ product, number, coverImage }: ProductHero
                 </InkReveal>
                 <span className="crop-marks crop-marks-always absolute inset-0" aria-hidden="true" />
                 {coverImage && <ViewerTrigger itemId="cover" label={product.name} />}
-                <span className="absolute inset-x-0 top-0 z-10 h-1.5" style={{ backgroundColor: accentColor }} />
+                <span className="absolute inset-x-0 top-0 z-10 h-1.5" style={{ backgroundColor: accentColor }} aria-hidden="true" />
               </div>
 
-              <span className="animate-float-slow absolute -left-3 bottom-8 z-10 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-semibold text-ink shadow-xl sm:-left-6">
-                <Layers className="h-3.5 w-3.5" style={{ color: accentColor }} />
+              <span className="pointer-events-none absolute bottom-3 left-3 z-10 inline-flex items-center gap-2 rounded-full bg-white/95 px-3.5 py-1.5 text-xs font-semibold text-ink shadow-lg backdrop-blur sm:-left-4 sm:bottom-6 sm:px-4 sm:py-2">
+                <Layers className="h-3.5 w-3.5 text-ink/80" aria-hidden="true" />
                 {product.types.length} types
               </span>
-              <span className="animate-float-slower absolute -right-2 top-8 z-10 inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2 text-xs font-semibold text-white shadow-xl sm:-right-5">
-                <Sparkles className="h-3.5 w-3.5 text-brand-yellow" />
+              <span className="pointer-events-none absolute right-3 top-3 z-10 inline-flex items-center gap-2 rounded-full bg-ink px-3.5 py-1.5 text-xs font-semibold text-white shadow-lg sm:-right-4 sm:top-6 sm:px-4 sm:py-2">
+                <Sparkles className="h-3.5 w-3.5 text-brand-yellow" aria-hidden="true" />
                 Design + print
               </span>
             </div>

@@ -1,8 +1,10 @@
+import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import JsonLd from '@/components/shared/JsonLd';
 import { buildBreadcrumbSchema, buildItemListSchema, buildPageMetadata, buildWebPageSchema } from '@/lib/seo';
 import ProductMarquee from '@/components/sections/Services/ProductMarquee';
 import ProductMosaic from '@/components/sections/Services/ProductMosaic';
+import ProductSwatchCard from '@/components/sections/Services/ProductSwatchCard';
 import ServicesHero from '@/components/sections/Services/ServicesHero';
 import StartPaths from '@/components/sections/home/StartPaths';
 // import QuoteBand from '@/components/shared/QuoteBand';
@@ -70,7 +72,19 @@ export default function ServicesPage() {
           </Reveal>
 
           <div className="mt-10">
-            <ProductMosaic products={productCards} />
+            <Suspense
+              fallback={
+                <ul className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
+                  {productCards.map((product, index) => (
+                    <li key={product.slug}>
+                      <ProductSwatchCard product={product} revealDelay={(index % 3) * 0.08} />
+                    </li>
+                  ))}
+                </ul>
+              }
+            >
+              <ProductMosaic products={productCards} />
+            </Suspense>
           </div>
         </div>
       </section>

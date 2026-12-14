@@ -29,9 +29,9 @@ const sizeClasses: Record<ButtonSize, string> = {
 
 const baseClasses =
   'inline-flex items-center justify-center gap-2 rounded-full text-sm font-semibold tracking-wide ' +
-  'transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 active:scale-95 ' +
+  'transition-[transform,background-color,border-color,color,box-shadow,filter] duration-300 hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 active:scale-95 ' +
   'disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 disabled:hover:shadow-none ' +
-  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue';
+  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring';
 
 interface ButtonClassOptions {
   variant?: ButtonVariant;

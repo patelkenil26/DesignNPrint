@@ -32,13 +32,14 @@ export default function ServicesMegaMenu({ products, pathname, onNavigate }: Ser
 
   return (
     <motion.div
+      id="desktop-services-mega-menu"
       initial={isMotionAllowed ? { opacity: 0, y: -10, clipPath: 'inset(0 0 100% 0 round 24px)' } : { opacity: 0 }}
       animate={{ opacity: 1, y: 0, clipPath: 'inset(0 0 0% 0 round 24px)' }}
       exit={isMotionAllowed ? { opacity: 0, y: -8, clipPath: 'inset(0 0 40% 0 round 24px)' } : { opacity: 0 }}
-      transition={{ duration: 0.38, ease: easeOutExpo }}
+      transition={{ duration: 0.35, ease: easeOutExpo }}
       className="absolute inset-x-0 top-full z-50 px-4 pt-2"
     >
-      <div onClick={onNavigate} className="mx-auto max-w-6xl overflow-hidden rounded-3xl bg-white text-ink shadow-2xl ring-1 ring-ink/10">
+      <div className="mx-auto max-w-6xl overflow-hidden rounded-3xl bg-white text-ink shadow-2xl ring-1 ring-ink/10">
         <div className="cmyk-strip h-1" aria-hidden="true" />
         <div className="grid lg:grid-cols-[1fr_21rem]">
           <div className="grid grid-cols-3 gap-x-6 gap-y-7 p-7">
@@ -61,9 +62,10 @@ export default function ServicesMegaMenu({ products, pathname, onNavigate }: Ser
                         <Link
                           href={`/services/${product.slug}`}
                           aria-current={isCurrent ? 'page' : undefined}
+                          onClick={onNavigate}
                           onMouseEnter={() => setPreviewSlug(product.slug)}
                           onFocus={() => setPreviewSlug(product.slug)}
-                          className={`group/item relative flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium transition-all duration-200 hover:translate-x-1 hover:bg-paper focus-visible:bg-paper focus-visible:outline-none ${
+                          className={`group/item relative flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium transition-[transform,background-color,color] duration-200 hover:translate-x-1 hover:bg-paper focus-visible:bg-paper focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ink ${
                             isCurrent || previewSlug === product.slug ? 'bg-paper text-ink' : 'text-ink/75'
                           }`}
                         >
@@ -123,7 +125,7 @@ export default function ServicesMegaMenu({ products, pathname, onNavigate }: Ser
                     </li>
                   )}
                 </ul>
-                <LinkButton href={`/services/${preview.slug}`} variant="accent" size="sm" className="group/cta mt-auto">
+                <LinkButton href={`/services/${preview.slug}`} onClick={onNavigate} variant="accent" size="sm" className="group/cta mt-auto">
                   Explore {preview.name}
                   <ArrowUpRight className="h-4 w-4 transition-transform group-hover/cta:-translate-y-0.5 group-hover/cta:translate-x-0.5" aria-hidden="true" />
                 </LinkButton>
@@ -132,7 +134,7 @@ export default function ServicesMegaMenu({ products, pathname, onNavigate }: Ser
           </aside>
         </div>
 
-        <Link href="/services" className="group/all flex items-center justify-between bg-paper px-8 py-4 text-sm font-semibold text-ink transition-colors hover:bg-paper-deep">
+        <Link href="/services" onClick={onNavigate} className="group/all flex items-center justify-between bg-paper px-8 py-4 text-sm font-semibold text-ink transition-colors hover:bg-paper-deep">
           Browse all {products.length} products
           <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover/all:translate-x-1.5" aria-hidden="true" />
         </Link>

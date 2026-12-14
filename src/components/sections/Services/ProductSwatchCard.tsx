@@ -25,7 +25,7 @@ export default function ProductSwatchCard({ product, revealDelay = 0 }: ProductS
   return (
     <Link
       href={`/services/${product.slug}`}
-      className="group relative flex h-full flex-col overflow-hidden rounded-3xl bg-white p-2 shadow-sm ring-1 ring-ink/5 transition-all duration-500 hover:-translate-y-1.5 hover:shadow-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue sm:p-3"
+      className="group relative flex h-full flex-col overflow-hidden rounded-3xl bg-white p-2 shadow-sm ring-1 ring-ink/5 transition-[transform,box-shadow] duration-300 motion-reduce:transition-none motion-reduce:hover:translate-y-0 hover:-translate-y-1 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring sm:p-3"
     >
       <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-paper-deep">
         <InkReveal delay={revealDelay} className="h-full w-full">
@@ -70,14 +70,14 @@ export default function ProductSwatchCard({ product, revealDelay = 0 }: ProductS
       <div className="flex flex-1 items-end justify-between gap-3 px-1.5 pb-2 pt-3 sm:px-2 sm:pt-4">
         <div className="min-w-0">
           <h3 className="font-display text-base font-bold leading-tight text-ink sm:text-xl">{product.name}</h3>
-          <p className="mt-1 hidden text-sm leading-snug text-ink/60 sm:block">{product.tagline}</p>
-          <p className="mt-1 line-clamp-1 text-[11px] leading-snug text-ink/65 md:hidden">
-            {product.typeNames.slice(0, 2).join(" · ")}
-            {product.typeNames.length > 2 ? ` +${product.typeNames.length - 2}` : ""}
+          <p className="mt-1 hidden text-sm leading-snug text-ink/70 sm:block">{product.tagline}</p>
+          <p className="mt-1 line-clamp-1 text-[11px] leading-snug text-ink/70 md:hidden">
+            {product.typeNames.slice(0, 2).join(' · ')}
+            {product.typeNames.length > 2 ? ` +${product.typeNames.length - 2}` : ''}
           </p>
         </div>
-        <span className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-full border border-ink/20 text-ink transition-all duration-300 group-hover:rotate-0 group-hover:bg-ink group-hover:text-white sm:inline-flex sm:-rotate-45">
-          <ArrowUpRight className="h-4 w-4" />
+        <span className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-full border border-ink/20 text-ink transition-[transform,background-color,color] duration-300 group-hover:rotate-0 group-hover:bg-ink group-hover:text-white sm:inline-flex sm:-rotate-45">
+          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
         </span>
       </div>
 

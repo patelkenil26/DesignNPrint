@@ -10,7 +10,7 @@ export interface LegacyRedirect {
 
 const legacyServices: Array<[category: string, service: string, destination: string]> = [
   ['cards-and-stationery', 'visiting-card-letterhead-envelope', '/services/visiting-card'],
-  ['cards-and-stationery', 'digital-visiting-card', '/services/visiting-card#digital-visiting-card'],
+  ['cards-and-stationery', 'digital-visiting-card', '/services/visiting-card'],
   ['cards-and-stationery', 'certificate', '/services/certificate#appreciation-certificate'],
   ['brochures-and-flyers', 'brochure-designing-printing', '/services/brochure'],
   ['brochures-and-flyers', 'pamphlet-design-printing', '/services/pamphlet-flyer'],

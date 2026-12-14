@@ -9,13 +9,14 @@ export default function SafeImage({ alt, className = '', ...imageProps }: ImageP
   const [hasFailed, setHasFailed] = useState(false);
 
   if (hasFailed) {
+    const fillClasses = 'fill' in imageProps && imageProps.fill ? 'absolute inset-0 h-full w-full' : '';
     return (
       <div
         role="img"
         aria-label={alt}
-        className={`flex items-center justify-center bg-paper-deep text-muted ${className}`}
+        className={`flex items-center justify-center bg-paper-deep text-muted ${fillClasses} ${className}`.trim()}
       >
-        <ImageOff className="h-8 w-8" />
+        <ImageOff className="h-8 w-8" aria-hidden="true" />
       </div>
     );
   }

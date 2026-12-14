@@ -1,14 +1,13 @@
 'use client';
 
-// import { useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import { MessageCircle, Phone } from 'lucide-react';
+import { getButtonClasses } from '@/components/shared/buttonStyles';
 import SearchBox from '@/components/shared/Navbar/SearchBox';
 import { invitationsCopy } from '@/data/invitationsData';
-// import { productCatalog } from '@/data/productCatalog';
 import { buildWhatsAppLink, siteConfig } from '@/data/siteConfig';
-// import { groupProductsByCategory } from '@/lib/groupProductsByCategory';
+import { useHydratedReducedMotion } from '@/lib/useHydratedReducedMotion';
 
 interface MobileMenuProps {
   isOpen: boolean;
@@ -23,7 +22,7 @@ const linkBaseClasses = 'block rounded-xl px-3 py-3 transition-colors hover:bg-w
  * The product list under "Services" is commented out below; to restore it, uncomment it with its imports,
  * `productGroups`, the `isServicesOpen` state and the `ChevronDown` icon. */
 export default function MobileMenu({ isOpen, pathname, onNavigate }: MobileMenuProps) {
-  // const [isServicesOpen, setIsServicesOpen] = useState(false);
+  const prefersReducedMotion = useHydratedReducedMotion();
 
   const isCurrent = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href));
   const linkClasses = (href: string) =>
@@ -34,11 +33,11 @@ export default function MobileMenu({ isOpen, pathname, onNavigate }: MobileMenuP
       {isOpen && (
         <motion.div
           id="mobile-menu"
-          initial={{ height: 0, opacity: 0 }}
-          animate={{ height: 'auto', opacity: 1 }}
-          exit={{ height: 0, opacity: 0 }}
-          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="overflow-hidden border-t border-white/10 bg-ink-soft lg:hidden"
+          initial={prefersReducedMotion ? false : { opacity: 0, y: -8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.25, ease: [0.22, 1, 0.36, 1] }}
+          className="border-t border-white/10 bg-ink-soft lg:hidden"
         >
           <ul className="flex max-h-[calc(100svh-var(--nav-height))] flex-col gap-1 overflow-y-auto overscroll-contain px-5 py-5 text-base font-medium">
             <li className="pb-3">
@@ -144,15 +143,15 @@ export default function MobileMenu({ isOpen, pathname, onNavigate }: MobileMenuP
                 href={buildWhatsAppLink('Hi Design N Prints, I would like a quote.')}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 rounded-full bg-whatsapp px-5 py-3 text-sm font-semibold text-ink transition-all active:scale-95"
+                className={getButtonClasses({ variant: 'whatsapp', size: 'sm', className: 'w-full' })}
               >
-                <MessageCircle className="h-4 w-4" /> Get a quote
+                <MessageCircle className="h-4 w-4" aria-hidden="true" /> Get a quote
               </a>
               <a
                 href={`tel:+${siteConfig.whatsappNumber}`}
-                className="flex items-center justify-center gap-2 rounded-full border border-white/25 px-5 py-3 text-sm font-semibold text-white transition-all active:scale-95"
+                className={getButtonClasses({ variant: 'outline-light', size: 'sm', className: 'w-full' })}
               >
-                <Phone className="h-4 w-4" /> Call us
+                <Phone className="h-4 w-4" aria-hidden="true" /> Call us
               </a>
             </li>
           </ul>

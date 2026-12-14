@@ -120,7 +120,7 @@ const Footer = () => {
           <h2 className={footerHeadingClasses}>Visit & contact</h2>
           <ul className="space-y-4 text-sm text-white/60">
             <li className="flex gap-3">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-yellow" />
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-yellow" aria-hidden="true" />
               <a
                 href={siteConfig.mapsDirectionsUrl}
                 target="_blank"
@@ -137,7 +137,7 @@ const Footer = () => {
               </a>
             </li>
             <li className="flex gap-3">
-              <Phone className="mt-0.5 h-4 w-4 shrink-0 text-brand-yellow" />
+              <Phone className="mt-0.5 h-4 w-4 shrink-0 text-brand-yellow" aria-hidden="true" />
               <span className="flex flex-col">
                 <a href={`tel:+${siteConfig.whatsappNumber}`} className="transition-colors duration-300 hover:text-brand-yellow">
                   {siteConfig.phoneDisplay}
@@ -148,7 +148,7 @@ const Footer = () => {
               </span>
             </li>
             <li className="flex gap-3">
-              <Mail className="mt-0.5 h-4 w-4 shrink-0 text-brand-yellow" />
+              <Mail className="mt-0.5 h-4 w-4 shrink-0 text-brand-yellow" aria-hidden="true" />
               <a href={`mailto:${siteConfig.email}`} className="break-all transition-colors duration-300 hover:text-brand-yellow">
                 {siteConfig.email}
               </a>

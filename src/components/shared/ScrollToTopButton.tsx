@@ -37,7 +37,8 @@ const ScrollToTopButton = () => {
   }, []);
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
   };
 
   return (
@@ -47,7 +48,7 @@ const ScrollToTopButton = () => {
       aria-label="Back to top"
       aria-hidden={!isVisible}
       tabIndex={isVisible ? 0 : -1}
-      className={`fixed bottom-4 right-4 z-40 flex h-12 w-12 items-center sm:bottom-5 sm:right-5 sm:h-14 sm:w-14 justify-center rounded-full bg-ink text-white shadow-xl transition-all duration-300 hover:-translate-y-0.5 hover:bg-ink-soft hover:shadow-2xl active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue ${
+      className={`fixed bottom-4 right-4 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-ink text-white shadow-xl transition-[transform,opacity,background-color,box-shadow] duration-300 hover:-translate-y-0.5 hover:bg-ink-soft hover:shadow-2xl active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring sm:bottom-5 sm:right-5 sm:h-14 sm:w-14 ${
         isVisible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"
       }`}
     >
@@ -65,7 +66,7 @@ const ScrollToTopButton = () => {
           strokeDashoffset={RING_CIRCUMFERENCE * (1 - scrollProgress)}
         />
       </svg>
-      <FaArrowUp size={16} className="relative" />
+      <FaArrowUp size={16} className="relative" aria-hidden="true" />
     </button>
   );
 };

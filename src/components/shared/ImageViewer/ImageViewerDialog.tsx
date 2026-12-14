@@ -51,9 +51,15 @@ export default function ImageViewerDialog({ items, startIndex, origin, onClose }
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
 
+  const onCloseRef = useRef(onClose);
+  const showOtherRef = useRef<(step: 1 | -1) => void>(() => {});
   const total = items.length;
   const activeItem = items[activeIndex];
   const aspectRatio = aspectRatios[activeItem.id] ?? DEFAULT_ASPECT_RATIO;
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
 
   const handleAspectRatio = useCallback((itemId: string, ratio: number) => {
     setAspectRatios((current) => (current[itemId] === ratio ? current : { ...current, [itemId]: ratio }));
@@ -71,7 +77,11 @@ export default function ImageViewerDialog({ items, startIndex, origin, onClose }
     [activeIndex, items, total],
   );
 
-  /* keyboard, scroll lock, focus */
+  useEffect(() => {
+    showOtherRef.current = showOther;
+  }, [showOther]);
+
+  /* keyboard, scroll lock, focus — runs once per dialog open so browsing proofs never resets focus */
   useEffect(() => {
     const previouslyFocused = document.activeElement as HTMLElement | null;
     const previousOverflow = document.body.style.overflow;
@@ -94,10 +104,10 @@ export default function ImageViewerDialog({ items, startIndex, origin, onClose }
     };
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose();
+      if (event.key === 'Escape') onCloseRef.current();
       else if (event.key === 'Tab') trapFocus(event);
-      else if (event.key === 'ArrowRight') showOther(1);
-      else if (event.key === 'ArrowLeft') showOther(-1);
+      else if (event.key === 'ArrowRight') showOtherRef.current(1);
+      else if (event.key === 'ArrowLeft') showOtherRef.current(-1);
       else if (event.key.toLowerCase() === 'l' && !event.ctrlKey && !event.metaKey && !event.altKey) setIsLoupeOn((current) => !current);
     };
     window.addEventListener('keydown', handleKeyDown);
@@ -106,7 +116,7 @@ export default function ImageViewerDialog({ items, startIndex, origin, onClose }
       document.body.style.overflow = previousOverflow;
       previouslyFocused?.focus?.();
     };
-  }, [onClose, showOther]);
+  }, []);
 
   const handleDragEnd = (_event: PointerEvent | MouseEvent | TouchEvent, info: PanInfo) => {
     const { offset, velocity } = info;
@@ -135,23 +145,26 @@ export default function ImageViewerDialog({ items, startIndex, origin, onClose }
       role="dialog"
       aria-modal="true"
       aria-label={`${activeItem.title} — enlarged view`}
-      className="fixed inset-0 z-[100] flex flex-col items-center justify-center gap-5 bg-ink/45 px-4 py-5 backdrop-blur-lg"
+      className="fixed inset-0 z-[100] flex flex-col items-center justify-center gap-5 bg-ink/82 px-4 py-5 backdrop-blur-md"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.3 }}
+      transition={{ duration: isMotionAllowed ? 0.25 : 0.05 }}
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
     >
+      <p className="sr-only" aria-live="polite">
+        Showing proof {activeIndex + 1} of {total}: {activeItem.title}
+      </p>
       <button
         ref={closeButtonRef}
         type="button"
         onClick={onClose}
         aria-label="Close enlarged view"
-        className="absolute right-4 top-4 z-30 flex h-11 w-11 items-center justify-center rounded-full bg-white text-ink shadow-xl transition-all hover:rotate-90 active:scale-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-yellow"
+        className="absolute right-4 top-4 z-30 flex h-11 w-11 items-center justify-center rounded-full bg-white text-ink shadow-xl transition-transform hover:rotate-90 active:scale-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-yellow motion-reduce:hover:rotate-0"
       >
-        <X className="h-5 w-5" />
+        <X className="h-5 w-5" aria-hidden="true" />
       </button>
 
       {/* the sheet(s) */}
@@ -217,32 +230,32 @@ export default function ImageViewerDialog({ items, startIndex, origin, onClose }
             <button
               type="button"
               onClick={() => showOther(1)}
-              className="group inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-ink shadow-xl transition-all hover:-translate-y-0.5 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-yellow"
+              className="group inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-ink shadow-xl transition-transform hover:-translate-y-0.5 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-yellow"
             >
               View other
               <span className="rounded-full bg-ink px-2 py-0.5 font-mono text-[10px] font-bold text-white">
                 {formatNumber(activeIndex + 1)}/{formatNumber(total)}
               </span>
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
             </button>
           )}
           <button
             type="button"
             onClick={() => setIsLoupeOn((current) => !current)}
             aria-pressed={isLoupeOn}
-            className={`inline-flex items-center gap-2 rounded-full border px-4 py-3 text-sm font-semibold transition-all active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-yellow ${
-              isLoupeOn ? 'border-brand-yellow bg-brand-yellow/15 text-brand-yellow' : 'border-white/30 text-white/80 hover:border-white'
+            className={`inline-flex items-center gap-2 rounded-full border px-4 py-3 text-sm font-semibold transition-colors active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-yellow ${
+              isLoupeOn ? 'border-brand-yellow bg-brand-yellow/20 text-brand-yellow' : 'border-white/35 text-white hover:border-white'
             }`}
           >
-            <Search className="h-4 w-4" /> Loupe {isLoupeOn ? 'on' : 'off'}
+            <Search className="h-4 w-4" aria-hidden="true" /> Loupe {isLoupeOn ? 'on' : 'off'}
           </button>
           <a
             href={buildWhatsAppLink(activeItem.whatsappMessage)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-whatsapp px-4 py-3 text-sm font-semibold text-ink shadow-xl transition-all hover:-translate-y-0.5 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="inline-flex items-center gap-2 rounded-full bg-whatsapp px-4 py-3 text-sm font-semibold text-ink shadow-xl transition-transform hover:-translate-y-0.5 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
-            <MessageCircle className="h-4 w-4" /> Ask for this
+            <MessageCircle className="h-4 w-4" aria-hidden="true" /> Ask for this
           </a>
         </div>
       </div>

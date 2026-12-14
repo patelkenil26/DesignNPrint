@@ -17,6 +17,8 @@ export interface HeroProofLayout {
   alt: string;
   /** small tag under the proof */
   label: string;
+  /** destination page when the proof card is clicked */
+  href?: string;
   /** CSS position + width of the proof inside the hero stage (percentages) */
   className: string;
   /** Tailwind aspect-ratio class of the frame */
@@ -35,6 +37,7 @@ export const heroProofs: HeroProofLayout[] = [
     image: '/images/home/invitation.jpg',
     alt: 'Printed wedding invitation cards in saffron and white',
     label: 'Invitations',
+    href: '/invitations',
     className: 'left-[0%] top-[0%] w-[42%] sm:top-[2%]',
     aspectClass: 'aspect-square',
     rotate: -5,
@@ -46,6 +49,7 @@ export const heroProofs: HeroProofLayout[] = [
     image: '/images/products/brochure/cover.jpg',
     alt: 'Printed corporate brochure on a blue Design N Prints page',
     label: 'Brochures',
+    href: getProductHref('brochure'),
     className: 'right-[0%] top-[3%] w-[40%] sm:top-[0%] sm:w-[40%]',
     aspectClass: 'aspect-square',
     rotate: 3,
@@ -57,6 +61,7 @@ export const heroProofs: HeroProofLayout[] = [
     image: '/images/products/catalogue/cover.jpg',
     alt: 'Printed company catalogues on a green Design N Prints page',
     label: 'Catalogues',
+    href: getProductHref('catalogue'),
     className: 'left-[31%] top-[44%] w-[38%] sm:left-[26%] sm:top-[44%] sm:w-[38%]',
     aspectClass: 'aspect-square',
     rotate: 2,
@@ -68,6 +73,7 @@ export const heroProofs: HeroProofLayout[] = [
     image: '/images/products/letterhead/cover.jpg',
     alt: 'Printed letterheads on a yellow Design N Prints page',
     label: 'Letterheads',
+    href: getProductHref('letterhead'),
     className: 'right-[0%] top-[62%] w-[36%] sm:right-[2%] sm:top-[56%] sm:w-[36%]',
     aspectClass: 'aspect-square',
     rotate: -3,
@@ -79,6 +85,7 @@ export const heroProofs: HeroProofLayout[] = [
     image: '/images/home/brand-cover.jpg',
     alt: 'Design N Prints yellow origami cover artwork',
     label: 'Design N Prints',
+    href: '/about',
     className: 'left-[0%] top-[70%] w-[30%] sm:top-[66%]',
     aspectClass: 'aspect-square',
     rotate: 5,

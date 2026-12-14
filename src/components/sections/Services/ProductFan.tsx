@@ -40,6 +40,7 @@ export default function ProductFan({ products }: ProductFanProps) {
   const tiltX = useSpring(useTransform(pointerY, [-0.5, 0.5], [6, -6]), { stiffness: 120, damping: 20 });
 
   const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (prefersReducedMotion) return;
     const bounds = event.currentTarget.getBoundingClientRect();
     pointerX.set((event.clientX - bounds.left) / bounds.width - 0.5);
     pointerY.set((event.clientY - bounds.top) / bounds.height - 0.5);
@@ -51,16 +52,19 @@ export default function ProductFan({ products }: ProductFanProps) {
     setIsSpread(false);
   };
 
-  const poses = isSpread ? spreadPose : restPose;
+  const poses = isSpread && !prefersReducedMotion ? spreadPose : restPose;
 
   return (
     <div
       className="relative mx-auto flex h-[15.5rem] w-full max-w-md items-center justify-center sm:h-[28rem] [perspective:1200px]"
       onPointerMove={handlePointerMove}
-      onPointerEnter={() => setIsSpread(true)}
+      onPointerEnter={() => !prefersReducedMotion && setIsSpread(true)}
       onPointerLeave={handlePointerLeave}
     >
-      <motion.div className="relative aspect-[11/15] w-[32vw] max-w-[11rem] sm:w-[14rem] sm:max-w-none" style={{ rotateX: tiltX, rotateY: tiltY }}>
+      <motion.div
+        className="relative aspect-[11/15] w-[32vw] max-w-[11rem] sm:w-[14rem] sm:max-w-none"
+        style={prefersReducedMotion ? undefined : { rotateX: tiltX, rotateY: tiltY }}
+      >
         {products.slice(0, 5).map((product, index) => {
           const pose = poses[index];
           return (
@@ -70,16 +74,20 @@ export default function ProductFan({ products }: ProductFanProps) {
               style={{ zIndex: index === 2 ? 5 : 4 - Math.abs(index - 2) }}
               initial={prefersReducedMotion ? false : { opacity: 0, y: 140, rotate: 0, x: '0%' }}
               animate={{ opacity: 1, ...pose }}
-              transition={{
-                type: 'spring',
-                stiffness: 90,
-                damping: 16,
-                delay: prefersReducedMotion ? 0 : 0.15 + index * 0.09,
-              }}
+              transition={
+                prefersReducedMotion
+                  ? { duration: 0 }
+                  : {
+                      type: 'spring',
+                      stiffness: 90,
+                      damping: 16,
+                      delay: 0.12 + index * 0.08,
+                    }
+              }
             >
               <div
-                className="animate-float-slow h-full w-full"
-                style={{ animationDelay: `${index * -1.4}s`, animationDuration: `${8 + index}s` }}
+                className={prefersReducedMotion ? 'h-full w-full' : 'animate-float-slow h-full w-full'}
+                style={prefersReducedMotion ? undefined : { animationDelay: `${index * -1.4}s`, animationDuration: `${8 + index}s` }}
               >
                 <div className="relative h-full w-full overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-ink/10">
                   {product.image ? (

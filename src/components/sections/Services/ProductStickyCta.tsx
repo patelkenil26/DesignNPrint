@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { MessageCircle, Phone } from 'lucide-react';
 import { buildWhatsAppLink, siteConfig } from '@/data/siteConfig';
+import { useHydratedReducedMotion } from '@/lib/useHydratedReducedMotion';
 
 /** How far (px) the visitor must scroll before the bar shows — past the hero's own quote button. */
 const SHOW_AFTER_SCROLL_PX = 520;
@@ -20,6 +21,7 @@ interface ProductStickyCtaProps {
 export default function ProductStickyCta({ productName }: ProductStickyCtaProps) {
   const [hasScrolledPastHero, setHasScrolledPastHero] = useState(false);
   const [isFooterVisible, setIsFooterVisible] = useState(false);
+  const prefersReducedMotion = useHydratedReducedMotion();
 
   useEffect(() => {
     const handleScroll = () => setHasScrolledPastHero(window.scrollY > SHOW_AFTER_SCROLL_PX);
@@ -43,26 +45,26 @@ export default function ProductStickyCta({ productName }: ProductStickyCtaProps)
       {isVisible && (
         <motion.div
           className="fixed bottom-3 left-3 right-[4.75rem] z-40 flex items-center gap-2 rounded-full bg-ink p-1.5 pl-4 text-white shadow-[0_18px_40px_-12px_rgba(0,0,0,0.6)] lg:hidden"
-          initial={{ y: 90, opacity: 0 }}
+          initial={prefersReducedMotion ? { opacity: 0 } : { y: 90, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          exit={{ y: 90, opacity: 0 }}
-          transition={{ type: 'spring', stiffness: 260, damping: 26 }}
+          exit={prefersReducedMotion ? { opacity: 0 } : { y: 90, opacity: 0 }}
+          transition={prefersReducedMotion ? { duration: 0.1 } : { type: 'spring', stiffness: 260, damping: 26 }}
         >
-          <p className="min-w-0 flex-1 truncate text-xs font-semibold text-white/80">{productName}</p>
+          <p className="min-w-0 flex-1 truncate text-xs font-semibold text-white/90">{productName}</p>
           <a
             href={`tel:+${siteConfig.whatsappNumber}`}
             aria-label="Call Design N Prints"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/20 transition-all active:scale-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-yellow"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/25 transition-transform active:scale-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-yellow"
           >
-            <Phone className="h-4 w-4" />
+            <Phone className="h-4 w-4" aria-hidden="true" />
           </a>
           <a
             href={buildWhatsAppLink(`Hi Design N Prints, I would like a quote for ${productName}.`)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full bg-whatsapp px-4 text-xs font-bold text-ink transition-all active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full bg-whatsapp px-4 text-xs font-bold text-ink transition-transform active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
-            <MessageCircle className="h-4 w-4" /> Get a quote
+            <MessageCircle className="h-4 w-4" aria-hidden="true" /> Get a quote
           </a>
         </motion.div>
       )}

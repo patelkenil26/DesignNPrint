@@ -15,12 +15,13 @@ import TypeJumpBar from '@/components/sections/Services/TypeJumpBar';
 import ImageViewerProvider from '@/components/shared/ImageViewer/ImageViewerProvider';
 import type { ViewerItem } from '@/components/shared/ImageViewer/ImageViewerContext';
 import JsonLd from '@/components/shared/JsonLd';
-// import FaqAccordion from '@/components/shared/FaqAccordion';
+import FaqAccordion from '@/components/shared/FaqAccordion';
 import LinkButton from '@/components/shared/LinkButton';
 // import QuoteBand from '@/components/shared/QuoteBand';
 import Reveal from '@/components/shared/Reveal';
+import { productCategories } from '@/data/categories';
 import {
-  // buildProductFaqs,
+  buildProductFaqs,
   findProduct,
   getAdjacentProducts,
   getProductNumber,
@@ -79,7 +80,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const number = getProductNumber(product.slug);
   const coverImage = getProductCover(product);
   const { previous, next } = getAdjacentProducts(product.slug);
-  // const faqs = buildProductFaqs(product);
+  const faqs = buildProductFaqs(product);
   const relatedGuides = getGuidesForProduct(product.slug);
 
   const typeCards = product.types.map((type, index) => ({
@@ -120,9 +121,18 @@ export default async function ProductPage({ params }: ProductPageProps) {
     ),
   ];
 
-  const keepExploring = [1, 2, 3, 4]
-    .map((offset) => productCatalog[(number - 1 + offset) % productCatalog.length])
+  const currentCategory = productCategories.find((category) => category.productSlugs.includes(product.slug));
+  const sameCategorySlugs = currentCategory ? currentCategory.productSlugs.filter((slug) => slug !== product.slug) : [];
+  const fallbackExploreSlugs = [1, 2, 3, 4].map((offset) => productCatalog[(number - 1 + offset) % productCatalog.length].slug);
+  const keepExploring = [...new Set([...sameCategorySlugs, ...fallbackExploreSlugs])]
+    .slice(0, 4)
+    .map((slug) => findProduct(slug))
+    .filter((item): item is NonNullable<typeof item> => Boolean(item))
     .map(toProductCard);
+
+  const hasAllTypeImages = typeCards.every((type) => Boolean(type.image));
+  const ctaColSpan =
+    typeCards.length % 2 === 0 ? (hasAllTypeImages ? 'col-span-2 lg:col-span-1' : 'sm:col-span-2 lg:col-span-1') : '';
 
   const productSchema = {
     '@context': 'https://schema.org',
@@ -189,18 +199,18 @@ export default async function ProductPage({ params }: ProductPageProps) {
             </p>
           </Reveal>
 
-          <ul className="mt-10 grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
+          <ul className={`mt-10 grid gap-3 sm:gap-6 lg:grid-cols-3 ${hasAllTypeImages ? 'grid-cols-2' : 'grid-cols-1 sm:grid-cols-2'}`}>
             {typeCards.map((type, index) => (
-              <li key={type.slug} className={type.image ? '' : 'col-span-2 sm:col-span-1'}>
-                <TypeCard type={type} productName={product.name} accent={product.accent} revealDelay={(index % 3) * 0.12} />
+              <li key={type.slug}>
+                <TypeCard type={type} productName={product.name} accent={product.accent} revealDelay={(index % 3) * 0.08} />
               </li>
             ))}
-            <li className="col-span-2 lg:col-span-1">
+            <li className={ctaColSpan}>
               <div className="flex h-full min-h-[12rem] flex-col justify-between rounded-3xl bg-ink p-6 text-white sm:min-h-[16rem] sm:p-8">
-                <span className="cmyk-strip block h-1.5 w-14 rounded-full" />
+                <span className="cmyk-strip block h-1.5 w-14 rounded-full" aria-hidden="true" />
                 <div className="mt-8">
                   <h3 className="font-display text-2xl font-bold leading-tight">Not sure which type?</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-white/70">
+                  <p className="mt-2 text-sm leading-relaxed text-white/75">
                     Tell us where you will use it and your budget — we will suggest the right one.
                   </p>
                   <div className="mt-5">
@@ -209,7 +219,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
                       isExternal
                       variant="whatsapp"
                     >
-                      <MessageCircle className="h-4 w-4" /> Help me choose
+                      <MessageCircle className="h-4 w-4" aria-hidden="true" /> Help me choose
                     </LinkButton>
                   </div>
                 </div>
@@ -225,7 +235,6 @@ export default async function ProductPage({ params }: ProductPageProps) {
       <ProductSpecs product={product} />
       <ProductProcess />
 
-      {/* FAQ section — hidden for now (uncomment this block + the 3 commented lines above to restore)
       <section className="bg-paper py-16 sm:py-24" aria-labelledby="product-faq-heading">
         <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-10 lg:grid-cols-5 lg:gap-16">
           <Reveal className="lg:col-span-2">
@@ -239,7 +248,6 @@ export default async function ProductPage({ params }: ProductPageProps) {
           </Reveal>
         </div>
       </section>
-      */}
 
       {relatedGuides.length > 0 && (
         <section className="bg-paper pb-12 sm:pb-16" aria-labelledby="related-guides-heading">
@@ -252,7 +260,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
                 <li key={guide.slug}>
                   <Link
                     href={getGuideHref(guide.slug)}
-                    className="group flex h-full items-start justify-between gap-3 rounded-2xl border border-ink/10 bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
+                    className="group flex h-full items-start justify-between gap-3 rounded-2xl border border-ink/10 bg-white p-5 transition-[transform,box-shadow] duration-300 motion-reduce:transition-none motion-reduce:hover:translate-y-0 hover:-translate-y-0.5 hover:shadow-lg active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                   >
                     <span>
                       <span className="block font-display text-base font-bold leading-snug text-ink">{guide.title}</span>

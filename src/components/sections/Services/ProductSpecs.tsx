@@ -19,13 +19,13 @@ export default function ProductSpecs({ product }: ProductSpecsProps) {
             {product.finishes.map((finish) => (
               <li
                 key={finish}
-                className="rounded-full border border-white/20 px-4 py-2 text-sm font-medium text-white/85 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-yellow hover:text-brand-yellow"
+                className="rounded-full border border-white/25 bg-white/5 px-4 py-2 text-sm font-medium text-white/90"
               >
                 {finish}
               </li>
             ))}
           </ul>
-          <p className="mt-6 max-w-md text-sm leading-relaxed text-white/60">
+          <p className="mt-6 max-w-md text-sm leading-relaxed text-white/75">
             Not sure which finish suits your brand? Tell us where it will be used and we will recommend one.
           </p>
         </Reveal>
@@ -36,10 +36,10 @@ export default function ProductSpecs({ product }: ProductSpecsProps) {
           <dl className="mt-7 divide-y divide-white/15 border-y border-white/15">
             {priceDrivers.map((driver, index) => (
               <div key={driver.id} className="flex items-baseline gap-5 py-4">
-                <span className="font-display text-sm font-bold text-brand-yellow">{String(index + 1).padStart(2, '0')}</span>
+                <span className="font-display text-sm font-bold text-brand-yellow tabular-nums">{String(index + 1).padStart(2, '0')}</span>
                 <div>
                   <dt className="font-display text-lg font-semibold">{driver.title}</dt>
-                  <dd className="mt-0.5 text-sm text-white/65">{driver.detail}</dd>
+                  <dd className="mt-0.5 text-sm text-white/75">{driver.detail}</dd>
                 </div>
               </div>
             ))}

@@ -45,17 +45,17 @@ const Navbar = ({ menuProducts }: NavbarProps) => {
             size="sm"
             className="max-lg:hidden"
           >
-            <MessageCircle className="h-4 w-4" /> Get a quote
+            <MessageCircle className="h-4 w-4" aria-hidden="true" /> Get a quote
           </LinkButton>
           <button
             type="button"
-            className="rounded-lg p-1.5 transition-colors hover:bg-white/10 focus:outline-none focus-visible:outline-2 focus-visible:outline-brand-yellow lg:hidden"
+            className="rounded-lg p-1.5 transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-brand-yellow lg:hidden"
             onClick={() => setMenuOpenedOn(isMobileMenuOpen ? null : pathname)}
             aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={isMobileMenuOpen}
             aria-controls="mobile-menu"
           >
-            {isMobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
+            {isMobileMenuOpen ? <X size={28} aria-hidden="true" /> : <Menu size={28} aria-hidden="true" />}
           </button>
         </div>
       </div>

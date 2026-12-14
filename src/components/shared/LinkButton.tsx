@@ -13,6 +13,7 @@ interface LinkButtonProps {
   isExternal?: boolean;
   className?: string;
   tabIndex?: number;
+  onClick?: React.MouseEventHandler<HTMLAnchorElement>;
 }
 
 /** Shared pill button for internal links (next/link) and external links (new tab). Styles live in buttonStyles.ts. */
@@ -24,19 +25,20 @@ export default function LinkButton({
   isExternal = false,
   className = '',
   tabIndex,
+  onClick,
 }: LinkButtonProps) {
   const classes = getButtonClasses({ variant: variant === 'solid' ? 'primary' : variant, size, className });
 
   if (isExternal) {
     return (
-      <a href={href} target="_blank" rel="noopener noreferrer" className={classes} tabIndex={tabIndex}>
+      <a href={href} target="_blank" rel="noopener noreferrer" className={classes} tabIndex={tabIndex} onClick={onClick}>
         {children}
       </a>
     );
   }
 
   return (
-    <Link href={href} className={classes} tabIndex={tabIndex}>
+    <Link href={href} className={classes} tabIndex={tabIndex} onClick={onClick}>
       {children}
     </Link>
   );

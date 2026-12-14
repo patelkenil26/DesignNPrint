@@ -1,7 +1,8 @@
+import { MessageCircle } from 'lucide-react';
 import Reveal from '@/components/shared/Reveal';
 import type { Product } from '@/data/productCatalog';
 import { getProductSpecs } from '@/data/productSpecs';
-import { siteConfig } from '@/data/siteConfig';
+import { buildWhatsAppLink, siteConfig } from '@/data/siteConfig';
 
 interface ProductQuickAnswerProps {
   product: Product;
@@ -14,9 +15,6 @@ interface ProductQuickAnswerProps {
 export default function ProductQuickAnswer({ product }: ProductQuickAnswerProps) {
   const name = product.name.toLowerCase();
   const specs = getProductSpecs(product.slug);
-  const facts = [
-    { label: 'Get a price', value: 'Message us on WhatsApp with type, size, quantity and finish' },
-  ];
 
   return (
     <section className="bg-paper pt-12 sm:pt-16" aria-labelledby="quick-answer-heading">
@@ -30,55 +28,39 @@ export default function ProductQuickAnswer({ product }: ProductQuickAnswerProps)
             {siteConfig.name}, a design and printing service in {siteConfig.location} since {siteConfig.foundedYear}, designs and
             prints {name} in {product.types.length} types.
           </p>
-          <div className="mt-6 grid gap-x-8 gap-y-4 text-sm sm:grid-cols-[9rem_1fr]">
-            {/* types are listed in the cards below (hidden)
-            <p className="font-semibold text-ink">Types ({typeNames.length})</p>
-            <ul className="flex flex-wrap gap-1.5">
-              {typeNames.map((typeName) => (
-                <li key={typeName} className="rounded-full bg-paper px-3 py-1 text-xs font-medium text-ink/75 transition-colors duration-300 hover:bg-ink hover:text-white">
-                  {typeName}
-                </li>
-              ))}
-            </ul>
-            */}
-            {specs ? (
-              <>
-                <p className="font-semibold text-ink">Sizes</p>
-                <ul className="flex flex-wrap gap-1.5">
-                  {specs.sizes.map((size) => (
-                    <li key={size} className="rounded-full border border-ink/15 px-3 py-1 text-xs font-medium text-ink/75">
-                      {size}
-                    </li>
-                  ))}
-                </ul>
-                <p className="font-semibold text-ink">Materials</p>
-                <ul className="flex flex-wrap gap-1.5">
-                  {specs.materials.map((material) => (
-                    <li key={material} className="rounded-full border border-ink/15 px-3 py-1 text-xs font-medium text-ink/75">
-                      {material}
-                    </li>
-                  ))}
-                </ul>
-              </>
-            ) : null}
-            {/* finishes have their own section below (hidden)
-            <p className="font-semibold text-ink">Finishes</p>
-            <ul className="flex flex-wrap gap-1.5">
-              {product.finishes.map((finish) => (
-                <li key={finish} className="rounded-full border border-ink/15 px-3 py-1 text-xs font-medium text-ink/75">
-                  {finish}
-                </li>
-              ))}
-            </ul>
-            */}
-          </div>
-          <dl className="mt-4 grid gap-x-8 gap-y-3 text-sm sm:grid-cols-[9rem_1fr]">
-            {facts.map((fact) => (
-              <div key={fact.label} className="contents">
-                <dt className="font-semibold text-ink">{fact.label}</dt>
-                <dd className="text-ink/70">{fact.value}</dd>
-              </div>
-            ))}
+          {specs ? (
+            <div className="mt-6 grid gap-x-8 gap-y-4 text-sm sm:grid-cols-[9rem_1fr]">
+              <p className="font-semibold text-ink">Sizes</p>
+              <ul className="flex flex-wrap gap-1.5">
+                {specs.sizes.map((size) => (
+                  <li key={size} className="rounded-full border border-ink/15 px-3 py-1 text-xs font-medium text-ink/80">
+                    {size}
+                  </li>
+                ))}
+              </ul>
+              <p className="font-semibold text-ink">Materials</p>
+              <ul className="flex flex-wrap gap-1.5">
+                {specs.materials.map((material) => (
+                  <li key={material} className="rounded-full border border-ink/15 px-3 py-1 text-xs font-medium text-ink/80">
+                    {material}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+          <dl className="mt-5 grid items-center gap-x-8 gap-y-3 border-t border-ink/10 pt-4 text-sm sm:grid-cols-[9rem_1fr]">
+            <dt className="font-semibold text-ink">Get a price</dt>
+            <dd className="flex flex-wrap items-center gap-3 text-ink/75">
+              <span>Message us on WhatsApp with type, size, quantity and finish</span>
+              <a
+                href={buildWhatsAppLink(`Hi Design N Prints, I would like pricing for ${product.name}.`)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-whatsapp px-3.5 py-1.5 text-xs font-semibold text-ink transition-transform hover:-translate-y-0.5 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+              >
+                <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" /> Ask on WhatsApp
+              </a>
+            </dd>
           </dl>
         </div>
       </Reveal>

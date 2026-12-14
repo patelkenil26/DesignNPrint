@@ -66,12 +66,12 @@ export default function FaqAccordion({ faqs }: FaqAccordionProps) {
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => handleFaqToggle(faq.id)}
-                className="flex w-full cursor-pointer items-center gap-4 py-5 pl-0 pr-0 text-left transition-[padding] duration-500 ease-out hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue motion-reduce:transition-none data-[open=true]:pl-5"
+                className="flex w-full cursor-pointer items-center gap-4 py-5 pl-0 pr-0 text-left transition-[padding] duration-500 ease-out hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring motion-reduce:transition-none data-[open=true]:pl-5"
                 data-open={isOpen}
               >
                 <span
                   className={`font-display text-sm font-bold tabular-nums transition-colors duration-300 ${
-                    isOpen ? 'text-ink' : 'text-ink/60 group-hover:text-ink'
+                    isOpen ? 'text-ink' : 'text-ink/70 group-hover:text-ink'
                   }`}
                 >
                   {String(index + 1).padStart(2, '0')}

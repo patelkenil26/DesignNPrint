@@ -12,19 +12,27 @@
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-display: var(--font-sora);
+  --font-poppins: var(--font-poppins);
 
   --color-ink: #101114;
   --color-ink-soft: #1b1d22;
   --color-paper: #f4f2ee;
   --color-paper-deep: #e6e2d9;
-  --color-muted: #6a6d75;
+  /* Darkened from #6a6d75 so muted copy achieves >= 5.7:1 on --color-paper-deep (WCAG 1.4.3 AA) */
+  --color-muted: #52555e;
 
   --color-brand-red: #e52421;
   /* darker red for small TEXT on paper/white — brand-red itself is only ~4.1:1 there; this is ~5.9:1 (WCAG 1.4.3 AA) */
   --color-brand-red-text: #c4201d;
   --color-brand-yellow: #ffd500;
   --color-brand-green: #009b48;
+  /* darker green for white text feedback badges/toasts (>= 5.1:1) */
+  --color-brand-green-text: #007a38;
   --color-brand-blue: #00a0e3;
+  /* darker blue for links and small text on light paper/white (>= 5.0:1, WCAG 1.4.3 AA) */
+  --color-brand-blue-text: #006da8;
+  /* high-contrast focus indicator clearing >= 3.7:1 on both light paper and dark ink (WCAG 1.4.11) */
+  --color-focus-ring: #0078b8;
 
   --color-foil: #d6b25e;
   --color-foil-light: #f6e3a8;
@@ -44,9 +52,9 @@ html {
   scroll-padding-top: calc(var(--nav-height) + 1rem);
 }
 
-/* Visible keyboard focus everywhere, even on elements that forgot their own focus style (WCAG 2.4.7) */
+/* Visible keyboard focus everywhere, even on elements that forgot their own focus style (WCAG 2.4.7 / 1.4.11) */
 :where(a, button, input, select, textarea, summary, [role='button'], [tabindex]):focus-visible {
-  outline: 2px solid var(--color-brand-blue);
+  outline: 2px solid var(--color-focus-ring);
   outline-offset: 2px;
 }
 
