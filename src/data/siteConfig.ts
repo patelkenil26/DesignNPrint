@@ -79,6 +79,7 @@ export const siteConfig = {
   mapsDirectionsUrl: 'https://www.google.com/maps/dir/?api=1&destination=23.0685788,72.64642',
   facebookUrl: 'https://www.facebook.com/share/19FYcyioTy/?mibextid=qi2Omg',
   instagramUrl: 'https://www.instagram.com/designnprints.in?igsh=MWRqaWNmNmFoYjZ0bw==',
+  creditUrl: 'https://kenilpatel.in/freelance',
 } as const;
 
 export function buildWhatsAppLink(message: string): string {

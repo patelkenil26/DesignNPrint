@@ -170,7 +170,15 @@ const Footer = () => {
         </p>
         <p className="mt-3">
           Copyright © {new Date().getFullYear()} Design N Prints. All Rights Reserved | Designed by{" "}
-          <span className="text-brand-yellow">KENIL IT Solution</span>.
+          <a
+            href={siteConfig.creditUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-brand-yellow underline-offset-4 transition-colors duration-300 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-yellow"
+          >
+            KENIL IT Solution
+          </a>
+          .
         </p>
       </div>
     </footer>
